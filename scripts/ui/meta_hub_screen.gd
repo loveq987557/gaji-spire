@@ -28,23 +28,17 @@ func setup(payload: Dictionary = {}) -> void:
 	for child in get_children():
 		child.queue_free()
 
-	# 溫暖夜晚房間底色搭配淡淡茄芷袋底紋
-	var bg: Control = ThemeFactory.create_gaji_background()
+	# 溫暖手繪灶腳／房間水彩底色
+	var bg: Control = ThemeFactory.create_scene_backdrop("kitchen", 0.74)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-
-	var overlay_tint := ColorRect.new()
-	overlay_tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay_tint.color = Color(0.08, 0.06, 0.09, 0.78)
-	overlay_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(overlay_tint)
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 24)
 	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 28)
-	margin.add_theme_constant_override("margin_bottom", 26)
+	margin.add_theme_constant_override("margin_top", 32)
+	margin.add_theme_constant_override("margin_bottom", 30)
 	add_child(margin)
 
 	var root_col := VBoxContainer.new()
@@ -55,7 +49,7 @@ func setup(payload: Dictionary = {}) -> void:
 
 	# 頂部房間橫幅 + 記憶碎片餘額
 	var header_panel := PanelContainer.new()
-	header_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#221b20"), Color("#d4a259"), 16, 2))
+	header_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG, ThemeFactory.PANEL_BORDER, 16, 2))
 	var h_pad := MarginContainer.new()
 	h_pad.add_theme_constant_override("margin_left", 18)
 	h_pad.add_theme_constant_override("margin_right", 18)
@@ -75,19 +69,19 @@ func setup(payload: Dictionary = {}) -> void:
 	var title_lbl := Label.new()
 	title_lbl.text = "阿嬤的房間"
 	title_lbl.add_theme_font_size_override("font_size", 30)
-	title_lbl.add_theme_color_override("font_color", Color("#ffe7b3"))
+	title_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	title_col.add_child(title_lbl)
 
 	var desc_lbl := Label.new()
 	desc_lbl.text = "床頭小夜燈亮著，把帶回來的記憶碎片縫進心裡。"
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_lbl.add_theme_font_size_override("font_size", 17)
-	desc_lbl.add_theme_color_override("font_color", Color("#cec4b8"))
+	desc_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	title_col.add_child(desc_lbl)
 	h_row.add_child(title_col)
 
 	var frag_badge := PanelContainer.new()
-	frag_badge.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1b2a40"), Color("#6bb6ff"), 14, 2))
+	frag_badge.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#e3eef8"), ThemeFactory.GAJI_BLUE, 14, 2))
 	var f_pad := MarginContainer.new()
 	f_pad.add_theme_constant_override("margin_left", 14)
 	f_pad.add_theme_constant_override("margin_right", 14)
@@ -98,7 +92,7 @@ func setup(payload: Dictionary = {}) -> void:
 	_fragments_lbl = Label.new()
 	_fragments_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_fragments_lbl.add_theme_font_size_override("font_size", 22)
-	_fragments_lbl.add_theme_color_override("font_color", Color("#a9dcff"))
+	_fragments_lbl.add_theme_color_override("font_color", Color("#164675"))
 	f_pad.add_child(_fragments_lbl)
 	h_row.add_child(frag_badge)
 	root_col.add_child(header_panel)
@@ -180,13 +174,15 @@ func _refresh_view() -> void:
 	# 更新分頁按鈕高亮狀態
 	var up_active := (_active_tab == "upgrades")
 	_tab_upgrade_btn.add_theme_stylebox_override("normal", ThemeFactory.make_panel_style(
-		Color("#1f5c99") if up_active else Color("#2b2833"),
-		Color("#8fd0ff") if up_active else Color("#555060"), 12, 3 if up_active else 1
+		ThemeFactory.GAJI_BLUE if up_active else ThemeFactory.PANEL_BG,
+		Color("#8fd0ff") if up_active else ThemeFactory.PANEL_BORDER, 12, 3 if up_active else 2
 	))
+	_tab_upgrade_btn.add_theme_color_override("font_color", Color("#fff7e6") if up_active else ThemeFactory.INK)
 	_tab_story_btn.add_theme_stylebox_override("normal", ThemeFactory.make_panel_style(
-		Color("#9c622c") if not up_active else Color("#2b2833"),
-		Color("#ffd280") if not up_active else Color("#555060"), 12, 3 if not up_active else 1
+		ThemeFactory.GOLD if not up_active else ThemeFactory.PANEL_BG,
+		Color("#fff0c4") if not up_active else ThemeFactory.PANEL_BORDER, 12, 3 if not up_active else 2
 	))
+	_tab_story_btn.add_theme_color_override("font_color", Color("#fff7e6") if not up_active else ThemeFactory.INK)
 
 	for child in _content_box.get_children():
 		child.queue_free()
@@ -221,8 +217,8 @@ func _populate_upgrades() -> void:
 
 		var card := PanelContainer.new()
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var border_col := Color("#66c77c") if is_maxed else (Color("#d4a259") if can_afford else Color("#534b5c"))
-		card.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#241e29"), border_col, 16, 2))
+		var border_col := ThemeFactory.GAJI_GREEN if is_maxed else (ThemeFactory.GOLD if can_afford else Color("#a8967f"))
+		card.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, border_col, 16, 2))
 
 		var pad := MarginContainer.new()
 		pad.add_theme_constant_override("margin_left", 16)
@@ -243,13 +239,13 @@ func _populate_upgrades() -> void:
 		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		name_lbl.add_theme_font_size_override("font_size", 23)
-		name_lbl.add_theme_color_override("font_color", Color("#fff2d6"))
+		name_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 		top.add_child(name_lbl)
 
 		var lv_lbl := Label.new()
 		lv_lbl.text = "Lv.%d / %d" % [cur_lv, max_lv]
 		lv_lbl.add_theme_font_size_override("font_size", 20)
-		lv_lbl.add_theme_color_override("font_color", Color("#8ff0a4") if is_maxed else Color("#ffd478"))
+		lv_lbl.add_theme_color_override("font_color", Color("#1e6b38") if is_maxed else Color("#9c6514"))
 		top.add_child(lv_lbl)
 
 		# 等級進度條（格子視覺）
@@ -259,7 +255,7 @@ func _populate_upgrades() -> void:
 			var pip := ColorRect.new()
 			pip.custom_minimum_size = Vector2(0, 10)
 			pip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			pip.color = Color("#5fd17c") if pip_i < cur_lv else Color("#3c3545")
+			pip.color = ThemeFactory.GAJI_GREEN if pip_i < cur_lv else Color("#d4c4aa")
 			bar_row.add_child(pip)
 		v.add_child(bar_row)
 
@@ -269,23 +265,23 @@ func _populate_upgrades() -> void:
 		desc_lbl.text = "%s（目前總加成：%s）" % [desc, bonus_str]
 		desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		desc_lbl.add_theme_font_size_override("font_size", 18)
-		desc_lbl.add_theme_color_override("font_color", Color("#dbd3c9"))
+		desc_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 		v.add_child(desc_lbl)
 
 		var btn_text: String = "已達最高記憶" if is_maxed else "升級回憶（花費 %d 記憶碎片）" % cost
-		var btn_bg: Color = Color("#395c43") if is_maxed else (Color("#2d7d46") if can_afford else Color("#3e3845"))
+		var btn_bg: Color = Color("#4d7a5b") if is_maxed else (ThemeFactory.GAJI_GREEN if can_afford else Color("#8a7d6d"))
 		var buy_btn := ThemeFactory.make_button(btn_text, btn_bg, 20, 64)
 		buy_btn.disabled = (not can_afford)
 		buy_btn.pressed.connect(func():
 			if GameState.buy_meta_upgrade(upg_id):
 				DeckRelicOverlay.haptic_tap(28)
 				SfxManager.play("upgrade")
-				_show_feedback("✨ 已強化《%s》至 Lv.%d！下次進袋子就能感受到阿嬤的加持。" % [upg_name, GameState.get_meta_level(upg_id)], Color("#9af0a6"))
+				_show_feedback("✨ 已強化《%s》至 Lv.%d！下次進袋子就能感受到阿嬤的加持。" % [upg_name, GameState.get_meta_level(upg_id)], Color("#1e6b38"))
 				_refresh_view()
 			else:
 				DeckRelicOverlay.haptic_tap(14)
 				SfxManager.play("click")
-				_show_feedback("記憶碎片還不夠喔，再進茄芷袋裡收集一點吧！", Color("#f29d8d"))
+				_show_feedback("記憶碎片還不夠喔，再進茄芷袋裡收集一點吧！", Color("#b82d2a"))
 		)
 		v.add_child(buy_btn)
 
@@ -301,7 +297,7 @@ func _populate_stories() -> void:
 			unlocked_total += 1
 
 	var summary := PanelContainer.new()
-	summary.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#2b211a"), Color("#d4a259"), 14, 2))
+	summary.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG, ThemeFactory.GOLD, 14, 2))
 	var s_pad := MarginContainer.new()
 	s_pad.add_theme_constant_override("margin_left", 16)
 	s_pad.add_theme_constant_override("margin_right", 16)
@@ -313,7 +309,7 @@ func _populate_stories() -> void:
 	s_lbl.text = "阿嬤的舊物收藏進度：%d / %d 件\n每在茄芷袋中撿回一件舊物，就能永久解鎖一段關於阿嬤的故事。" % [unlocked_total, all_relics.size()]
 	s_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	s_lbl.add_theme_font_size_override("font_size", 18)
-	s_lbl.add_theme_color_override("font_color", Color("#f4dfbc"))
+	s_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	s_pad.add_child(s_lbl)
 	_content_box.add_child(summary)
 
@@ -326,8 +322,8 @@ func _populate_stories() -> void:
 func _build_story_card(relic: Dictionary, unlocked: bool) -> Control:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var bg := Color("#261f24") if unlocked else Color("#1b1820")
-	var border := Color("#e0b15e") if unlocked else Color("#4a4454")
+	var bg := ThemeFactory.PANEL_BG_SOFT if unlocked else Color("#e4d8c3")
+	var border := ThemeFactory.GOLD if unlocked else Color("#9e8b74")
 	card.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(bg, border, 16, 2))
 
 	var pad := MarginContainer.new()
@@ -341,7 +337,7 @@ func _build_story_card(relic: Dictionary, unlocked: bool) -> Control:
 	hbox.add_theme_constant_override("separation", 14)
 	pad.add_child(hbox)
 
-	var icon_tint: Color = Color.WHITE if unlocked else Color(0.32, 0.30, 0.38, 0.72)
+	var icon_tint: Color = Color.WHITE if unlocked else Color(0.42, 0.35, 0.28, 0.55)
 	var icon: Control = IconRenderer.create_icon(str(relic.get("icon", "gaji_bag")), Vector2(64, 64), icon_tint)
 	hbox.add_child(icon)
 
@@ -355,18 +351,18 @@ func _build_story_card(relic: Dictionary, unlocked: bool) -> Control:
 	name_lbl.text = r_name if unlocked else "🔒 未解鎖舊物（%s）" % r_name
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_lbl.add_theme_font_size_override("font_size", 22)
-	name_lbl.add_theme_color_override("font_color", Color("#ffe09e") if unlocked else Color("#958e9e"))
+	name_lbl.add_theme_color_override("font_color", ThemeFactory.INK if unlocked else ThemeFactory.INK_MUTED)
 	col.add_child(name_lbl)
 
 	var eff_lbl := Label.new()
 	eff_lbl.text = "效果：" + str(relic.get("effect_text", ""))
 	eff_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	eff_lbl.add_theme_font_size_override("font_size", 18)
-	eff_lbl.add_theme_color_override("font_color", Color("#9ee3b2") if unlocked else Color("#787282"))
+	eff_lbl.add_theme_color_override("font_color", Color("#1e6b38") if unlocked else ThemeFactory.INK_MUTED)
 	col.add_child(eff_lbl)
 
 	var story_panel := PanelContainer.new()
-	story_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#19141a"), Color("#544332"), 10, 1))
+	story_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PAPER_BG, Color("#bca484"), 10, 1))
 	var sp := MarginContainer.new()
 	sp.add_theme_constant_override("margin_left", 12)
 	sp.add_theme_constant_override("margin_right", 12)
@@ -377,10 +373,10 @@ func _build_story_card(relic: Dictionary, unlocked: bool) -> Control:
 	var story_lbl := Label.new()
 	if unlocked:
 		story_lbl.text = "「%s」" % str(relic.get("story", ""))
-		story_lbl.add_theme_color_override("font_color", Color("#f2dfc2"))
+		story_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	else:
 		story_lbl.text = "「這段記憶還藏在茄芷袋的某個年代裡……在爬塔過程中找到這件舊物，就能聽見阿嬤說的故事。」"
-		story_lbl.add_theme_color_override("font_color", Color("#878091"))
+		story_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	story_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	story_lbl.add_theme_font_size_override("font_size", 18)
 	sp.add_child(story_lbl)

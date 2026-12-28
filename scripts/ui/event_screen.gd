@@ -42,22 +42,16 @@ func setup(payload: Dictionary = {}) -> void:
 	for child in get_children():
 		child.queue_free()
 
-	var bg: Control = ThemeFactory.create_gaji_background()
+	var bg: Control = ThemeFactory.create_scene_backdrop("lantern_alley", 0.72)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-
-	var shade := ColorRect.new()
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(0.06, 0.08, 0.12, 0.80)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(shade)
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 22)
 	margin.add_theme_constant_override("margin_right", 22)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 24)
+	margin.add_theme_constant_override("margin_top", 30)
+	margin.add_theme_constant_override("margin_bottom", 30)
 	add_child(margin)
 
 	var root_col := VBoxContainer.new()
@@ -88,17 +82,17 @@ func setup(payload: Dictionary = {}) -> void:
 	content.add_child(loc_row)
 
 	var loc_badge := PanelContainer.new()
-	loc_badge.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#19344c"), Color("#5fb0e8"), 18, 2))
+	loc_badge.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#e3eef8"), ThemeFactory.GAJI_BLUE, 18, 2))
 	var loc_lbl := Label.new()
 	loc_lbl.text = "  📍 %s・第 %d 層（%s）  " % [str(_event_data.get("location", "神秘渡口")), _floor_num, str(era.get("year", ""))]
 	loc_lbl.add_theme_font_size_override("font_size", 18)
-	loc_lbl.add_theme_color_override("font_color", Color("#cde9ff"))
+	loc_lbl.add_theme_color_override("font_color", Color("#164675"))
 	loc_badge.add_child(loc_lbl)
 	loc_row.add_child(loc_badge)
 
 	# NPC 圖示與故事卡片
 	var story_card := PanelContainer.new()
-	story_card.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#201c26"), Color("#d4a259"), 18, 3))
+	story_card.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, ThemeFactory.PANEL_BORDER, 18, 3))
 	var s_pad := MarginContainer.new()
 	s_pad.add_theme_constant_override("margin_left", 20)
 	s_pad.add_theme_constant_override("margin_right", 20)
@@ -112,7 +106,7 @@ func setup(payload: Dictionary = {}) -> void:
 
 	var npc_center := CenterContainer.new()
 	var icon_frame := PanelContainer.new()
-	icon_frame.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#2d2633"), Color("#e8be6b"), 24, 2))
+	icon_frame.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PAPER_BG, ThemeFactory.GOLD, 24, 2))
 	var icon_pad := MarginContainer.new()
 	icon_pad.add_theme_constant_override("margin_left", 16)
 	icon_pad.add_theme_constant_override("margin_right", 16)
@@ -128,14 +122,14 @@ func setup(payload: Dictionary = {}) -> void:
 	npc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	npc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	npc_lbl.add_theme_font_size_override("font_size", 28)
-	npc_lbl.add_theme_color_override("font_color", Color("#ffe3a3"))
+	npc_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	s_col.add_child(npc_lbl)
 
 	var desc_lbl := Label.new()
 	desc_lbl.text = str(_event_data.get("description", ""))
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_lbl.add_theme_font_size_override("font_size", 21)
-	desc_lbl.add_theme_color_override("font_color", Color("#f2ebe0"))
+	desc_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	s_col.add_child(desc_lbl)
 	content.add_child(story_card)
 
@@ -151,7 +145,7 @@ func setup(payload: Dictionary = {}) -> void:
 
 func _build_mini_hud() -> Control:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1d1720"), Color("#b5894a"), 14, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG, ThemeFactory.PANEL_BORDER, 14, 2))
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 12)
 	pad.add_theme_constant_override("margin_right", 12)
@@ -166,19 +160,19 @@ func _build_mini_hud() -> Control:
 	_hp_lbl = Label.new()
 	_hp_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_hp_lbl.add_theme_font_size_override("font_size", 18)
-	_hp_lbl.add_theme_color_override("font_color", Color("#ff8b8b"))
+	_hp_lbl.add_theme_color_override("font_color", Color("#b82d2a"))
 	row.add_child(_hp_lbl)
 
 	_gold_lbl = Label.new()
 	_gold_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_gold_lbl.add_theme_font_size_override("font_size", 18)
-	_gold_lbl.add_theme_color_override("font_color", Color("#ffd966"))
+	_gold_lbl.add_theme_color_override("font_color", Color("#9c6514"))
 	row.add_child(_gold_lbl)
 
 	_frag_lbl = Label.new()
 	_frag_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_frag_lbl.add_theme_font_size_override("font_size", 18)
-	_frag_lbl.add_theme_color_override("font_color", Color("#94d4ff"))
+	_frag_lbl.add_theme_color_override("font_color", Color("#1a528a"))
 	row.add_child(_frag_lbl)
 
 	_deck_btn = ThemeFactory.make_button("牌組", Color("#1f5c99"), 18, 60)
@@ -228,8 +222,8 @@ func _build_choice_buttons() -> void:
 		var card: PanelContainer = DeckRelicOverlay.make_choice_card(
 			label_text,
 			hint_text,
-			Color("#233a52"),
-			Color("#6cb8f0"),
+			ThemeFactory.PANEL_BG_SOFT,
+			ThemeFactory.GAJI_BLUE,
 			can_choose,
 			22,
 			18
@@ -350,7 +344,7 @@ func _show_outcome_panel(result_text: String, summaries: Array) -> void:
 		child.queue_free()
 
 	var result_panel := PanelContainer.new()
-	result_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1e2824"), Color("#6ad48b"), 16, 2))
+	result_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#e7f3ea"), ThemeFactory.GAJI_GREEN, 16, 2))
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 20)
 	pad.add_theme_constant_override("margin_right", 20)
@@ -366,12 +360,12 @@ func _show_outcome_panel(result_text: String, summaries: Array) -> void:
 	res_lbl.text = result_text
 	res_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	res_lbl.add_theme_font_size_override("font_size", 21)
-	res_lbl.add_theme_color_override("font_color", Color("#f5efe4"))
+	res_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	col.add_child(res_lbl)
 
 	if not summaries.is_empty():
 		var sum_box := PanelContainer.new()
-		sum_box.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#151c1a"), Color("#4d8a65"), 12, 1))
+		sum_box.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PAPER_BG, ThemeFactory.GAJI_GREEN, 12, 1))
 		var sp := MarginContainer.new()
 		sp.add_theme_constant_override("margin_left", 14)
 		sp.add_theme_constant_override("margin_right", 14)
@@ -383,7 +377,7 @@ func _show_outcome_panel(result_text: String, summaries: Array) -> void:
 		sum_lbl.text = "\n".join(summaries)
 		sum_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sum_lbl.add_theme_font_size_override("font_size", 20)
-		sum_lbl.add_theme_color_override("font_color", Color("#ffe79e"))
+		sum_lbl.add_theme_color_override("font_color", Color("#1e6b38"))
 		sp.add_child(sum_lbl)
 		col.add_child(sum_box)
 

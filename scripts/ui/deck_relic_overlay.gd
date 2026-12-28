@@ -13,10 +13,10 @@ const RARITY_LABELS := {
 }
 
 const RARITY_COLORS := {
-	"starter": Color("#b8b2a6"),
-	"common": Color("#e8e4dc"),
-	"uncommon": Color("#4fc3f7"),
-	"rare": Color("#ffca28")
+	"starter": Color("#6b4c38"),
+	"common": Color("#543d2c"),
+	"uncommon": Color("#1f5c99"),
+	"rare": Color("#a86910")
 }
 
 
@@ -112,11 +112,11 @@ func open_deck(title: String, cards: Array) -> void:
 	for cat_key in ["food", "animal", "plant", "item"]:
 		var pill := PanelContainer.new()
 		var cat_col: Color = ThemeFactory.get_category_color(cat_key)
-		pill.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(cat_col.darkened(0.55), cat_col, 10, 2))
+		pill.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(cat_col.lightened(0.84), cat_col, 10, 2))
 		var lbl := Label.new()
 		lbl.text = " %s %d " % [ThemeFactory.get_category_label(cat_key), counts[cat_key]]
 		lbl.add_theme_font_size_override("font_size", 18)
-		lbl.add_theme_color_override("font_color", Color("#fff8ee"))
+		lbl.add_theme_color_override("font_color", cat_col.darkened(0.28))
 		pill.add_child(lbl)
 		stats_row.add_child(pill)
 	body.add_child(stats_row)
@@ -178,12 +178,12 @@ func open_relic_museum() -> void:
 
 
 func _build_shell(title_text: String, subtitle_text: String) -> VBoxContainer:
-	# 半透明深色遮罩（點擊外部區域也可關閉）
+	# 半透明深棕遮罩（點擊外部區域也可關閉）
 	var scrim := Button.new()
 	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scrim.flat = true
 	var scrim_style := StyleBoxFlat.new()
-	scrim_style.bg_color = Color(0.04, 0.03, 0.05, 0.86)
+	scrim_style.bg_color = Color(0.18, 0.11, 0.07, 0.72)
 	scrim.add_theme_stylebox_override("normal", scrim_style)
 	scrim.add_theme_stylebox_override("hover", scrim_style)
 	scrim.add_theme_stylebox_override("pressed", scrim_style)
@@ -203,7 +203,7 @@ func _build_shell(title_text: String, subtitle_text: String) -> VBoxContainer:
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1a171c"), Color("#d4a259"), 18, 3))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PAPER_BG, ThemeFactory.PANEL_BORDER, 18, 3))
 	margin.add_child(panel)
 
 	var inner_margin := MarginContainer.new()
@@ -229,17 +229,17 @@ func _build_shell(title_text: String, subtitle_text: String) -> VBoxContainer:
 	var title_lbl := Label.new()
 	title_lbl.text = title_text
 	title_lbl.add_theme_font_size_override("font_size", 28)
-	title_lbl.add_theme_color_override("font_color", Color("#f8e3b0"))
+	title_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	title_box.add_child(title_lbl)
 
 	var sub_lbl := Label.new()
 	sub_lbl.text = subtitle_text
 	sub_lbl.add_theme_font_size_override("font_size", 18)
-	sub_lbl.add_theme_color_override("font_color", Color("#c7bfb5"))
+	sub_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	title_box.add_child(sub_lbl)
 	header.add_child(title_box)
 
-	var close_btn := ThemeFactory.make_button("關閉", Color("#8c2f2d"), 22, 64)
+	var close_btn := ThemeFactory.make_button("關閉", ThemeFactory.GAJI_RED, 22, 64)
 	close_btn.custom_minimum_size = Vector2(116, 64)
 	close_btn.pressed.connect(close_overlay)
 	header.add_child(close_btn)
@@ -269,8 +269,8 @@ static func build_card_row(card_info: Dictionary) -> Control:
 
 	var card_panel := PanelContainer.new()
 	card_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var border_col: Color = Color("#76e088") if upgraded else cat_color
-	card_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#252029"), border_col, 14, 2))
+	var border_col: Color = ThemeFactory.GAJI_GREEN if upgraded else cat_color
+	card_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, border_col, 14, 2))
 
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 14)
@@ -319,13 +319,13 @@ static func build_card_row(card_info: Dictionary) -> Control:
 	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_lbl.add_theme_font_size_override("font_size", 22)
-	name_lbl.add_theme_color_override("font_color", Color("#8cf29b") if upgraded else Color("#fff8ee"))
+	name_lbl.add_theme_color_override("font_color", Color("#1e6b38") if upgraded else ThemeFactory.INK)
 	top_line.add_child(name_lbl)
 
 	var tag_lbl := Label.new()
 	tag_lbl.text = "%s・%s" % [ThemeFactory.get_category_label(category), RARITY_LABELS.get(rarity, "普通")]
 	tag_lbl.add_theme_font_size_override("font_size", 16)
-	tag_lbl.add_theme_color_override("font_color", RARITY_COLORS.get(rarity, Color("#e8e4dc")))
+	tag_lbl.add_theme_color_override("font_color", RARITY_COLORS.get(rarity, ThemeFactory.INK_MUTED))
 	top_line.add_child(tag_lbl)
 
 	var desc_lbl := Label.new()
@@ -334,7 +334,7 @@ static func build_card_row(card_info: Dictionary) -> Control:
 		desc_lbl.text += "（消耗）"
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_lbl.add_theme_font_size_override("font_size", 19)
-	desc_lbl.add_theme_color_override("font_color", Color("#f2ece4"))
+	desc_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	info_col.add_child(desc_lbl)
 
 	var flavor_text: String = str(card_info.get("flavor", ""))
@@ -343,7 +343,7 @@ static func build_card_row(card_info: Dictionary) -> Control:
 		flavor_lbl.text = flavor_text
 		flavor_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		flavor_lbl.add_theme_font_size_override("font_size", 16)
-		flavor_lbl.add_theme_color_override("font_color", Color("#c8b698"))
+		flavor_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 		info_col.add_child(flavor_lbl)
 
 	var preview_text: String = str(card_info.get("preview_text", ""))
@@ -352,7 +352,7 @@ static func build_card_row(card_info: Dictionary) -> Control:
 		preview_lbl.text = preview_text
 		preview_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		preview_lbl.add_theme_font_size_override("font_size", 18)
-		preview_lbl.add_theme_color_override("font_color", Color("#8cf29b"))
+		preview_lbl.add_theme_color_override("font_color", Color("#1e6b38"))
 		info_col.add_child(preview_lbl)
 
 	return card_panel
@@ -361,8 +361,8 @@ static func build_card_row(card_info: Dictionary) -> Control:
 static func build_relic_row(relic: Dictionary, unlocked: bool) -> Control:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var bg := Color("#262028") if unlocked else Color("#1c1920")
-	var border := Color("#e0b15e") if unlocked else Color("#554e5e")
+	var bg := ThemeFactory.PANEL_BG_SOFT if unlocked else Color("#e4d8c3")
+	var border := ThemeFactory.GOLD if unlocked else Color("#9e8b74")
 	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(bg, border, 14, 2))
 
 	var pad := MarginContainer.new()
@@ -376,7 +376,7 @@ static func build_relic_row(relic: Dictionary, unlocked: bool) -> Control:
 	hbox.add_theme_constant_override("separation", 14)
 	pad.add_child(hbox)
 
-	var icon_tint: Color = Color.WHITE if unlocked else Color(0.35, 0.32, 0.4, 0.75)
+	var icon_tint: Color = Color.WHITE if unlocked else Color(0.42, 0.35, 0.28, 0.55)
 	var icon_ctrl: Control = IconRenderer.create_icon(str(relic.get("icon", "gaji_bag")), Vector2(64, 64), icon_tint)
 	hbox.add_child(icon_ctrl)
 
@@ -390,18 +390,18 @@ static func build_relic_row(relic: Dictionary, unlocked: bool) -> Control:
 	title_lbl.text = relic_name if unlocked else "【未拾獲】%s" % relic_name
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_lbl.add_theme_font_size_override("font_size", 22)
-	title_lbl.add_theme_color_override("font_color", Color("#ffd98a") if unlocked else Color("#9a92a0"))
+	title_lbl.add_theme_color_override("font_color", ThemeFactory.INK if unlocked else ThemeFactory.INK_MUTED)
 	col.add_child(title_lbl)
 
 	var eff_lbl := Label.new()
 	eff_lbl.text = "效果：" + str(relic.get("effect_text", ""))
 	eff_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	eff_lbl.add_theme_font_size_override("font_size", 18)
-	eff_lbl.add_theme_color_override("font_color", Color("#a9e3b8") if unlocked else Color("#7d7785"))
+	eff_lbl.add_theme_color_override("font_color", Color("#1e6b38") if unlocked else ThemeFactory.INK_MUTED)
 	col.add_child(eff_lbl)
 
 	var story_box := PanelContainer.new()
-	story_box.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#19151c"), Color("#4f4234"), 10, 1))
+	story_box.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PAPER_BG, Color("#bca484"), 10, 1))
 	var story_pad := MarginContainer.new()
 	story_pad.add_theme_constant_override("margin_left", 10)
 	story_pad.add_theme_constant_override("margin_right", 10)
@@ -412,10 +412,10 @@ static func build_relic_row(relic: Dictionary, unlocked: bool) -> Control:
 	var story_lbl := Label.new()
 	if unlocked:
 		story_lbl.text = "「%s」" % str(relic.get("story", ""))
-		story_lbl.add_theme_color_override("font_color", Color("#f0dec0"))
+		story_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	else:
 		story_lbl.text = "在茄芷袋的某個年代裡，仍留著這件阿嬤的舊物……於冒險中拾獲即可喚醒完整故事。"
-		story_lbl.add_theme_color_override("font_color", Color("#8b8394"))
+		story_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	story_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	story_lbl.add_theme_font_size_override("font_size", 18)
 	story_pad.add_child(story_lbl)
@@ -459,7 +459,7 @@ func _make_empty_label(text_str: String) -> Label:
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lbl.add_theme_font_size_override("font_size", 20)
-	lbl.add_theme_color_override("font_color", Color("#b8b0a6"))
+	lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	return lbl
 
 
@@ -475,9 +475,13 @@ static func show_card_picker(parent: Node, title: String, subtitle: String, card
 ## 製作整張可點擊的選項卡片（標題＋說明文字，不會溢出且支援自動換行）。
 ## 回傳 PanelContainer，可用 get_meta("button") 取得內部 Button 以連接 pressed 訊號。
 static func make_choice_card(title: String, desc: String, bg: Color, border: Color, enabled: bool = true, title_size: int = 24, desc_size: int = 19) -> PanelContainer:
+	var is_light_bg: bool = bg.get_luminance() > 0.50
+	var actual_bg: Color = bg if enabled else (Color("#dfd3bf") if is_light_bg else bg.darkened(0.45))
+	var actual_border: Color = border if enabled else Color("#a6957e")
+
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(bg if enabled else bg.darkened(0.45), border if enabled else Color("#4a4454"), 16, 3))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(actual_bg, actual_border, 16, 3))
 
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 18)
@@ -492,12 +496,15 @@ static func make_choice_card(title: String, desc: String, bg: Color, border: Col
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pad.add_child(col)
 
+	var title_col: Color = (ThemeFactory.INK if enabled else Color("#8a7866")) if is_light_bg else (Color("#fff4dc") if enabled else Color("#8d8696"))
+	var desc_col: Color = (ThemeFactory.INK_MUTED if enabled else Color("#968574")) if is_light_bg else (Color("#e4dccf") if enabled else Color("#7a7483"))
+
 	var title_lbl := Label.new()
 	title_lbl.text = title
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_lbl.add_theme_font_size_override("font_size", title_size)
-	title_lbl.add_theme_color_override("font_color", Color("#fff4dc") if enabled else Color("#8d8696"))
+	title_lbl.add_theme_color_override("font_color", title_col)
 	col.add_child(title_lbl)
 
 	if not desc.is_empty():
@@ -506,7 +513,7 @@ static func make_choice_card(title: String, desc: String, bg: Color, border: Col
 		desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		desc_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		desc_lbl.add_theme_font_size_override("font_size", desc_size)
-		desc_lbl.add_theme_color_override("font_color", Color("#e4dccf") if enabled else Color("#7a7483"))
+		desc_lbl.add_theme_color_override("font_color", desc_col)
 		col.add_child(desc_lbl)
 		panel.set_meta("desc_label", desc_lbl)
 	panel.set_meta("title_label", title_lbl)

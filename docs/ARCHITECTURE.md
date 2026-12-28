@@ -98,10 +98,15 @@ title ──(start_run)──> [GameState.start_new_run()] ──> map
 
 ---
 
-## 5. 視覺主題與向量圖示
+## 5. 視覺主題與手繪水彩素材
 
-- **`ThemeFactory`**（`res://scripts/ui/theme_factory.gd`）：自動偵測 Windows / Android / Linux / macOS 繁體中文字型（微軟正黑體 / Noto Sans TC / PingFang TC），並提供茄芷袋紅（`#c83e3b`）、綠（`#2d7d46`）、藍（`#1f5c99`）編織底圖與統一按鈕／面板樣式。
-- **`IconRenderer`**（`res://scripts/ui/icon_renderer.gd`）：針對全部 60 張卡牌、14 件遺物、14 種敵人與魔王、10 個渡口事件及地圖節點提供專屬 2D 向量繪製；未登錄名稱則以雜湊生成台灣花磚紋章作為 fallback。
+- **`assets/sprites/sprite_manifest.json`**：集中管理 47 張手繪台灣水彩去背 PNG 素材與 149 組圖示鍵值對照（`icons`、`scenes`、`ui`、`pwa_icons`），涵蓋全部 60 張卡牌、14 件遺物、14 種敵人與魔王、10 個渡口事件、場景背景與 UI 數值圖示。
+- **`IconRenderer`**（`res://scripts/ui/icon_renderer.gd`）：讀取並快取 `sprite_manifest.json` 與 PNG `Texture2D`，提供：
+  - `create_icon(icon_name, size, tint)`：回傳等比置中 `TextureRect`
+  - `create_scene_background(scene_key, tint, stretch_mode)`：載入手繪場景圖（`title` / `yushan` / `shop` / `kitchen` / `lantern_alley` / `old_street` 及畫面別名 `map` / `rest` / `event` / `battle` / `ending`）
+  - `get_ui_icon(key, size, tint)`：載入手繪 UI 數值圖示（`heart` / `shield` / `fragment` / `energy` / `card_frame` / `tag_1` / `tag_2`）
+  - `get_texture(file_or_key)`：共用紋理快取查詢
+- **`ThemeFactory`**（`res://scripts/ui/theme_factory.gd`）：自動偵測 Windows / Android / Linux / macOS / Web 繁體中文字型，整體採用暖米色水彩紙張（`#F4EBDC`）、淡奶茶面板（`#EDE0C8`）、深棕墨字（`#3B2418`）與手繪 `border_gaji_strip.png` 茄芷袋編織邊條，並提供 `create_scene_backdrop(scene_key, paper_veil)` 與 `create_title_hero(max_height)` 供各畫面使用。
 
 ---
 

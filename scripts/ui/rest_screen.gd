@@ -33,22 +33,16 @@ func setup(payload: Dictionary = {}) -> void:
 	for child in get_children():
 		child.queue_free()
 
-	var bg: Control = ThemeFactory.create_gaji_background()
+	var bg: Control = ThemeFactory.create_scene_backdrop("kitchen", 0.68)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-
-	var warm_shade := ColorRect.new()
-	warm_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	warm_shade.color = Color(0.11, 0.06, 0.05, 0.80)
-	warm_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(warm_shade)
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 22)
 	margin.add_theme_constant_override("margin_right", 22)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 24)
+	margin.add_theme_constant_override("margin_top", 30)
+	margin.add_theme_constant_override("margin_bottom", 30)
 	add_child(margin)
 
 	var root_col := VBoxContainer.new()
@@ -73,7 +67,7 @@ func setup(payload: Dictionary = {}) -> void:
 
 	# 灶腳溫馨主視覺卡片
 	var hearth := PanelContainer.new()
-	hearth.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#2a1b17"), Color("#e89e4c"), 18, 3))
+	hearth.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, ThemeFactory.GOLD, 18, 3))
 	var h_pad := MarginContainer.new()
 	h_pad.add_theme_constant_override("margin_left", 20)
 	h_pad.add_theme_constant_override("margin_right", 20)
@@ -87,7 +81,7 @@ func setup(payload: Dictionary = {}) -> void:
 
 	var icon_center := CenterContainer.new()
 	var icon_box := PanelContainer.new()
-	icon_box.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#3d2218"), Color("#ffb75e"), 26, 2))
+	icon_box.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PAPER_BG, ThemeFactory.GOLD, 26, 2))
 	var ip := MarginContainer.new()
 	ip.add_theme_constant_override("margin_left", 18)
 	ip.add_theme_constant_override("margin_right", 18)
@@ -102,7 +96,7 @@ func setup(payload: Dictionary = {}) -> void:
 	title_lbl.text = "🔥 阿嬤的灶腳"
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_lbl.add_theme_font_size_override("font_size", 32)
-	title_lbl.add_theme_color_override("font_color", Color("#ffe0a6"))
+	title_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	h_col.add_child(title_lbl)
 
 	var desc_lbl := Label.new()
@@ -110,7 +104,7 @@ func setup(payload: Dictionary = {}) -> void:
 	desc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_lbl.add_theme_font_size_override("font_size", 20)
-	desc_lbl.add_theme_color_override("font_color", Color("#f2e4d3"))
+	desc_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	h_col.add_child(desc_lbl)
 	content.add_child(hearth)
 
@@ -125,7 +119,7 @@ func setup(payload: Dictionary = {}) -> void:
 
 func _build_mini_hud() -> Control:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1d1720"), Color("#b5894a"), 14, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG, ThemeFactory.PANEL_BORDER, 14, 2))
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 12)
 	pad.add_theme_constant_override("margin_right", 12)
@@ -140,19 +134,19 @@ func _build_mini_hud() -> Control:
 	_hp_lbl = Label.new()
 	_hp_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_hp_lbl.add_theme_font_size_override("font_size", 18)
-	_hp_lbl.add_theme_color_override("font_color", Color("#ff8b8b"))
+	_hp_lbl.add_theme_color_override("font_color", Color("#b82d2a"))
 	row.add_child(_hp_lbl)
 
 	_gold_lbl = Label.new()
 	_gold_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_gold_lbl.add_theme_font_size_override("font_size", 18)
-	_gold_lbl.add_theme_color_override("font_color", Color("#ffd966"))
+	_gold_lbl.add_theme_color_override("font_color", Color("#9c6514"))
 	row.add_child(_gold_lbl)
 
 	_frag_lbl = Label.new()
 	_frag_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_frag_lbl.add_theme_font_size_override("font_size", 18)
-	_frag_lbl.add_theme_color_override("font_color", Color("#94d4ff"))
+	_frag_lbl.add_theme_color_override("font_color", Color("#1a528a"))
 	row.add_child(_frag_lbl)
 
 	_deck_btn = ThemeFactory.make_button("牌組", Color("#1f5c99"), 18, 60)
@@ -193,8 +187,8 @@ func _build_rest_options() -> void:
 	var opt_heal := DeckRelicOverlay.make_choice_card(
 		"🍲 喝碗熱湯歇口氣",
 		"回復 35%% 最大生命（+%d 點生命，目前 %d / %d）" % [heal_amt, GameState.hp, GameState.max_hp],
-		Color("#255736"),
-		Color("#74e095"),
+		Color("#e7f3ea"),
+		ThemeFactory.GAJI_GREEN,
 		true,
 		24,
 		19
@@ -220,8 +214,8 @@ func _build_rest_options() -> void:
 	var opt_upg := DeckRelicOverlay.make_choice_card(
 		"✨ 在灶邊擦亮回憶（升級 1 張卡牌）",
 		"挑選牌組中 1 張尚未升級的卡牌進行強化（可升級 %d 張）" % upgradable.size() if can_upgrade else "牌組中所有卡牌皆已升級至最高狀態！",
-		Color("#6e451e"),
-		Color("#f5c26b"),
+		Color("#f7ecd6"),
+		ThemeFactory.GOLD,
 		can_upgrade,
 		24,
 		19
@@ -239,8 +233,8 @@ func _build_rest_options() -> void:
 	var opt_frag := DeckRelicOverlay.make_choice_card(
 		"🔎 翻找袋縫（獲得 12 記憶碎片）",
 		"在紅綠藍尼龍袋縫裡仔細翻找，拾回散落的 12 枚記憶碎片（跨局永久保留）",
-		Color("#1f446e"),
-		Color("#7cc4ff"),
+		Color("#e5eff8"),
+		ThemeFactory.GAJI_BLUE,
 		true,
 		24,
 		19
@@ -308,7 +302,7 @@ func _show_done_card(warm_msg: String, effect_summary: String) -> void:
 		child.queue_free()
 
 	var done_panel := PanelContainer.new()
-	done_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#202a22"), Color("#7ce098"), 16, 2))
+	done_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#e7f3ea"), ThemeFactory.GAJI_GREEN, 16, 2))
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 20)
 	pad.add_theme_constant_override("margin_right", 20)
@@ -325,7 +319,7 @@ func _show_done_card(warm_msg: String, effect_summary: String) -> void:
 	msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	msg_lbl.add_theme_font_size_override("font_size", 22)
-	msg_lbl.add_theme_color_override("font_color", Color("#f7eedc"))
+	msg_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	v.add_child(msg_lbl)
 
 	var sum_lbl := Label.new()
@@ -333,7 +327,7 @@ func _show_done_card(warm_msg: String, effect_summary: String) -> void:
 	sum_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sum_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sum_lbl.add_theme_font_size_override("font_size", 20)
-	sum_lbl.add_theme_color_override("font_color", Color("#ffe596"))
+	sum_lbl.add_theme_color_override("font_color", Color("#1e6b38"))
 	v.add_child(sum_lbl)
 
 	_options_box.add_child(done_panel)

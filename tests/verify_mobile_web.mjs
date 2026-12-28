@@ -47,6 +47,9 @@ const requiredFiles = [
   'mobile-web/manifest.json',
   'mobile-web/sw.js',
   'mobile-web/icon.svg',
+  'mobile-web/apple-touch-icon.png',
+  'mobile-web/icon-192.png',
+  'mobile-web/icon-512.png',
   'mobile-web/css/mobile.css',
   'mobile-web/js/icons.js',
   'mobile-web/js/sfx.js',
@@ -80,12 +83,28 @@ console.log('=== 2. Manifest / HTML / CSS 檢查 ===');
 const manifest = JSON.parse(fs.readFileSync(path.join(WEB_DIR, 'manifest.json'), 'utf8'));
 check(Boolean(manifest.name && manifest.short_name), 'manifest.json 具 name 與 short_name');
 check(manifest.display === 'standalone', `manifest.display 應為 standalone，實際 ${manifest.display}`);
+check(manifest.start_url === './' && manifest.scope === './', `manifest start_url/scope 應為 "./"，實際 ${manifest.start_url} / ${manifest.scope}`);
 check(String(manifest.orientation || '').includes('portrait'), `manifest.orientation 應為 portrait，實際 ${manifest.orientation}`);
-check(Array.isArray(manifest.icons) && manifest.icons.length >= 1, 'manifest.icons 非空');
+check(Array.isArray(manifest.icons) && manifest.icons.length >= 3, 'manifest.icons 包含 192/512 PNG 與 SVG');
+
+// 檢查 PNG 檔頭與精準尺寸 (IHDR)
+const pngSpecs = [
+  ['mobile-web/apple-touch-icon.png', 180, 180],
+  ['mobile-web/icon-192.png', 192, 192],
+  ['mobile-web/icon-512.png', 512, 512],
+];
+for (const [rel, expW, expH] of pngSpecs) {
+  const buf = fs.readFileSync(path.join(ROOT, rel));
+  const isPng = buf.length > 24 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47;
+  const w = isPng ? buf.readUInt32BE(16) : 0;
+  const h = isPng ? buf.readUInt32BE(20) : 0;
+  check(isPng && w === expW && h === expH, `PNG 驗證 ${rel}: 預期 ${expW}x${expH}，實際 ${w}x${h}`);
+}
 
 const html = fs.readFileSync(path.join(WEB_DIR, 'index.html'), 'utf8');
 check(html.includes('viewport-fit=cover'), 'index.html 包含 viewport-fit=cover');
 check(html.includes('apple-mobile-web-app-capable'), 'index.html 包含 apple-mobile-web-app-capable');
+check(html.includes('apple-touch-icon.png'), 'index.html 引入 apple-touch-icon.png');
 check(html.includes('manifest.json'), 'index.html 引入 manifest.json');
 
 const css = fs.readFileSync(path.join(WEB_DIR, 'css/mobile.css'), 'utf8');
@@ -127,7 +146,9 @@ check(ds.enemiesAll.length === 14, `DataStore 載入 14 種敵人（實際 ${ds.
 check(ds.eventsAll.length === 10, `DataStore 載入 10 個事件（實際 ${ds.eventsAll.length}）`);
 check(ds.metaUpgrades.length === 6, `DataStore 載入 6 項升級（實際 ${ds.metaUpgrades.length}）`);
 
-// 圖示完整度檢查
+// 手繪水彩 PNG 圖示完整度檢查
+const SPRITE_DIR = path.join(WEB_DIR, 'assets/sprites');
+check(fs.existsSync(path.join(SPRITE_DIR, 'sprite_manifest.json')), 'mobile-web/assets/sprites/sprite_manifest.json 存在');
 const missingIcons = [];
 for (const cid of ds.cardsOrdered) {
   const c = ds.getCard(cid, false);
@@ -147,8 +168,23 @@ for (const e of ds.enemiesAll) {
 for (const ev of ds.eventsAll) {
   if (!GajiIcons.hasIcon(ev.icon)) missingIcons.push(`event:${ev.icon}`);
 }
-check(missingIcons.length === 0, `SVG 圖示 100% 涵蓋無缺漏（缺漏：${missingIcons.join(', ')}）`);
-check(GajiIcons.getSvg('unknown_xyz').includes('<svg'), '未知圖示安全回退花磚 SVG');
+check(missingIcons.length === 0, `手繪水彩 PNG 圖示 100% 涵蓋無缺漏（缺漏：${missingIcons.join(', ')}）`);
+check(GajiIcons.getImg('unknown_xyz').includes('<img') && GajiIcons.getImg('unknown_xyz').includes('gaji_bag.png'), '未知圖示安全回退手繪茄芷袋 PNG');
+
+const spriteFiles = GajiIcons.listFiles();
+let missingPngFiles = [];
+for (const fname of spriteFiles) {
+  const fp = path.join(SPRITE_DIR, fname);
+  if (!fs.existsSync(fp)) {
+    missingPngFiles.push(fname);
+  } else {
+    const b = fs.readFileSync(fp);
+    if (!(b.length > 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47)) {
+      missingPngFiles.push(`${fname}(invalid_png)`);
+    }
+  }
+}
+check(missingPngFiles.length === 0 && spriteFiles.length >= 40, `全部 ${spriteFiles.length} 張手繪 PNG 存在且檔頭有效（缺漏：${missingPngFiles.join(', ')}）`);
 
 // 地圖連通性（40 次）
 for (let t = 0; t < 40; t++) {

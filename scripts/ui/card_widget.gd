@@ -15,10 +15,10 @@ const TOUCH_MOUSE_DEDUP_MS := 90
 enum GestureMode { NONE, HORIZONTAL_SCROLL, VERTICAL_PLAY }
 
 const RARITY_BADGES := {
-	"starter": {"text": "基礎", "color": Color("#c8c0b4")},
-	"common": {"text": "普通", "color": Color("#ece6dc")},
-	"uncommon": {"text": "罕見", "color": Color("#5fd3ff")},
-	"rare": {"text": "稀有", "color": Color("#ffd54f")},
+	"starter": {"text": "基礎", "color": Color("#f5ebd6")},
+	"common": {"text": "普通", "color": Color("#ffffff")},
+	"uncommon": {"text": "罕見", "color": Color("#d4f4ff")},
+	"rare": {"text": "稀有", "color": Color("#fff0a6")},
 }
 
 signal card_tapped(hand_index: int)
@@ -107,11 +107,11 @@ func _build_structure() -> void:
 	_cat_label.add_theme_font_size_override("font_size", 13)
 	header_hbox.add_child(_cat_label)
 
-	# 中央插畫區
+	# 中央插畫區（暖白水彩紙底，讓手繪透明 PNG 更立體清晰）
 	var art_frame := PanelContainer.new()
 	art_frame.custom_minimum_size = Vector2(0, 62)
 	art_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var art_style := ThemeFactory.make_panel_style(Color("#181219"), Color("#56463b"), 8, 1)
+	var art_style := ThemeFactory.make_panel_style(Color("#fdf9f0"), Color("#c7ae8e"), 8, 1)
 	art_style.shadow_size = 0
 	art_style.content_margin_left = 4
 	art_style.content_margin_right = 4
@@ -144,7 +144,7 @@ func _build_structure() -> void:
 	_desc_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_desc_label.add_theme_font_override("font", ThemeFactory.get_font(false))
 	_desc_label.add_theme_font_size_override("font_size", 13)
-	_desc_label.add_theme_color_override("font_color", Color("#f2eae0"))
+	_desc_label.add_theme_color_override("font_color", ThemeFactory.INK)
 	vbox.add_child(_desc_label)
 
 	# 底部台味風味語提示
@@ -156,7 +156,7 @@ func _build_structure() -> void:
 	_flavor_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flavor_label.add_theme_font_override("font", ThemeFactory.get_font(false))
 	_flavor_label.add_theme_font_size_override("font_size", 11)
-	_flavor_label.add_theme_color_override("font_color", Color("#cbb597"))
+	_flavor_label.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	vbox.add_child(_flavor_label)
 
 	# 上滑打出即時提示（預設隱藏）
@@ -166,7 +166,7 @@ func _build_structure() -> void:
 	_drag_hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_drag_hint_label.add_theme_font_override("font", ThemeFactory.get_font(true))
 	_drag_hint_label.add_theme_font_size_override("font_size", 13)
-	_drag_hint_label.add_theme_color_override("font_color", Color("#7dff9b"))
+	_drag_hint_label.add_theme_color_override("font_color", Color("#1e6e36"))
 	_drag_hint_label.visible = false
 	vbox.add_child(_drag_hint_label)
 
@@ -225,7 +225,7 @@ func setup_card(data: Dictionary, index: int, cost: int, is_playable: bool, is_s
 
 	# 卡名、效果、台味語
 	_name_label.text = str(card_data.get("name", "神秘卡牌"))
-	_name_label.add_theme_color_override("font_color", Color("#8cf29b") if upgraded else Color("#fff7e8"))
+	_name_label.add_theme_color_override("font_color", Color("#1e6e36") if upgraded else ThemeFactory.INK)
 
 	var desc_str: String = str(card_data.get("description", ""))
 	if bool(card_data.get("exhaust", false)):
@@ -248,23 +248,23 @@ func _refresh_visual_state() -> void:
 	var category: String = str(card_data.get("category", "food"))
 	var cat_color: Color = ThemeFactory.get_category_color(category)
 
-	var bg_col: Color = Color("#261f29") if playable else Color("#1b171d")
-	var border_col: Color = cat_color if playable else Color("#524a58")
+	var bg_col: Color = Color("#f9f3e6") if playable else Color("#e3d8c4")
+	var border_col: Color = cat_color if playable else Color("#9c8a74")
 	var border_w: int = 2
 	var is_vertical_dragging: bool = (_gesture_mode == GestureMode.VERTICAL_PLAY)
 	var ready_to_play: bool = is_vertical_dragging and _drag_offset_y <= -DRAG_PLAY_THRESHOLD
 
 	if ready_to_play:
-		bg_col = Color("#1f3a29")
-		border_col = Color("#7dff9b")
+		bg_col = Color("#e4f6e8")
+		border_col = Color("#2d7d46")
 		border_w = 4
 	elif is_vertical_dragging:
-		bg_col = Color("#2e2636")
-		border_col = Color("#ffe082")
+		bg_col = Color("#fff5d6")
+		border_col = Color("#c98a24")
 		border_w = 3
 	elif selected:
-		bg_col = Color("#342838")
-		border_col = Color("#ffd966")
+		bg_col = Color("#fff8e0")
+		border_col = Color("#c98a24")
 		border_w = 4
 
 	var card_style := ThemeFactory.make_panel_style(bg_col, border_col, 14, border_w)
@@ -274,14 +274,14 @@ func _refresh_visual_state() -> void:
 	card_style.content_margin_bottom = 0
 	add_theme_stylebox_override("panel", card_style)
 
-	modulate = Color.WHITE if playable else Color(0.76, 0.73, 0.78, 0.92)
+	modulate = Color.WHITE if playable else Color(0.86, 0.83, 0.78, 0.92)
 	if ready_to_play:
 		_drag_hint_label.text = "▲ 放開直接打出！"
-		_drag_hint_label.add_theme_color_override("font_color", Color("#7dff9b"))
+		_drag_hint_label.add_theme_color_override("font_color", Color("#1e6e36"))
 		_drag_hint_label.visible = true
 	elif is_vertical_dragging and _drag_offset_y < -GESTURE_LOCK_DIST:
 		_drag_hint_label.text = "▲ 繼續上滑出牌"
-		_drag_hint_label.add_theme_color_override("font_color", Color("#ffe082"))
+		_drag_hint_label.add_theme_color_override("font_color", Color("#9e6214"))
 		_drag_hint_label.visible = true
 	else:
 		_drag_hint_label.visible = false

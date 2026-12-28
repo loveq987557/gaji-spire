@@ -187,17 +187,17 @@ func _play_sfx(sfx_name: String) -> void:
 func _build_ui() -> void:
 	_ui_built = true
 
-	# 1. 茄芷袋編織背景
-	var bg: Control = ThemeFactory.create_gaji_background(0.64)
+	# 1. 手繪水彩紅燈籠老街背景＋暖米紙張與茄芷袋織紋上下邊條
+	var bg: Control = ThemeFactory.create_scene_backdrop("lantern_alley", 0.74)
 	add_child(bg)
 
-	# 2. 主直向版面容器
+	# 2. 主直向版面容器（上下留白 26px 避開 22px 茄芷袋編織邊條）
 	var root_margin := MarginContainer.new()
 	root_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_margin.add_theme_constant_override("margin_left", 12)
 	root_margin.add_theme_constant_override("margin_right", 12)
-	root_margin.add_theme_constant_override("margin_top", 10)
-	root_margin.add_theme_constant_override("margin_bottom", 12)
+	root_margin.add_theme_constant_override("margin_top", 26)
+	root_margin.add_theme_constant_override("margin_bottom", 26)
 	add_child(root_margin)
 
 	_main_vbox = VBoxContainer.new()
@@ -211,7 +211,7 @@ func _build_ui() -> void:
 
 	# ── 區塊二：單行戰況提示條 ──
 	var log_panel := PanelContainer.new()
-	var log_style := ThemeFactory.make_panel_style(Color(0.11, 0.08, 0.09, 0.85), Color("#6e533e"), 10, 1)
+	var log_style := ThemeFactory.make_panel_style(Color(0.97, 0.94, 0.88, 0.92), Color("#a8845e"), 10, 1)
 	log_style.shadow_size = 0
 	log_style.content_margin_left = 12
 	log_style.content_margin_right = 12
@@ -224,7 +224,7 @@ func _build_ui() -> void:
 	_log_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_log_label.max_lines_visible = 1
 	_log_label.add_theme_font_size_override("font_size", 16)
-	_log_label.add_theme_color_override("font_color", Color("#f8e4bc"))
+	_log_label.add_theme_color_override("font_color", ThemeFactory.INK)
 	log_panel.add_child(_log_label)
 	_main_vbox.add_child(log_panel)
 
@@ -249,7 +249,7 @@ func _build_ui() -> void:
 	# ── 區塊六：橫向可捲動手牌區 ──
 	var hand_panel := PanelContainer.new()
 	hand_panel.custom_minimum_size = Vector2(0, 256)
-	var hand_style := ThemeFactory.make_panel_style(Color(0.08, 0.06, 0.08, 0.65), Color("#5e4637"), 14, 1)
+	var hand_style := ThemeFactory.make_panel_style(Color(0.91, 0.85, 0.75, 0.82), Color("#8c6848"), 14, 2)
 	hand_style.shadow_size = 0
 	hand_style.content_margin_left = 6
 	hand_style.content_margin_right = 6
@@ -299,7 +299,7 @@ func _build_ui() -> void:
 
 func _build_top_hud() -> PanelContainer:
 	var panel := PanelContainer.new()
-	var style := ThemeFactory.make_panel_style(Color(0.12, 0.08, 0.07, 0.92), Color("#b07d47"), 14, 2)
+	var style := ThemeFactory.make_panel_style(Color(0.95, 0.90, 0.81, 0.94), ThemeFactory.PANEL_BORDER, 14, 2)
 	style.content_margin_left = 12
 	style.content_margin_right = 12
 	style.content_margin_top = 8
@@ -310,9 +310,9 @@ func _build_top_hud() -> PanelContainer:
 	vbox.add_theme_constant_override("separation", 6)
 	panel.add_child(vbox)
 
-	# 上排：年代層數 + 生命/銅板/記憶碎片 + 牌組按鈕
+	# 上排：年代層數 + 手繪圖示狀態（HP / 銅板 / 記憶碎片）+ 牌組按鈕
 	var row1 := HBoxContainer.new()
-	row1.add_theme_constant_override("separation", 8)
+	row1.add_theme_constant_override("separation", 6)
 	vbox.add_child(row1)
 
 	_era_label = Label.new()
@@ -321,17 +321,25 @@ func _build_top_hud() -> PanelContainer:
 	_era_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_era_label.add_theme_font_override("font", ThemeFactory.get_font(true))
 	_era_label.add_theme_font_size_override("font_size", 18)
-	_era_label.add_theme_color_override("font_color", Color("#ffd98a"))
+	_era_label.add_theme_color_override("font_color", Color("#8c2d23"))
 	row1.add_child(_era_label)
 
-	_hp_top_label = _make_hud_stat_label("❤️ 70/70", Color("#ff8a80"))
-	row1.add_child(_hp_top_label)
+	var hp_chip := HBoxContainer.new()
+	hp_chip.add_theme_constant_override("separation", 3)
+	hp_chip.add_child(_create_ui_icon_safe("heart", Vector2(20, 20)))
+	_hp_top_label = _make_hud_stat_label("70/70", Color("#b52d2a"))
+	hp_chip.add_child(_hp_top_label)
+	row1.add_child(hp_chip)
 
-	_gold_top_label = _make_hud_stat_label("🪙 99", Color("#ffd54f"))
+	_gold_top_label = _make_hud_stat_label("🪙 99", Color("#9c6210"))
 	row1.add_child(_gold_top_label)
 
-	_frag_top_label = _make_hud_stat_label("✨ 0", Color("#c5b3ff"))
-	row1.add_child(_frag_top_label)
+	var frag_chip := HBoxContainer.new()
+	frag_chip.add_theme_constant_override("separation", 3)
+	frag_chip.add_child(_create_ui_icon_safe("fragment", Vector2(20, 20)))
+	_frag_top_label = _make_hud_stat_label("0", Color("#5a3b8c"))
+	frag_chip.add_child(_frag_top_label)
+	row1.add_child(frag_chip)
 
 	var deck_btn := ThemeFactory.make_button("牌組", Color("#1f5c99"), 16, 44)
 	deck_btn.custom_minimum_size = Vector2(76, 44)
@@ -375,7 +383,7 @@ func _make_hud_stat_label(initial_text: String, col: Color) -> Label:
 
 func _build_summon_zone() -> PanelContainer:
 	var panel := PanelContainer.new()
-	var style := ThemeFactory.make_panel_style(Color(0.09, 0.14, 0.12, 0.85), Color("#2d7d46"), 12, 2)
+	var style := ThemeFactory.make_panel_style(Color(0.91, 0.94, 0.88, 0.93), ThemeFactory.GAJI_GREEN, 12, 2)
 	style.shadow_size = 0
 	style.content_margin_left = 10
 	style.content_margin_right = 10
@@ -391,7 +399,7 @@ func _build_summon_zone() -> PanelContainer:
 	caption.text = "台灣神獸召喚區（回合結束自動支援）"
 	caption.add_theme_font_override("font", ThemeFactory.get_font(true))
 	caption.add_theme_font_size_override("font_size", 14)
-	caption.add_theme_color_override("font_color", Color("#9be7b5"))
+	caption.add_theme_color_override("font_color", Color("#1e5c31"))
 	vbox.add_child(caption)
 
 	_summon_row = HBoxContainer.new()
@@ -411,7 +419,7 @@ func _build_summon_zone() -> PanelContainer:
 
 func _build_player_status_bar() -> PanelContainer:
 	_player_bar_panel = PanelContainer.new()
-	var style := ThemeFactory.make_panel_style(Color(0.14, 0.10, 0.11, 0.92), Color("#c83e3b"), 14, 2)
+	var style := ThemeFactory.make_panel_style(Color(0.95, 0.90, 0.81, 0.95), ThemeFactory.GAJI_RED, 14, 2)
 	style.content_margin_left = 10
 	style.content_margin_right = 10
 	style.content_margin_top = 8
@@ -422,7 +430,7 @@ func _build_player_status_bar() -> PanelContainer:
 	hbox.add_theme_constant_override("separation", 10)
 	_player_bar_panel.add_child(hbox)
 
-	# 左：能量球
+	# 左：能量球（搭配手繪閃電氣力圖示）
 	_energy_orb_panel = PanelContainer.new()
 	_energy_orb_panel.custom_minimum_size = Vector2(68, 68)
 	hbox.add_child(_energy_orb_panel)
@@ -432,12 +440,17 @@ func _build_player_status_bar() -> PanelContainer:
 	energy_vbox.add_theme_constant_override("separation", -2)
 	_energy_orb_panel.add_child(energy_vbox)
 
+	var e_top := HBoxContainer.new()
+	e_top.alignment = BoxContainer.ALIGNMENT_CENTER
+	e_top.add_theme_constant_override("separation", 2)
+	e_top.add_child(_create_ui_icon_safe("energy", Vector2(14, 14)))
 	var e_cap := Label.new()
 	e_cap.text = "氣力"
 	e_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	e_cap.add_theme_font_size_override("font_size", 10)
-	e_cap.add_theme_color_override("font_color", Color("#fff4cc"))
-	energy_vbox.add_child(e_cap)
+	e_cap.add_theme_color_override("font_color", Color("#fff8dc"))
+	e_top.add_child(e_cap)
+	energy_vbox.add_child(e_top)
 
 	_energy_label = Label.new()
 	_energy_label.text = "3/3"
@@ -483,17 +496,21 @@ func _build_player_status_bar() -> PanelContainer:
 	_player_block_badge = PanelContainer.new()
 	var blk_style := ThemeFactory.make_panel_style(Color("#1f5c99"), Color("#89c4ff"), 10, 2)
 	blk_style.shadow_size = 0
-	blk_style.content_margin_left = 8
+	blk_style.content_margin_left = 6
 	blk_style.content_margin_right = 8
 	blk_style.content_margin_top = 2
 	blk_style.content_margin_bottom = 2
 	_player_block_badge.add_theme_stylebox_override("panel", blk_style)
+	var blk_hbox := HBoxContainer.new()
+	blk_hbox.add_theme_constant_override("separation", 4)
+	blk_hbox.add_child(_create_ui_icon_safe("shield", Vector2(18, 18)))
 	_player_block_label = Label.new()
-	_player_block_label.text = "🛡️ 0"
+	_player_block_label.text = "0"
 	_player_block_label.add_theme_font_override("font", ThemeFactory.get_font(true))
 	_player_block_label.add_theme_font_size_override("font_size", 16)
-	_player_block_label.add_theme_color_override("font_color", Color("#e3f2ff"))
-	_player_block_badge.add_child(_player_block_label)
+	_player_block_label.add_theme_color_override("font_color", Color("#ffffff"))
+	blk_hbox.add_child(_player_block_label)
+	_player_block_badge.add_child(blk_hbox)
 	hp_row.add_child(_player_block_badge)
 
 	_player_status_row = HBoxContainer.new()
@@ -502,7 +519,7 @@ func _build_player_status_bar() -> PanelContainer:
 
 	# 右：回合數徽章
 	var turn_box := PanelContainer.new()
-	var turn_style := ThemeFactory.make_panel_style(Color("#2a201b"), Color("#9c7853"), 10, 1)
+	var turn_style := ThemeFactory.make_panel_style(Color("#f7efe0"), Color("#a67c52"), 10, 1)
 	turn_style.shadow_size = 0
 	turn_style.content_margin_left = 8
 	turn_style.content_margin_right = 8
@@ -515,7 +532,7 @@ func _build_player_status_bar() -> PanelContainer:
 	_turn_badge_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_turn_badge_label.add_theme_font_override("font", ThemeFactory.get_font(true))
 	_turn_badge_label.add_theme_font_size_override("font_size", 14)
-	_turn_badge_label.add_theme_color_override("font_color", Color("#f8dfb2"))
+	_turn_badge_label.add_theme_color_override("font_color", ThemeFactory.INK)
 	turn_box.add_child(_turn_badge_label)
 	hbox.add_child(turn_box)
 
@@ -557,7 +574,7 @@ func _build_card_preview_popup() -> void:
 	_preview_panel.offset_right = 0
 	_preview_panel.offset_top = -690
 	_preview_panel.offset_bottom = -352
-	var p_style := ThemeFactory.make_panel_style(Color(0.11, 0.09, 0.13, 0.97), Color("#ffd966"), 18, 3)
+	var p_style := ThemeFactory.make_panel_style(Color(0.98, 0.95, 0.89, 0.98), Color("#c98a24"), 18, 3)
 	p_style.content_margin_left = 16
 	p_style.content_margin_right = 16
 	p_style.content_margin_top = 12
@@ -575,7 +592,7 @@ func _build_card_preview_popup() -> void:
 
 	var icon_box := PanelContainer.new()
 	icon_box.custom_minimum_size = Vector2(72, 72)
-	var ib_style := ThemeFactory.make_panel_style(Color("#1d1721"), Color("#7c6248"), 12, 2)
+	var ib_style := ThemeFactory.make_panel_style(Color("#fdf9f0"), Color("#bfa27e"), 12, 2)
 	ib_style.shadow_size = 0
 	ib_style.content_margin_left = 4
 	ib_style.content_margin_right = 4
@@ -594,32 +611,32 @@ func _build_card_preview_popup() -> void:
 	_preview_title = Label.new()
 	_preview_title.add_theme_font_override("font", ThemeFactory.get_font(true))
 	_preview_title.add_theme_font_size_override("font_size", 24)
-	_preview_title.add_theme_color_override("font_color", Color("#fff6dc"))
+	_preview_title.add_theme_color_override("font_color", ThemeFactory.INK)
 	text_col.add_child(_preview_title)
 
 	_preview_meta = Label.new()
 	_preview_meta.add_theme_font_size_override("font_size", 16)
-	_preview_meta.add_theme_color_override("font_color", Color("#f0c674"))
+	_preview_meta.add_theme_color_override("font_color", Color("#8c5618"))
 	text_col.add_child(_preview_meta)
 
 	_preview_desc = Label.new()
 	_preview_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_preview_desc.add_theme_font_size_override("font_size", 19)
-	_preview_desc.add_theme_color_override("font_color", Color("#ffffff"))
+	_preview_desc.add_theme_color_override("font_color", ThemeFactory.INK)
 	vbox.add_child(_preview_desc)
 
 	_preview_calc = Label.new()
 	_preview_calc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_preview_calc.add_theme_font_override("font", ThemeFactory.get_font(true))
 	_preview_calc.add_theme_font_size_override("font_size", 16)
-	_preview_calc.add_theme_color_override("font_color", Color("#7dff9b"))
+	_preview_calc.add_theme_color_override("font_color", Color("#1e6e36"))
 	vbox.add_child(_preview_calc)
 
 	_preview_flavor = Label.new()
 	_preview_flavor.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_preview_flavor.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_preview_flavor.add_theme_font_size_override("font_size", 15)
-	_preview_flavor.add_theme_color_override("font_color", Color("#d8c2a0"))
+	_preview_flavor.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	vbox.add_child(_preview_flavor)
 
 	var btn_row := HBoxContainer.new()
@@ -698,11 +715,11 @@ func _refresh_top_hud() -> void:
 	else:
 		_era_label.text = "%s第 %d 層" % [tier_prefix, _battle_floor]
 
-	_hp_top_label.text = "❤️ %d/%d" % [combat.player_hp, combat.player_max_hp]
+	_hp_top_label.text = "%d/%d" % [combat.player_hp, combat.player_max_hp]
 	var cur_gold: int = int(gs.get("gold")) if gs != null else 0
 	var cur_frag: int = int(gs.get("run_fragments")) if gs != null else 0
 	_gold_top_label.text = "🪙 %d" % cur_gold
-	_frag_top_label.text = "✨ %d" % cur_frag
+	_frag_top_label.text = "%d" % cur_frag
 
 	# 重建遺物小圖示條
 	for child in _relic_strip.get_children():
@@ -720,14 +737,14 @@ func _refresh_top_hud() -> void:
 		chip.focus_mode = Control.FOCUS_NONE
 		chip.custom_minimum_size = Vector2(0, 34)
 		chip.tooltip_text = "%s：%s" % [r_name, str(relic_data.get("effect_text", ""))]
-		var chip_style := ThemeFactory.make_panel_style(Color("#2a221d"), Color("#d4a259"), 10, 1)
+		var chip_style := ThemeFactory.make_panel_style(Color("#f7efe0"), Color("#a67c52"), 10, 1)
 		chip_style.shadow_size = 0
 		chip_style.content_margin_left = 8
 		chip_style.content_margin_right = 8
 		chip_style.content_margin_top = 2
 		chip_style.content_margin_bottom = 2
 		chip.add_theme_stylebox_override("normal", chip_style)
-		chip.add_theme_stylebox_override("hover", ThemeFactory.make_panel_style(Color("#3b3029"), Color("#ffd98a"), 10, 1))
+		chip.add_theme_stylebox_override("hover", ThemeFactory.make_panel_style(Color("#fff8ea"), Color("#c98a24"), 10, 1))
 		chip.add_theme_stylebox_override("pressed", chip_style)
 		chip.pressed.connect(_on_view_relics_pressed)
 
@@ -744,7 +761,7 @@ func _refresh_top_hud() -> void:
 		lbl.text = r_name
 		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		lbl.add_theme_font_size_override("font_size", 13)
-		lbl.add_theme_color_override("font_color", Color("#fae6be"))
+		lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 		chip_hbox.add_child(lbl)
 
 		chip.custom_minimum_size.x = maxi(88, r_name.length() * 14 + 42)
@@ -768,16 +785,16 @@ func _refresh_enemies_ui() -> void:
 
 		var card := PanelContainer.new()
 		card.custom_minimum_size = Vector2(card_w, 258)
-		var border_col: Color = Color("#ffd966") if is_target else (enemy.accent_color if is_alive else Color("#4a424c"))
+		var border_col: Color = Color("#c98a24") if is_target else (enemy.accent_color if is_alive else Color("#9a8b78"))
 		var border_w: int = 4 if is_target else 2
-		var bg_col: Color = Color(0.15, 0.11, 0.13, 0.94) if is_alive else Color(0.10, 0.09, 0.11, 0.55)
+		var bg_col: Color = Color(0.98, 0.95, 0.89, 0.95) if is_alive else Color(0.86, 0.81, 0.73, 0.65)
 		var style := ThemeFactory.make_panel_style(bg_col, border_col, 16, border_w)
 		style.content_margin_left = 10
 		style.content_margin_right = 10
 		style.content_margin_top = 8
 		style.content_margin_bottom = 8
 		card.add_theme_stylebox_override("panel", style)
-		card.modulate = Color.WHITE if is_alive else Color(0.65, 0.65, 0.65, 0.62)
+		card.modulate = Color.WHITE if is_alive else Color(0.82, 0.80, 0.76, 0.72)
 
 		var vbox := VBoxContainer.new()
 		vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -825,7 +842,7 @@ func _refresh_enemies_ui() -> void:
 		name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		name_lbl.add_theme_font_override("font", ThemeFactory.get_font(true))
 		name_lbl.add_theme_font_size_override("font_size", 19)
-		name_lbl.add_theme_color_override("font_color", Color("#ffe7a0") if is_target else Color("#fff4e6"))
+		name_lbl.add_theme_color_override("font_color", Color("#9c2f24") if is_target else ThemeFactory.INK)
 		vbox.add_child(name_lbl)
 
 		# 血條 + 格擋
@@ -913,7 +930,7 @@ func _refresh_summons_ui() -> void:
 
 		if i < combat.summons.size():
 			var s: RefCounted = combat.summons[i]
-			var active_style := ThemeFactory.make_panel_style(Color("#1b3328"), Color("#52c97a"), 10, 2)
+			var active_style := ThemeFactory.make_panel_style(Color("#e8f4e8"), ThemeFactory.GAJI_GREEN, 10, 2)
 			active_style.shadow_size = 0
 			active_style.content_margin_left = 6
 			active_style.content_margin_right = 6
@@ -951,7 +968,7 @@ func _refresh_summons_ui() -> void:
 			s_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			s_name.add_theme_font_override("font", ThemeFactory.get_font(true))
 			s_name.add_theme_font_size_override("font_size", 12)
-			s_name.add_theme_color_override("font_color", Color("#e9fff0"))
+			s_name.add_theme_color_override("font_color", Color("#1d4729"))
 			name_row.add_child(s_name)
 
 			var dur_lbl := Label.new()
@@ -959,7 +976,7 @@ func _refresh_summons_ui() -> void:
 			dur_lbl.size_flags_horizontal = Control.SIZE_SHRINK_END
 			dur_lbl.add_theme_font_override("font", ThemeFactory.get_font(true))
 			dur_lbl.add_theme_font_size_override("font_size", 12)
-			dur_lbl.add_theme_color_override("font_color", Color("#ffe082"))
+			dur_lbl.add_theme_color_override("font_color", Color("#9e5b10"))
 			name_row.add_child(dur_lbl)
 
 			var eff_lbl := Label.new()
@@ -968,10 +985,10 @@ func _refresh_summons_ui() -> void:
 			eff_lbl.clip_text = true
 			eff_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			eff_lbl.add_theme_font_size_override("font_size", 12)
-			eff_lbl.add_theme_color_override("font_color", Color("#a9efc1"))
+			eff_lbl.add_theme_color_override("font_color", Color("#276338"))
 			col.add_child(eff_lbl)
 		else:
-			var empty_style := ThemeFactory.make_panel_style(Color(0.08, 0.11, 0.10, 0.55), Color("#365342"), 10, 1)
+			var empty_style := ThemeFactory.make_panel_style(Color(0.95, 0.92, 0.86, 0.78), Color("#a8b8a4"), 10, 1)
 			empty_style.shadow_size = 0
 			empty_style.content_margin_left = 6
 			empty_style.content_margin_right = 6
@@ -984,7 +1001,7 @@ func _refresh_summons_ui() -> void:
 			empty_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			empty_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			empty_lbl.add_theme_font_size_override("font_size", 13)
-			empty_lbl.add_theme_color_override("font_color", Color("#6a8a77"))
+			empty_lbl.add_theme_color_override("font_color", Color("#6e7d6b"))
 			slot.add_child(empty_lbl)
 
 
@@ -1004,7 +1021,7 @@ func _refresh_player_bar() -> void:
 	_player_hp_bar.value = combat.player_hp
 	_player_hp_text.text = "❤️ %d / %d" % [combat.player_hp, combat.player_max_hp]
 
-	_player_block_label.text = "🛡️ %d" % combat.player_block
+	_player_block_label.text = "%d" % combat.player_block
 	_player_block_badge.visible = combat.player_block > 0
 
 	_turn_badge_label.text = "第 %d\n回合" % combat.turn_number
@@ -1029,7 +1046,7 @@ func _refresh_player_bar() -> void:
 		var hint := Label.new()
 		hint.text = "點牌預覽，再點一次或上滑打出"
 		hint.add_theme_font_size_override("font_size", 13)
-		hint.add_theme_color_override("font_color", Color("#b8aa9c"))
+		hint.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 		_player_status_row.add_child(hint)
 
 
@@ -1419,14 +1436,14 @@ func _on_battle_won(rewards: Dictionary) -> void:
 
 
 func _show_boss_victory_overlay(gold_gain: int, frag_gain: int) -> void:
-	var card_vbox: VBoxContainer = _create_modal_shell("萬界魔王・擊退成功！", Color("#ffd54f"))
+	var card_vbox: VBoxContainer = _create_modal_shell("萬界魔王・擊退成功！", Color("#9e5a10"))
 
 	var story := Label.new()
 	story.text = "隨著最後一記重擊，盤踞袋底的萬界魔王化作漫天金紅絲線散去。\n\n紅綠藍編織網的深處透出一盞暖黃燈泡，空氣中飄來熟悉的紅蔥頭與滷肉飯香氣——\n第 15 層・1955 年阿嬤的紅磚灶腳，就在眼前。"
 	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	story.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	story.add_theme_font_size_override("font_size", 20)
-	story.add_theme_color_override("font_color", Color("#fff2d6"))
+	story.add_theme_color_override("font_color", ThemeFactory.INK)
 	card_vbox.add_child(story)
 
 	var loot := Label.new()
@@ -1434,7 +1451,7 @@ func _show_boss_victory_overlay(gold_gain: int, frag_gain: int) -> void:
 	loot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	loot.add_theme_font_override("font", ThemeFactory.get_font(true))
 	loot.add_theme_font_size_override("font_size", 20)
-	loot.add_theme_color_override("font_color", Color("#ffe082"))
+	loot.add_theme_color_override("font_color", Color("#9c5d12"))
 	card_vbox.add_child(loot)
 
 	var go_btn := ThemeFactory.make_button("推開紅磚灶腳的門", Color("#c83e3b"), 24, 68)
@@ -1451,11 +1468,11 @@ func _show_reward_overlay(rewards: Dictionary) -> void:
 	var relic_dict: Dictionary = rewards.get("relic", {}) if rewards.get("relic", {}) is Dictionary else {}
 	var card_choices: Array = rewards.get("card_choices", []) if rewards.get("card_choices", []) is Array else []
 
-	var card_vbox: VBoxContainer = _create_modal_shell("戰鬥勝利！清點茄芷袋戰利品", Color("#ffd54f"))
+	var card_vbox: VBoxContainer = _create_modal_shell("戰鬥勝利！清點茄芷袋戰利品", Color("#9e5a10"))
 
 	# 銅板與記憶碎片摘要
 	var loot_panel := PanelContainer.new()
-	loot_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#251f24"), Color("#8e6b43"), 12, 2))
+	loot_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG, Color("#a67c52"), 12, 2))
 	var loot_vbox := VBoxContainer.new()
 	loot_vbox.add_theme_constant_override("separation", 6)
 	loot_panel.add_child(loot_vbox)
@@ -1465,7 +1482,7 @@ func _show_reward_overlay(rewards: Dictionary) -> void:
 	base_loot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	base_loot.add_theme_font_override("font", ThemeFactory.get_font(true))
 	base_loot.add_theme_font_size_override("font_size", 20)
-	base_loot.add_theme_color_override("font_color", Color("#ffe6a3"))
+	base_loot.add_theme_color_override("font_color", Color("#7c4610"))
 	loot_vbox.add_child(base_loot)
 
 	# 菁英戰限定：阿嬤舊物獎勵
@@ -1481,14 +1498,14 @@ func _show_reward_overlay(rewards: Dictionary) -> void:
 		r_title.text = "拾獲阿嬤舊物：【%s】" % str(relic_dict.get("name", "舊物"))
 		r_title.add_theme_font_override("font", ThemeFactory.get_font(true))
 		r_title.add_theme_font_size_override("font_size", 18)
-		r_title.add_theme_color_override("font_color", Color("#ffd54f"))
+		r_title.add_theme_color_override("font_color", Color("#8c4a12"))
 		r_col.add_child(r_title)
 
 		var r_eff := Label.new()
 		r_eff.text = str(relic_dict.get("effect_text", ""))
 		r_eff.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		r_eff.add_theme_font_size_override("font_size", 15)
-		r_eff.add_theme_color_override("font_color", Color("#b8f0c8"))
+		r_eff.add_theme_color_override("font_color", Color("#1e6e36"))
 		r_col.add_child(r_eff)
 		relic_row.add_child(r_col)
 
@@ -1500,7 +1517,7 @@ func _show_reward_overlay(rewards: Dictionary) -> void:
 	pick_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pick_title.add_theme_font_override("font", ThemeFactory.get_font(true))
 	pick_title.add_theme_font_size_override("font_size", 19)
-	pick_title.add_theme_color_override("font_color", Color("#f5ebd8"))
+	pick_title.add_theme_color_override("font_color", ThemeFactory.INK)
 	card_vbox.add_child(pick_title)
 
 	var scroll := ScrollContainer.new()
@@ -1533,7 +1550,7 @@ func _build_reward_card_button(card_dict: Dictionary) -> PanelContainer:
 
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#241e27"), cat_col, 14, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#fbf6ec"), cat_col, 14, 2))
 
 	var hbox := HBoxContainer.new()
 	hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1555,7 +1572,7 @@ func _build_reward_card_button(card_dict: Dictionary) -> PanelContainer:
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_theme_font_override("font", ThemeFactory.get_font(true))
 	top.add_theme_font_size_override("font_size", 19)
-	top.add_theme_color_override("font_color", Color("#fff4d8"))
+	top.add_theme_color_override("font_color", ThemeFactory.INK)
 	col.add_child(top)
 
 	var desc := Label.new()
@@ -1565,7 +1582,7 @@ func _build_reward_card_button(card_dict: Dictionary) -> PanelContainer:
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	desc.add_theme_font_size_override("font_size", 16)
-	desc.add_theme_color_override("font_color", Color("#eae2d6"))
+	desc.add_theme_color_override("font_color", Color("#4a3020"))
 	col.add_child(desc)
 
 	var flavor := Label.new()
@@ -1573,7 +1590,7 @@ func _build_reward_card_button(card_dict: Dictionary) -> PanelContainer:
 	flavor.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	flavor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	flavor.add_theme_font_size_override("font_size", 14)
-	flavor.add_theme_color_override("font_color", Color("#cbb597"))
+	flavor.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	col.add_child(flavor)
 
 	var cid: String = str(card_dict.get("id", ""))
@@ -1603,14 +1620,14 @@ func _on_battle_lost() -> void:
 	_play_sfx("bag_swallow")
 	_vibrate_haptic(75)
 
-	var card_vbox: VBoxContainer = _create_modal_shell("噗通！被茄芷袋吐出來了！", Color("#ff7675"))
+	var card_vbox: VBoxContainer = _create_modal_shell("噗通！被茄芷袋吐出來了！", Color("#b82d2a"))
 
 	var msg := Label.new()
 	msg.text = "一陣天旋地轉，你從紅綠藍交織的夢境跌回現實的床單上。\n\n阿嬤的茄芷袋安靜地靠在床邊，而你掌心還緊緊握著發光的記憶碎片……明天晚上，再重新爬進去一次吧。"
 	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg.add_theme_font_size_override("font_size", 20)
-	msg.add_theme_color_override("font_color", Color("#f5e6d8"))
+	msg.add_theme_color_override("font_color", ThemeFactory.INK)
 	card_vbox.add_child(msg)
 
 	var wake_btn := ThemeFactory.make_button("醒來整理記憶碎片", Color("#c83e3b"), 22, 66)
@@ -1633,7 +1650,7 @@ func _create_modal_shell(title_text: String, title_col: Color) -> VBoxContainer:
 
 	var scrim := ColorRect.new()
 	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scrim.color = Color(0.03, 0.02, 0.04, 0.85)
+	scrim.color = Color(0.18, 0.12, 0.08, 0.74)
 	scrim.mouse_filter = Control.MOUSE_FILTER_STOP
 	_modal_layer.add_child(scrim)
 
@@ -1648,7 +1665,7 @@ func _create_modal_shell(title_text: String, title_col: Color) -> VBoxContainer:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var p_style := ThemeFactory.make_panel_style(Color("#19141b"), title_col, 20, 3)
+	var p_style := ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, title_col, 20, 3)
 	p_style.content_margin_left = 18
 	p_style.content_margin_right = 18
 	p_style.content_margin_top = 18
@@ -1690,3 +1707,13 @@ func _create_icon_safe(icon_name: String, icon_size: Vector2) -> Control:
 	fallback.custom_minimum_size = icon_size
 	fallback.color = Color("#8a5a34")
 	return fallback
+
+
+func _create_ui_icon_safe(ui_key: String, icon_size: Vector2) -> Control:
+	if ResourceLoader.exists(ICON_RENDERER_PATH):
+		var renderer: GDScript = load(ICON_RENDERER_PATH)
+		if renderer != null and renderer.has_method("get_ui_icon"):
+			var ctrl: Variant = renderer.call("get_ui_icon", ui_key, icon_size, Color.WHITE)
+			if ctrl is Control:
+				return ctrl
+	return _create_icon_safe(ui_key, icon_size)

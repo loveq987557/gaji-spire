@@ -66,15 +66,9 @@ func setup(payload: Dictionary = {}) -> void:
 	for child in get_children():
 		child.queue_free()
 
-	var bg: Control = ThemeFactory.create_gaji_background()
+	var bg: Control = ThemeFactory.create_scene_backdrop("yushan" if victory else "kitchen", 0.66)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-
-	var tint := ColorRect.new()
-	tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	tint.color = Color(0.14, 0.08, 0.05, 0.78) if victory else Color(0.05, 0.06, 0.11, 0.84)
-	tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(tint)
 
 	var glow := _EndingGlowCanvas.new(victory)
 	glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -152,7 +146,7 @@ func setup(payload: Dictionary = {}) -> void:
 func _build_victory_body(parent: VBoxContainer, summary: Dictionary) -> void:
 	var icon_center := CenterContainer.new()
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#3a2417"), Color("#ffd26f"), 32, 3))
+	frame.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, ThemeFactory.GOLD, 32, 3))
 	var ip := MarginContainer.new()
 	ip.add_theme_constant_override("margin_left", 20)
 	ip.add_theme_constant_override("margin_right", 20)
@@ -167,18 +161,18 @@ func _build_victory_body(parent: VBoxContainer, summary: Dictionary) -> void:
 	tag_lbl.text = "第 15 層・1955 紅磚灶腳・袋底重逢"
 	tag_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tag_lbl.add_theme_font_size_override("font_size", 19)
-	tag_lbl.add_theme_color_override("font_color", Color("#ffd88a"))
+	tag_lbl.add_theme_color_override("font_color", ThemeFactory.GAJI_RED)
 	parent.add_child(tag_lbl)
 
 	var title_lbl := Label.new()
 	title_lbl.text = "終於見到阿嬤了"
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_lbl.add_theme_font_size_override("font_size", 40)
-	title_lbl.add_theme_color_override("font_color", Color("#fff3d4"))
+	title_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	parent.add_child(title_lbl)
 
 	var epilogue := PanelContainer.new()
-	epilogue.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color(0.18, 0.12, 0.10, 0.90), Color("#e5b15c"), 18, 2))
+	epilogue.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, ThemeFactory.GOLD, 18, 2))
 	var ep := MarginContainer.new()
 	ep.add_theme_constant_override("margin_left", 22)
 	ep.add_theme_constant_override("margin_right", 22)
@@ -190,7 +184,7 @@ func _build_victory_body(parent: VBoxContainer, summary: Dictionary) -> void:
 	story_lbl.text = "萬界魔王在最後一道溫熱的光裡散成滿天星塵。\n\n紅磚灶腳灑進 1955 年金黃色的午後陽光，阿嬤轉過身，臉上還是記憶裡最溫柔的笑容，手裡端著一碗冒著白煙的滷肉飯：\n\n「憨孫仔，爬這麼多層一定餓壞了吧？這碗先呷飽，以後別再半夜偷哭囉——阿嬤一直都在你心裡，好好的。」\n\n你笑著流下眼淚，把這份暖意連同紅綠藍茄芷袋的氣味，緊緊收進清晨醒來的掌心。"
 	story_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	story_lbl.add_theme_font_size_override("font_size", 20)
-	story_lbl.add_theme_color_override("font_color", Color("#f7ebd8"))
+	story_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	ep.add_child(story_lbl)
 	parent.add_child(epilogue)
 
@@ -200,7 +194,7 @@ func _build_victory_body(parent: VBoxContainer, summary: Dictionary) -> void:
 func _build_defeat_body(parent: VBoxContainer, summary: Dictionary) -> void:
 	var icon_center := CenterContainer.new()
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1d2436"), Color("#72b7f2"), 32, 3))
+	frame.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#e5eff8"), ThemeFactory.GAJI_BLUE, 32, 3))
 	var ip := MarginContainer.new()
 	ip.add_theme_constant_override("margin_left", 20)
 	ip.add_theme_constant_override("margin_right", 20)
@@ -216,14 +210,14 @@ func _build_defeat_body(parent: VBoxContainer, summary: Dictionary) -> void:
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_lbl.add_theme_font_size_override("font_size", 36)
-	title_lbl.add_theme_color_override("font_color", Color("#ffd599"))
+	title_lbl.add_theme_color_override("font_color", ThemeFactory.GAJI_RED)
 	parent.add_child(title_lbl)
 
 	var floor_reached: int = maxi(1, int(summary.get("floor_reached", GameState.current_floor)))
 	var era: Dictionary = DataRegistry.get_era(floor_reached)
 
 	var epilogue := PanelContainer.new()
-	epilogue.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color(0.11, 0.13, 0.19, 0.90), Color("#5c98cf"), 18, 2))
+	epilogue.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, ThemeFactory.GAJI_BLUE, 18, 2))
 	var ep := MarginContainer.new()
 	ep.add_theme_constant_override("margin_left", 22)
 	ep.add_theme_constant_override("margin_right", 22)
@@ -239,7 +233,7 @@ func _build_defeat_body(parent: VBoxContainer, summary: Dictionary) -> void:
 	]
 	story_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	story_lbl.add_theme_font_size_override("font_size", 20)
-	story_lbl.add_theme_color_override("font_color", Color("#e5eef8"))
+	story_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	ep.add_child(story_lbl)
 	parent.add_child(epilogue)
 
@@ -248,7 +242,7 @@ func _build_defeat_body(parent: VBoxContainer, summary: Dictionary) -> void:
 
 func _build_stats_panel(summary: Dictionary, victory: bool) -> Control:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1e1a24"), Color("#d4a259") if victory else Color("#5e8ec2"), 16, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG, ThemeFactory.GOLD if victory else ThemeFactory.GAJI_BLUE, 16, 2))
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 18)
 	pad.add_theme_constant_override("margin_right", 18)
@@ -263,7 +257,7 @@ func _build_stats_panel(summary: Dictionary, victory: bool) -> Control:
 	var header := Label.new()
 	header.text = "📊 本輪探索結算"
 	header.add_theme_font_size_override("font_size", 22)
-	header.add_theme_color_override("font_color", Color("#ffe09e"))
+	header.add_theme_color_override("font_color", ThemeFactory.INK)
 	v.add_child(header)
 
 	var floor_reached: int = int(summary.get("floor_reached", GameState.current_floor))
@@ -289,7 +283,7 @@ func _build_stats_panel(summary: Dictionary, victory: bool) -> Control:
 		lbl.text = line
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lbl.add_theme_font_size_override("font_size", 19)
-		lbl.add_theme_color_override("font_color", Color("#f2e8d8"))
+		lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 		v.add_child(lbl)
 
 	return panel

@@ -41,22 +41,16 @@ func setup(_payload: Dictionary = {}) -> void:
 	for child in get_children():
 		child.queue_free()
 
-	var bg: Control = ThemeFactory.create_gaji_background()
+	var bg: Control = ThemeFactory.create_scene_backdrop("shop", 0.68)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-
-	var shade := ColorRect.new()
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(0.09, 0.06, 0.05, 0.80)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(shade)
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 20)
 	margin.add_theme_constant_override("margin_right", 20)
-	margin.add_theme_constant_override("margin_top", 18)
-	margin.add_theme_constant_override("margin_bottom", 20)
+	margin.add_theme_constant_override("margin_top", 28)
+	margin.add_theme_constant_override("margin_bottom", 28)
 	add_child(margin)
 
 	var root_col := VBoxContainer.new()
@@ -92,7 +86,7 @@ func setup(_payload: Dictionary = {}) -> void:
 		empty_r.text = "架上的舊物都已經被你收進袋子裡囉！"
 		empty_r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty_r.add_theme_font_size_override("font_size", 19)
-		empty_r.add_theme_color_override("font_color", Color("#c7bfb5"))
+		empty_r.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 		shelf.add_child(empty_r)
 	else:
 		for offer in _relic_offers:
@@ -187,7 +181,7 @@ func _card_price_for_rarity(rarity: String, rng: RandomNumberGenerator) -> int:
 
 func _build_mini_hud() -> Control:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1d1720"), Color("#d4a259"), 14, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG, ThemeFactory.PANEL_BORDER, 14, 2))
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 12)
 	pad.add_theme_constant_override("margin_right", 12)
@@ -202,19 +196,19 @@ func _build_mini_hud() -> Control:
 	_hp_lbl = Label.new()
 	_hp_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_hp_lbl.add_theme_font_size_override("font_size", 18)
-	_hp_lbl.add_theme_color_override("font_color", Color("#ff8b8b"))
+	_hp_lbl.add_theme_color_override("font_color", Color("#b82d2a"))
 	row.add_child(_hp_lbl)
 
 	_gold_lbl = Label.new()
 	_gold_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_gold_lbl.add_theme_font_size_override("font_size", 20)
-	_gold_lbl.add_theme_color_override("font_color", Color("#ffe066"))
+	_gold_lbl.add_theme_color_override("font_color", Color("#9c6514"))
 	row.add_child(_gold_lbl)
 
 	_frag_lbl = Label.new()
 	_frag_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_frag_lbl.add_theme_font_size_override("font_size", 18)
-	_frag_lbl.add_theme_color_override("font_color", Color("#94d4ff"))
+	_frag_lbl.add_theme_color_override("font_color", Color("#1a528a"))
 	row.add_child(_frag_lbl)
 
 	_deck_btn = ThemeFactory.make_button("牌組", Color("#1f5c99"), 18, 60)
@@ -240,7 +234,7 @@ func _build_mini_hud() -> Control:
 
 func _build_shop_header() -> Control:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#2e1e18"), Color("#e8a846"), 16, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, ThemeFactory.GOLD, 16, 2))
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 16)
 	pad.add_theme_constant_override("margin_right", 16)
@@ -262,14 +256,14 @@ func _build_shop_header() -> Control:
 	var title := Label.new()
 	title.text = "🏪 阿嬤的柑仔店"
 	title.add_theme_font_size_override("font_size", 26)
-	title.add_theme_color_override("font_color", Color("#ffe3a3"))
+	title.add_theme_color_override("font_color", ThemeFactory.INK)
 	col.add_child(title)
 
 	_banner_msg = Label.new()
 	_banner_msg.text = "「來喔來喔！銅板拿出來，古早味好貨隨你挑，俗擱大碗啦！」"
 	_banner_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_banner_msg.add_theme_font_size_override("font_size", 17)
-	_banner_msg.add_theme_color_override("font_color", Color("#ebd9c3"))
+	_banner_msg.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	col.add_child(_banner_msg)
 
 	return panel
@@ -279,7 +273,7 @@ func _make_section_label(txt: String) -> Label:
 	var lbl := Label.new()
 	lbl.text = txt
 	lbl.add_theme_font_size_override("font_size", 21)
-	lbl.add_theme_color_override("font_color", Color("#ffd88a"))
+	lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	return lbl
 
 
@@ -291,7 +285,7 @@ func _build_card_offer_row(offer: Dictionary) -> Control:
 
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#241e28"), cat_col, 14, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, cat_col, 14, 2))
 
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 14)
@@ -319,14 +313,14 @@ func _build_card_offer_row(offer: Dictionary) -> Control:
 	title_lbl.text = "[%d費] %s（%s）" % [int(card.get("cost", 1)), str(card.get("name", "卡牌")), ThemeFactory.get_category_label(category)]
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_lbl.add_theme_font_size_override("font_size", 21)
-	title_lbl.add_theme_color_override("font_color", Color("#fff5e0"))
+	title_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	info.add_child(title_lbl)
 
 	var desc_lbl := Label.new()
 	desc_lbl.text = str(card.get("description", ""))
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_lbl.add_theme_font_size_override("font_size", 18)
-	desc_lbl.add_theme_color_override("font_color", Color("#e0d8ce"))
+	desc_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	info.add_child(desc_lbl)
 
 	var buy_btn := ThemeFactory.make_button("購買・🪙 %d 銅板" % price, Color("#2d7d46"), 20, 64)
@@ -353,7 +347,7 @@ func _build_relic_offer_row(offer: Dictionary) -> Control:
 
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#282022"), Color("#e0b15e"), 14, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, ThemeFactory.GOLD, 14, 2))
 
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 14)
@@ -381,14 +375,14 @@ func _build_relic_offer_row(offer: Dictionary) -> Control:
 	name_lbl.text = str(relic.get("name", "阿嬤舊物"))
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_lbl.add_theme_font_size_override("font_size", 22)
-	name_lbl.add_theme_color_override("font_color", Color("#ffe19c"))
+	name_lbl.add_theme_color_override("font_color", ThemeFactory.INK)
 	info.add_child(name_lbl)
 
 	var eff_lbl := Label.new()
 	eff_lbl.text = str(relic.get("effect_text", ""))
 	eff_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	eff_lbl.add_theme_font_size_override("font_size", 18)
-	eff_lbl.add_theme_color_override("font_color", Color("#a9e6bc"))
+	eff_lbl.add_theme_color_override("font_color", Color("#1e6b38"))
 	info.add_child(eff_lbl)
 
 	var buy_btn := ThemeFactory.make_button("收藏舊物・🪙 %d 銅板" % price, Color("#a36b22"), 20, 64)
@@ -412,7 +406,7 @@ func _build_relic_offer_row(offer: Dictionary) -> Control:
 func _build_remove_service_card() -> Control:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1d2633"), Color("#5ea9e8"), 14, 2))
+	panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#e5eff8"), ThemeFactory.GAJI_BLUE, 14, 2))
 
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 14)
@@ -429,14 +423,14 @@ func _build_remove_service_card() -> Control:
 	title_lbl.text = "整理茄芷袋（移除 1 張牌，%d 銅板）" % REMOVE_CARD_PRICE
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_lbl.add_theme_font_size_override("font_size", 21)
-	title_lbl.add_theme_color_override("font_color", Color("#d6eeff"))
+	title_lbl.add_theme_color_override("font_color", Color("#164675"))
 	v.add_child(title_lbl)
 
 	var desc_lbl := Label.new()
 	desc_lbl.text = "從目前牌組中清掉 1 張不需要的牌，讓抽牌更精準俐落（每次造訪限用 1 次）。"
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_lbl.add_theme_font_size_override("font_size", 18)
-	desc_lbl.add_theme_color_override("font_color", Color("#cad6e3"))
+	desc_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	v.add_child(desc_lbl)
 
 	_remove_btn = ThemeFactory.make_button("整理茄芷袋・🪙 %d 銅板" % REMOVE_CARD_PRICE, Color("#1f5c99"), 20, 64)

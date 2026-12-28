@@ -98,7 +98,7 @@ class _MapCanvas extends Control:
 		top_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		top_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		top_tag.add_theme_font_size_override("font_size", 18)
-		top_tag.add_theme_color_override("font_color", Color("#f3cf82"))
+		top_tag.add_theme_color_override("font_color", ThemeFactory.GAJI_RED)
 		add_child(top_tag)
 
 		var floors: Array = map_data.get("floors", [])
@@ -116,7 +116,7 @@ class _MapCanvas extends Control:
 			era_lbl.size = Vector2(layout_w - 24.0, 26)
 			era_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			era_lbl.add_theme_font_size_override("font_size", 15)
-			era_lbl.add_theme_color_override("font_color", Color("#e8c888") if floor_num == 15 else Color(0.84, 0.79, 0.72, 0.78))
+			era_lbl.add_theme_color_override("font_color", ThemeFactory.GAJI_RED if floor_num == 15 else ThemeFactory.INK_MUTED)
 			add_child(era_lbl)
 
 			var nodes: Array = floor_entry.get("nodes", [])
@@ -141,7 +141,7 @@ class _MapCanvas extends Control:
 		bottom_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		bottom_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bottom_tag.add_theme_font_size_override("font_size", 17)
-		bottom_tag.add_theme_color_override("font_color", Color("#ffb899"))
+		bottom_tag.add_theme_color_override("font_color", ThemeFactory.GAJI_RED)
 		add_child(bottom_tag)
 
 		DeckRelicOverlay.enable_touch_pass_recursive(self)
@@ -166,21 +166,24 @@ class _MapCanvas extends Control:
 		var bg_col: Color
 		var border_col: Color
 		var border_w: int = 2
+		var use_light_text: bool = false
 		if is_reachable:
 			bg_col = base_col
-			border_col = Color("#fff0a8")
+			border_col = Color("#fff3c4")
 			border_w = 4
+			use_light_text = true
 		elif is_current:
-			bg_col = base_col.darkened(0.15)
-			border_col = Color("#7cf098")
+			bg_col = base_col.darkened(0.10)
+			border_col = ThemeFactory.GAJI_GREEN
 			border_w = 3
+			use_light_text = true
 		elif is_visited:
-			bg_col = Color("#2e2932")
-			border_col = Color("#d4a259")
+			bg_col = ThemeFactory.PANEL_BG
+			border_col = ThemeFactory.GOLD
 			border_w = 2
 		else:
-			bg_col = base_col.darkened(0.62)
-			border_col = base_col.darkened(0.25)
+			bg_col = ThemeFactory.PANEL_BG_SOFT
+			border_col = base_col.lerp(ThemeFactory.PANEL_BORDER, 0.35)
 			border_w = 2
 
 		panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(bg_col, border_col, 16, border_w))
@@ -200,7 +203,7 @@ class _MapCanvas extends Control:
 		pad.add_child(content)
 
 		var icon_sz: Vector2 = Vector2(54, 54) if is_boss else Vector2(36, 36)
-		var icon_tint: Color = Color.WHITE if (is_reachable or is_current) else (Color(0.85, 0.80, 0.72, 0.78) if is_visited else Color(0.75, 0.75, 0.8, 0.6))
+		var icon_tint: Color = Color.WHITE if (is_reachable or is_current) else (Color(1.0, 1.0, 1.0, 0.78) if is_visited else Color(1.0, 1.0, 1.0, 0.85))
 		var icon_holder := CenterContainer.new()
 		icon_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		icon_holder.add_child(IconRenderer.create_icon(str(meta["icon"]), icon_sz, icon_tint))
@@ -221,7 +224,7 @@ class _MapCanvas extends Control:
 		name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		name_lbl.add_theme_font_size_override("font_size", 22 if is_boss else 17)
-		name_lbl.add_theme_color_override("font_color", Color("#ffffff") if is_reachable else (Color("#f0d8a8") if (is_visited or is_current) else Color("#c9c2ba")))
+		name_lbl.add_theme_color_override("font_color", Color("#ffffff") if use_light_text else (ThemeFactory.INK if is_visited else ThemeFactory.INK_MUTED))
 		lbl_box.add_child(name_lbl)
 
 		if is_boss:
@@ -230,7 +233,7 @@ class _MapCanvas extends Control:
 			sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			sub.add_theme_font_size_override("font_size", 16)
-			sub.add_theme_color_override("font_color", Color("#ffd599"))
+			sub.add_theme_color_override("font_color", Color("#ffe7b3") if use_light_text else ThemeFactory.GAJI_RED)
 			lbl_box.add_child(sub)
 
 		# 透明覆蓋按鈕以提供大觸控範圍（MOUSE_FILTER_PASS 避免吃掉手指拖曳捲動）
@@ -256,20 +259,20 @@ class _MapCanvas extends Control:
 		var floors: Array = map_data.get("floors", [])
 		var total_w: float = _get_layout_width()
 
-		# 1. 每層柔和年代底帶與虛線分隔
+		# 1. 每層柔和暖紙年代底帶與分隔線
 		for f_idx in range(floors.size()):
 			var floor_num: int = f_idx + 1
 			var y_pos: float = get_floor_y(floor_num)
 			var band_rect := Rect2(Vector2(6.0, y_pos - 72.0), Vector2(total_w - 12.0, FLOOR_SPACING - 6.0))
 			var band_col: Color
 			if floor_num == 15:
-				band_col = Color(0.45, 0.12, 0.10, 0.22)
+				band_col = Color(0.78, 0.24, 0.23, 0.16)
 			elif f_idx % 2 == 0:
-				band_col = Color(0.14, 0.11, 0.16, 0.34)
+				band_col = Color(0.84, 0.75, 0.63, 0.26)
 			else:
-				band_col = Color(0.10, 0.12, 0.16, 0.24)
+				band_col = Color(0.96, 0.92, 0.85, 0.34)
 			draw_rect(band_rect, band_col, true)
-			draw_line(Vector2(14.0, y_pos - 72.0), Vector2(total_w - 14.0, y_pos - 72.0), Color(0.85, 0.75, 0.60, 0.12), 1.5)
+			draw_line(Vector2(14.0, y_pos - 72.0), Vector2(total_w - 14.0, y_pos - 72.0), Color(0.49, 0.34, 0.22, 0.22), 1.5)
 
 		# 2. 繪製節點間的分支路線
 		var nodes_by_id: Dictionary = map_data.get("nodes_by_id", {})
@@ -292,14 +295,14 @@ class _MapCanvas extends Control:
 
 				if from_is_current and to_reachable:
 					# 正在前往的高亮發光路線
-					draw_line(from_pos, to_pos, Color(1.0, 0.88, 0.42, 0.32 * pulse_alpha), 12.0, true)
-					draw_line(from_pos, to_pos, Color(1.0, 0.93, 0.58, 0.95), 4.5, true)
+					draw_line(from_pos, to_pos, Color(0.88, 0.56, 0.18, 0.32 * pulse_alpha), 12.0, true)
+					draw_line(from_pos, to_pos, Color(0.78, 0.24, 0.23, 0.95), 4.5, true)
 				elif from_visited and to_visited:
-					# 已走過的回憶金線
-					draw_line(from_pos, to_pos, Color(0.92, 0.72, 0.35, 0.82), 4.0, true)
+					# 已走過的回憶金棕線
+					draw_line(from_pos, to_pos, Color(0.74, 0.49, 0.14, 0.88), 4.0, true)
 				else:
 					# 尚未探索的編織引導線
-					draw_dashed_line(from_pos, to_pos, Color(0.80, 0.76, 0.70, 0.28), 2.5, 8.0)
+					draw_dashed_line(from_pos, to_pos, Color(0.45, 0.32, 0.22, 0.42), 2.5, 8.0)
 
 		# 3. 繪製可點擊節點的脈動光暈
 		var ring_r_bonus: float = 6.0 + 6.0 * sin(_pulse_t * 3.8)
@@ -310,8 +313,8 @@ class _MapCanvas extends Control:
 			var is_boss_node: bool = nodes_by_id.has(rid) and str(nodes_by_id[rid].get("type", "")) == "boss"
 			var glow_rect: Rect2 = Rect2(c - Vector2(114.0 if is_boss_node else 70.0, 54.0 if is_boss_node else 47.0), Vector2(228.0 if is_boss_node else 140.0, 108.0 if is_boss_node else 94.0))
 			glow_rect = glow_rect.grow(ring_r_bonus * 0.65)
-			draw_rect(glow_rect, Color(1.0, 0.88, 0.45, 0.22 * pulse_alpha), true)
-			draw_rect(glow_rect, Color(1.0, 0.92, 0.56, 0.72 * pulse_alpha), false, 3.0)
+			draw_rect(glow_rect, Color(0.86, 0.54, 0.16, 0.24 * pulse_alpha), true)
+			draw_rect(glow_rect, Color(0.78, 0.24, 0.23, 0.72 * pulse_alpha), false, 3.0)
 
 
 func _ready() -> void:
@@ -327,22 +330,16 @@ func setup(_payload: Dictionary = {}) -> void:
 	for child in get_children():
 		child.queue_free()
 
-	var bg: Control = ThemeFactory.create_gaji_background()
+	var bg: Control = ThemeFactory.create_scene_backdrop("old_street", 0.76)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-
-	var shade := ColorRect.new()
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(0.06, 0.05, 0.08, 0.76)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(shade)
 
 	var root_margin := MarginContainer.new()
 	root_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_margin.add_theme_constant_override("margin_left", 16)
 	root_margin.add_theme_constant_override("margin_right", 16)
-	root_margin.add_theme_constant_override("margin_top", 18)
-	root_margin.add_theme_constant_override("margin_bottom", 18)
+	root_margin.add_theme_constant_override("margin_top", 28)
+	root_margin.add_theme_constant_override("margin_bottom", 28)
 	add_child(root_margin)
 
 	var root_col := VBoxContainer.new()
@@ -361,7 +358,7 @@ func setup(_payload: Dictionary = {}) -> void:
 	var map_frame := PanelContainer.new()
 	map_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	map_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var map_frame_sb := ThemeFactory.make_panel_style(Color(0.08, 0.07, 0.11, 0.88), Color("#b5894a"), 16, 2)
+	var map_frame_sb := ThemeFactory.make_panel_style(Color(0.957, 0.922, 0.863, 0.88), ThemeFactory.PANEL_BORDER, 16, 2)
 	map_frame_sb.content_margin_left = 4
 	map_frame_sb.content_margin_right = 4
 	map_frame_sb.content_margin_top = 4
@@ -387,7 +384,7 @@ func setup(_payload: Dictionary = {}) -> void:
 
 func _build_top_hud() -> Control:
 	var hud_panel := PanelContainer.new()
-	hud_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#1d1720"), Color("#d4a259"), 14, 2))
+	hud_panel.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG, ThemeFactory.PANEL_BORDER, 14, 2))
 
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 14)
@@ -405,10 +402,10 @@ func _build_top_hud() -> Control:
 	stats_row.add_theme_constant_override("separation", 10)
 	v.add_child(stats_row)
 
-	_hp_lbl = _make_hud_label(Color("#ff8b8b"))
-	_gold_lbl = _make_hud_label(Color("#ffd966"))
-	_frag_lbl = _make_hud_label(Color("#94d4ff"))
-	_floor_lbl = _make_hud_label(Color("#e8dcc8"))
+	_hp_lbl = _make_hud_label(Color("#b82d2a"))
+	_gold_lbl = _make_hud_label(Color("#9c6514"))
+	_frag_lbl = _make_hud_label(Color("#1a528a"))
+	_floor_lbl = _make_hud_label(ThemeFactory.INK)
 	_floor_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 	stats_row.add_child(_hp_lbl)
@@ -450,7 +447,7 @@ func _build_era_banner() -> Control:
 	var subtitle: String = str(era.get("subtitle", "選擇亮起的節點繼續往下層探索。"))
 
 	var banner := PanelContainer.new()
-	banner.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(Color("#251c1b"), Color("#c83e3b"), 14, 2))
+	banner.add_theme_stylebox_override("panel", ThemeFactory.make_panel_style(ThemeFactory.PANEL_BG_SOFT, ThemeFactory.GAJI_RED, 14, 2))
 	var pad := MarginContainer.new()
 	pad.add_theme_constant_override("margin_left", 16)
 	pad.add_theme_constant_override("margin_right", 16)
@@ -466,14 +463,14 @@ func _build_era_banner() -> Control:
 	t_lbl.text = "下一層・第 %d 層（%s）%s" % [target_floor, yr, title]
 	t_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t_lbl.add_theme_font_size_override("font_size", 20)
-	t_lbl.add_theme_color_override("font_color", Color("#ffe2a8"))
+	t_lbl.add_theme_color_override("font_color", ThemeFactory.GAJI_RED)
 	v.add_child(t_lbl)
 
 	var s_lbl := Label.new()
 	s_lbl.text = subtitle
 	s_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	s_lbl.add_theme_font_size_override("font_size", 16)
-	s_lbl.add_theme_color_override("font_color", Color("#d6ccc2"))
+	s_lbl.add_theme_color_override("font_color", ThemeFactory.INK_MUTED)
 	v.add_child(s_lbl)
 
 	return banner

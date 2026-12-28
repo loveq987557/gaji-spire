@@ -40,8 +40,8 @@ func _ready() -> void:
 	if get_tree() != null:
 		get_tree().quit_on_go_back = false
 
-	# 1. 常駐茄芷袋編織底圖（滿版延伸至瀏海與手勢條下方，避免黑邊與閃黑）
-	var bg: Control = ThemeFactory.create_gaji_background(0.58)
+	# 1. 常駐暖米色水彩紙張與茄芷袋邊條底圖（滿版延伸至瀏海與手勢條下方，避免黑邊與閃黑）
+	var bg: Control = ThemeFactory.create_gaji_background()
 	add_child(bg)
 
 	# 2. 主畫面容器（自動套用行動端 Safe Area 邊距）
@@ -53,6 +53,7 @@ func _ready() -> void:
 	# 3. 茄芷袋編織轉場布幕
 	_wipe_overlay = GajiWipeOverlay.new()
 	_wipe_overlay.name = "GajiWipeOverlay"
+	_wipe_overlay.strip_texture = preload("res://scripts/ui/icon_renderer.gd").get_texture("border_gaji_strip.png")
 	_wipe_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_wipe_overlay.visible = false
 	add_child(_wipe_overlay)
@@ -381,17 +382,20 @@ func _create_fallback_screen(screen_key: String) -> Control:
 	return panel
 
 
-## 茄芷袋紅綠藍編織滑動轉場布幕
+## 茄芷袋紅綠藍編織滑動轉場布幕（結合手繪 border_gaji_strip.png 織紋）
 class GajiWipeOverlay extends Control:
+	const WIPE_PAPER := Color("#f4ebdc")
 	const WIPE_RED := Color("#c83e3b")
 	const WIPE_GREEN := Color("#2d7d46")
 	const WIPE_BLUE := Color("#1f5c99")
 
 	var progress: float = 0.0
 	var closing: bool = true
+	var strip_texture: Texture2D = null
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 
 	func _draw() -> void:
 		if progress <= 0.001:
@@ -407,13 +411,10 @@ class GajiWipeOverlay extends Control:
 			var rect := Rect2(float(i) * sw, y, sw + 1.0, h)
 			var col: Color = cols[i % cols.size()]
 			draw_rect(rect, col)
-			# 編織交錯細線
-			var step := 24.0
-			var yy := y
-			while yy < y + h:
-				draw_line(Vector2(rect.position.x, yy), Vector2(rect.end.x, yy), Color(0, 0, 0, 0.16), 2.0)
-				yy += step
-		# 中央金色縫邊提示
+			if strip_texture != null and h > 16.0:
+				var edge_y: float = (y + h - 22.0) if closing else y
+				draw_texture_rect(strip_texture, Rect2(rect.position.x, edge_y, sw + 1.0, 22.0), true)
+		# 中央暖米縫線
 		if progress > 0.65:
 			var a := clampf((progress - 0.65) / 0.35, 0.0, 1.0)
-			draw_line(Vector2(0, size.y * 0.5), Vector2(size.x, size.y * 0.5), Color(0.95, 0.82, 0.45, a * 0.6), 4.0)
+			draw_line(Vector2(0, size.y * 0.5), Vector2(size.x, size.y * 0.5), Color(WIPE_PAPER, a * 0.75), 4.0)
