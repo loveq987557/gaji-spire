@@ -1,0 +1,613 @@
+[
+  {
+    "id": "animal_formosan_dog",
+    "name": "阿嬤家的小黑",
+    "category": "animal",
+    "rarity": "starter",
+    "cost": 1,
+    "target": "self",
+    "description": "召喚「台灣土狗・小黑」持續 3 回合（每回合結束造成 4 點傷害、獲得 2 點格擋）。",
+    "flavor": "「好膽麥走！聽見機車聲就衝出來顧門口，忠心第一名！」",
+    "icon": "formosan_dog",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "formosan_dog",
+        "summon_name": "台灣土狗・小黑",
+        "summon_icon": "formosan_dog",
+        "duration": 3,
+        "atk": 4,
+        "block": 2,
+        "poison": 0,
+        "heal": 0,
+        "passive_desc": "每回合結束造成 4 點傷害、獲得 2 點格擋"
+      }
+    ],
+    "upgraded": {
+      "name": "阿嬤家的小黑+",
+      "cost": 1,
+      "description": "召喚「台灣土狗・小黑」持續 3 回合（每回合結束造成 6 點傷害、獲得 3 點格擋）。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "formosan_dog",
+          "summon_name": "台灣土狗・小黑",
+          "summon_icon": "formosan_dog",
+          "duration": 3,
+          "atk": 6,
+          "block": 3,
+          "poison": 0,
+          "heal": 0,
+          "passive_desc": "每回合結束造成 6 點傷害、獲得 3 點格擋"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animal_macaque",
+    "name": "柴山獼猴搶便當",
+    "category": "animal",
+    "rarity": "starter",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 6 點傷害，抽 1 張牌。",
+    "flavor": "「手裡塑膠袋抓好！一眨眼早餐就被搶走，金拍賺的壽山霸主！」",
+    "icon": "macaque",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 6},
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "柴山獼猴搶便當+",
+      "cost": 1,
+      "description": "造成 9 點傷害，抽 1 張牌。",
+      "effects": [
+        {"type": "damage", "value": 9},
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "animal_black_bear",
+    "name": "台灣黑熊V字掌",
+    "category": "animal",
+    "rarity": "common",
+    "cost": 2,
+    "target": "self",
+    "description": "召喚「台灣黑熊」持續 3 回合（每回合結束造成 7 點傷害、獲得 3 點格擋）。",
+    "flavor": "「胸口白 V 就是台灣之光！敢進玉山撒野？熊掌直接催落去！」",
+    "icon": "black_bear",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "black_bear",
+        "summon_name": "台灣黑熊",
+        "summon_icon": "black_bear",
+        "duration": 3,
+        "atk": 7,
+        "block": 3,
+        "poison": 0,
+        "heal": 0,
+        "passive_desc": "每回合結束造成 7 點傷害、獲得 3 點格擋"
+      }
+    ],
+    "upgraded": {
+      "name": "台灣黑熊V字掌+",
+      "cost": 2,
+      "description": "召喚「台灣黑熊」持續 4 回合（每回合結束造成 9 點傷害、獲得 4 點格擋）。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "black_bear",
+          "summon_name": "台灣黑熊",
+          "summon_icon": "black_bear",
+          "duration": 4,
+          "atk": 9,
+          "block": 4,
+          "poison": 0,
+          "heal": 0,
+          "passive_desc": "每回合結束造成 9 點傷害、獲得 4 點格擋"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animal_blue_magpie",
+    "name": "台灣藍鵲長尾陣",
+    "category": "animal",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "召喚「台灣藍鵲」持續 3 回合（每回合結束造成 5 點傷害），抽 1 張牌。",
+    "flavor": "「長尾巴掃過去水啦！群體護巢沒在客氣，經過樹下記得戴安全帽喔！」",
+    "icon": "blue_magpie",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "blue_magpie",
+        "summon_name": "台灣藍鵲",
+        "summon_icon": "blue_magpie",
+        "duration": 3,
+        "atk": 5,
+        "block": 0,
+        "poison": 0,
+        "heal": 0,
+        "passive_desc": "每回合結束造成 5 點傷害"
+      },
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "台灣藍鵲長尾陣+",
+      "cost": 1,
+      "description": "召喚「台灣藍鵲」持續 4 回合（每回合結束造成 7 點傷害），抽 1 張牌。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "blue_magpie",
+          "summon_name": "台灣藍鵲",
+          "summon_icon": "blue_magpie",
+          "duration": 4,
+          "atk": 7,
+          "block": 0,
+          "poison": 0,
+          "heal": 0,
+          "passive_desc": "每回合結束造成 7 點傷害"
+        },
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "animal_leopard_cat",
+    "name": "苗栗石虎夜襲",
+    "category": "animal",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "召喚「台灣石虎」持續 3 回合（每回合結束造成 4 點傷害、給予 2 層中毒）。",
+    "flavor": "「拍謝，我不是普通虎斑貓！減速慢行讓我過馬路，甘溫喔！」",
+    "icon": "leopard_cat",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "leopard_cat",
+        "summon_name": "台灣石虎",
+        "summon_icon": "leopard_cat",
+        "duration": 3,
+        "atk": 4,
+        "block": 0,
+        "poison": 2,
+        "heal": 0,
+        "passive_desc": "每回合結束造成 4 點傷害、給予 2 層中毒"
+      }
+    ],
+    "upgraded": {
+      "name": "苗栗石虎夜襲+",
+      "cost": 1,
+      "description": "召喚「台灣石虎」持續 3 回合（每回合結束造成 6 點傷害、給予 3 層中毒）。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "leopard_cat",
+          "summon_name": "台灣石虎",
+          "summon_icon": "leopard_cat",
+          "duration": 3,
+          "atk": 6,
+          "block": 0,
+          "poison": 3,
+          "heal": 0,
+          "passive_desc": "每回合結束造成 6 點傷害、給予 3 層中毒"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animal_pangolin",
+    "name": "台灣穿山甲捲球",
+    "category": "animal",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "召喚「台灣穿山甲」持續 3 回合（每回合結束獲得 6 點格擋），獲得 4 點格擋。",
+    "flavor": "「遇到歹徒先捲成一顆球！鱗片硬梆梆，歹勢你咬不動啦！」",
+    "icon": "pangolin",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "pangolin",
+        "summon_name": "台灣穿山甲",
+        "summon_icon": "pangolin",
+        "duration": 3,
+        "atk": 0,
+        "block": 6,
+        "poison": 0,
+        "heal": 0,
+        "passive_desc": "每回合結束獲得 6 點格擋"
+      },
+      {"type": "block", "value": 4}
+    ],
+    "upgraded": {
+      "name": "台灣穿山甲捲球+",
+      "cost": 1,
+      "description": "召喚「台灣穿山甲」持續 3 回合（每回合結束獲得 8 點格擋），獲得 6 點格擋。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "pangolin",
+          "summon_name": "台灣穿山甲",
+          "summon_icon": "pangolin",
+          "duration": 3,
+          "atk": 0,
+          "block": 8,
+          "poison": 0,
+          "heal": 0,
+          "passive_desc": "每回合結束獲得 8 點格擋"
+        },
+        {"type": "block", "value": 6}
+      ]
+    }
+  },
+  {
+    "id": "animal_sika_deer",
+    "name": "墾丁梅花鹿奔馳",
+    "category": "animal",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "召喚「台灣梅花鹿」持續 3 回合（每回合結束獲得 3 點格擋、回復 2 點生命）。",
+    "flavor": "「社頂草原跑起來蓋讚！看到人還記得點頭問聲呷飽未！」",
+    "icon": "sika_deer",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "sika_deer",
+        "summon_name": "台灣梅花鹿",
+        "summon_icon": "sika_deer",
+        "duration": 3,
+        "atk": 0,
+        "block": 3,
+        "poison": 0,
+        "heal": 2,
+        "passive_desc": "每回合結束獲得 3 點格擋、回復 2 點生命"
+      }
+    ],
+    "upgraded": {
+      "name": "墾丁梅花鹿奔馳+",
+      "cost": 1,
+      "description": "召喚「台灣梅花鹿」持續 4 回合（每回合結束獲得 4 點格擋、回復 3 點生命）。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "sika_deer",
+          "summon_name": "台灣梅花鹿",
+          "summon_icon": "sika_deer",
+          "duration": 4,
+          "atk": 0,
+          "block": 4,
+          "poison": 0,
+          "heal": 3,
+          "passive_desc": "每回合結束獲得 4 點格擋、回復 3 點生命"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animal_tree_frog",
+    "name": "諸羅樹蛙大合唱",
+    "category": "animal",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 5 點傷害，場上每有 1 隻召喚神獸額外造成 6 點傷害。",
+    "flavor": "「落雨聲一響就開演唱會，歸剛欸咕嚕咕嚕叫到天亮！」",
+    "icon": "tree_frog",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 5},
+      {"type": "damage_per_summon", "value": 6}
+    ],
+    "upgraded": {
+      "name": "諸羅樹蛙大合唱+",
+      "cost": 1,
+      "description": "造成 7 點傷害，場上每有 1 隻召喚神獸額外造成 8 點傷害。",
+      "effects": [
+        {"type": "damage", "value": 7},
+        {"type": "damage_per_summon", "value": 8}
+      ]
+    }
+  },
+  {
+    "id": "animal_salmon",
+    "name": "櫻花鉤吻鮭逆流",
+    "category": "animal",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "召喚「櫻花鉤吻鮭」持續 3 回合（每回合結束回復 4 點生命），獲得 1 點能量，抽 1 張牌。",
+    "flavor": "「冰河時期留到現在的台灣國寶！逆流而上不認輸，這就是台灣人精神！」",
+    "icon": "salmon",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "formosan_salmon",
+        "summon_name": "櫻花鉤吻鮭",
+        "summon_icon": "salmon",
+        "duration": 3,
+        "atk": 0,
+        "block": 0,
+        "poison": 0,
+        "heal": 4,
+        "passive_desc": "每回合結束回復 4 點生命"
+      },
+      {"type": "energy", "value": 1},
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "櫻花鉤吻鮭逆流+",
+      "cost": 1,
+      "description": "召喚「櫻花鉤吻鮭」持續 4 回合（每回合結束回復 5 點生命），獲得 1 點能量，抽 1 張牌。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "formosan_salmon",
+          "summon_name": "櫻花鉤吻鮭",
+          "summon_icon": "salmon",
+          "duration": 4,
+          "atk": 0,
+          "block": 0,
+          "poison": 0,
+          "heal": 5,
+          "passive_desc": "每回合結束回復 5 點生命"
+        },
+        {"type": "energy", "value": 1},
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "animal_sea_turtle",
+    "name": "小琉球綠蠵龜",
+    "category": "animal",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "召喚「綠蠵龜」持續 4 回合（每回合結束獲得 7 點格擋、回復 3 點生命），獲得 6 點格擋。",
+    "flavor": "「看到我只能拍照不能摸喔！摸了罰三十萬，毋湯以身試法！」",
+    "icon": "sea_turtle",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "sea_turtle",
+        "summon_name": "綠蠵龜",
+        "summon_icon": "sea_turtle",
+        "duration": 4,
+        "atk": 0,
+        "block": 7,
+        "poison": 0,
+        "heal": 3,
+        "passive_desc": "每回合結束獲得 7 點格擋、回復 3 點生命"
+      },
+      {"type": "block", "value": 6}
+    ],
+    "upgraded": {
+      "name": "小琉球綠蠵龜+",
+      "cost": 2,
+      "description": "召喚「綠蠵龜」持續 4 回合（每回合結束獲得 9 點格擋、回復 4 點生命），獲得 9 點格擋。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "sea_turtle",
+          "summon_name": "綠蠵龜",
+          "summon_icon": "sea_turtle",
+          "duration": 4,
+          "atk": 0,
+          "block": 9,
+          "poison": 0,
+          "heal": 4,
+          "passive_desc": "每回合結束獲得 9 點格擋、回復 4 點生命"
+        },
+        {"type": "block", "value": 9}
+      ]
+    }
+  },
+  {
+    "id": "animal_fiddler_crab",
+    "name": "高美招潮蟹揮螯",
+    "category": "animal",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "對所有敵人造成 7 點傷害，給予所有敵人 2 層虛弱。",
+    "flavor": "「大螯揮啊揮像在叫人來逛濕地：緊來喔，高美夕陽水啦！」",
+    "icon": "fiddler_crab",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 7, "all": true},
+      {"type": "weak", "value": 2, "all": true}
+    ],
+    "upgraded": {
+      "name": "高美招潮蟹揮螯+",
+      "cost": 1,
+      "description": "對所有敵人造成 10 點傷害，給予所有敵人 3 層虛弱。",
+      "effects": [
+        {"type": "damage", "value": 10, "all": true},
+        {"type": "weak", "value": 3, "all": true}
+      ]
+    }
+  },
+  {
+    "id": "animal_masked_civet",
+    "name": "白鼻心果子狸",
+    "category": "animal",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "召喚「白鼻心」持續 3 回合（每回合結束造成 4 點傷害、給予 3 層中毒、回復 1 點生命）。",
+    "flavor": "「鼻梁一條白線有影無？專挑最甜的木瓜吃，挑嘴程度跟阿嬤有得拚！」",
+    "icon": "masked_civet",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "masked_civet",
+        "summon_name": "白鼻心",
+        "summon_icon": "masked_civet",
+        "duration": 3,
+        "atk": 4,
+        "block": 0,
+        "poison": 3,
+        "heal": 1,
+        "passive_desc": "每回合結束造成 4 點傷害、給予 3 層中毒、回復 1 點生命"
+      }
+    ],
+    "upgraded": {
+      "name": "白鼻心果子狸+",
+      "cost": 1,
+      "description": "召喚「白鼻心」持續 4 回合（每回合結束造成 5 點傷害、給予 4 層中毒、回復 2 點生命）。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "masked_civet",
+          "summon_name": "白鼻心",
+          "summon_icon": "masked_civet",
+          "duration": 4,
+          "atk": 5,
+          "block": 0,
+          "poison": 4,
+          "heal": 2,
+          "passive_desc": "每回合結束造成 5 點傷害、給予 4 層中毒、回復 2 點生命"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animal_orange_cat",
+    "name": "巷口大橘壓頂",
+    "category": "animal",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "造成 8 點傷害，場上每有 1 隻召喚神獸額外造成 8 點傷害，給予 2 層易傷。",
+    "flavor": "「十隻橘貓九隻胖，還有一隻特別重！阿嬤養的怎麼可能瘦！」",
+    "icon": "orange_cat",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 8},
+      {"type": "damage_per_summon", "value": 8},
+      {"type": "vulnerable", "value": 2}
+    ],
+    "upgraded": {
+      "name": "巷口大橘壓頂+",
+      "cost": 2,
+      "description": "造成 10 點傷害，場上每有 1 隻召喚神獸額外造成 11 點傷害，給予 3 層易傷。",
+      "effects": [
+        {"type": "damage", "value": 10},
+        {"type": "damage_per_summon", "value": 11},
+        {"type": "vulnerable", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "animal_mikado_pheasant",
+    "name": "千元鈔王者帝雉",
+    "category": "animal",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "召喚「台灣帝雉」持續 4 回合（每回合結束造成 9 點傷害、獲得 5 點格擋），獲得 2 點力量。",
+    "flavor": "「千元大鈔背面的真正霸主！金拍賺的霧中王者，見面先敬禮！」",
+    "icon": "mikado_pheasant",
+    "exhaust": false,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "mikado_pheasant",
+        "summon_name": "台灣帝雉",
+        "summon_icon": "mikado_pheasant",
+        "duration": 4,
+        "atk": 9,
+        "block": 5,
+        "poison": 0,
+        "heal": 0,
+        "passive_desc": "每回合結束造成 9 點傷害、獲得 5 點格擋"
+      },
+      {"type": "strength", "value": 2}
+    ],
+    "upgraded": {
+      "name": "千元鈔王者帝雉+",
+      "cost": 2,
+      "description": "召喚「台灣帝雉」持續 5 回合（每回合結束造成 12 點傷害、獲得 6 點格擋），獲得 3 點力量。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "mikado_pheasant",
+          "summon_name": "台灣帝雉",
+          "summon_icon": "mikado_pheasant",
+          "duration": 5,
+          "atk": 12,
+          "block": 6,
+          "poison": 0,
+          "heal": 0,
+          "passive_desc": "每回合結束造成 12 點傷害、獲得 6 點格擋"
+        },
+        {"type": "strength", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "animal_swallowtail",
+    "name": "寬尾鳳蝶百獸齊鳴",
+    "category": "animal",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "召喚「寬尾鳳蝶」持續 4 回合（每回合結束造成 6 點傷害、獲得 6 點格擋、給予 3 層中毒、回復 3 點生命），抽 2 張牌。消耗。",
+    "flavor": "「國寶級夢幻蝶影一展翅，整座中央山脈的神獸都來相挺，蓋讚！」",
+    "icon": "swallowtail",
+    "exhaust": true,
+    "effects": [
+      {
+        "type": "summon",
+        "summon_id": "swallowtail",
+        "summon_name": "寬尾鳳蝶",
+        "summon_icon": "swallowtail",
+        "duration": 4,
+        "atk": 6,
+        "block": 6,
+        "poison": 3,
+        "heal": 3,
+        "passive_desc": "每回合結束造成 6 點傷害、獲得 6 點格擋、給予 3 層中毒、回復 3 點生命"
+      },
+      {"type": "draw", "value": 2}
+    ],
+    "upgraded": {
+      "name": "寬尾鳳蝶百獸齊鳴+",
+      "cost": 1,
+      "description": "召喚「寬尾鳳蝶」持續 5 回合（每回合結束造成 8 點傷害、獲得 8 點格擋、給予 4 層中毒、回復 4 點生命），抽 2 張牌。消耗。",
+      "effects": [
+        {
+          "type": "summon",
+          "summon_id": "swallowtail",
+          "summon_name": "寬尾鳳蝶",
+          "summon_icon": "swallowtail",
+          "duration": 5,
+          "atk": 8,
+          "block": 8,
+          "poison": 4,
+          "heal": 4,
+          "passive_desc": "每回合結束造成 8 點傷害、獲得 8 點格擋、給予 4 層中毒、回復 4 點生命"
+        },
+        {"type": "draw", "value": 2}
+      ]
+    }
+  }
+]

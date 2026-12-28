@@ -1,0 +1,381 @@
+[
+  {
+    "id": "plant_banyan_shield",
+    "name": "廟口老榕樹蔭",
+    "category": "plant",
+    "rarity": "starter",
+    "cost": 1,
+    "target": "self",
+    "description": "獲得 7 點格擋。",
+    "flavor": "「來大樹下泡茶下棋啦！氣根盤得穩穩的，風吹雨打攏免驚！」",
+    "icon": "banyan_tree",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 7}
+    ],
+    "upgraded": {
+      "name": "廟口老榕樹蔭+",
+      "cost": 1,
+      "description": "獲得 10 點格擋。",
+      "effects": [
+        {"type": "block", "value": 10}
+      ]
+    }
+  },
+  {
+    "id": "plant_stinging_nettle",
+    "name": "山徑咬人貓",
+    "category": "plant",
+    "rarity": "starter",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 4 點傷害，給予 4 層中毒。",
+    "flavor": "「爬百岳看到這片葉子要緊酸！碰到癢到喊阿母，毋湯亂摸！」",
+    "icon": "stinging_nettle",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 4},
+      {"type": "poison", "value": 4}
+    ],
+    "upgraded": {
+      "name": "山徑咬人貓+",
+      "cost": 1,
+      "description": "造成 6 點傷害，給予 6 層中毒。",
+      "effects": [
+        {"type": "damage", "value": 6},
+        {"type": "poison", "value": 6}
+      ]
+    }
+  },
+  {
+    "id": "plant_bamboo_thorns",
+    "name": "南投桂竹柵欄",
+    "category": "plant",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "獲得 6 點格擋，獲得 2 點反傷。",
+    "flavor": "「竹子有節氣，打我一下先吃我一記竹刺，好膽麥走！」",
+    "icon": "bamboo",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 6},
+      {"type": "thorns", "value": 2}
+    ],
+    "upgraded": {
+      "name": "南投桂竹柵欄+",
+      "cost": 1,
+      "description": "獲得 9 點格擋，獲得 3 點反傷。",
+      "effects": [
+        {"type": "block", "value": 9},
+        {"type": "thorns", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "plant_giant_taro",
+    "name": "山谷姑婆芋",
+    "category": "plant",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "給予所有敵人 4 層中毒，給予所有敵人 1 層虛弱。",
+    "flavor": "「有影無？這不是芋頭葉，拿去包肉粽會出事啦，毋湯吃錯！」",
+    "icon": "giant_taro",
+    "exhaust": false,
+    "effects": [
+      {"type": "poison", "value": 4, "all": true},
+      {"type": "weak", "value": 1, "all": true}
+    ],
+    "upgraded": {
+      "name": "山谷姑婆芋+",
+      "cost": 1,
+      "description": "給予所有敵人 6 層中毒，給予所有敵人 2 層虛弱。",
+      "effects": [
+        {"type": "poison", "value": 6, "all": true},
+        {"type": "weak", "value": 2, "all": true}
+      ]
+    }
+  },
+  {
+    "id": "plant_betel_leaf",
+    "name": "青仔叢檳榔葉",
+    "category": "plant",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 6 點傷害，給予 2 層虛弱，獲得 4 點格擋。",
+    "flavor": "「路邊閃亮亮霓虹燈，阿伯嚼一口精神百倍，拍謝牙齒紅紅的！」",
+    "icon": "betel_nut",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 6},
+      {"type": "weak", "value": 2},
+      {"type": "block", "value": 4}
+    ],
+    "upgraded": {
+      "name": "青仔叢檳榔葉+",
+      "cost": 1,
+      "description": "造成 8 點傷害，給予 3 層虛弱，獲得 6 點格擋。",
+      "effects": [
+        {"type": "damage", "value": 8},
+        {"type": "weak", "value": 3},
+        {"type": "block", "value": 6}
+      ]
+    }
+  },
+  {
+    "id": "plant_taiwan_lily",
+    "name": "野地台灣百合",
+    "category": "plant",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "獲得 6 點格擋，回復 3 點生命。",
+    "flavor": "「從海邊礁岩開到高山峭壁，堅韌又溫柔，台灣花骨氣水啦！」",
+    "icon": "taiwan_lily",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 6},
+      {"type": "heal", "value": 3}
+    ],
+    "upgraded": {
+      "name": "野地台灣百合+",
+      "cost": 1,
+      "description": "獲得 9 點格擋，回復 5 點生命。",
+      "effects": [
+        {"type": "block", "value": 9},
+        {"type": "heal", "value": 5}
+      ]
+    }
+  },
+  {
+    "id": "plant_prickly_ash",
+    "name": "山林刺蔥毒針",
+    "category": "plant",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "給予 5 層中毒，獲得 2 點反傷。",
+    "flavor": "「部落料理的靈魂香料！樹幹滿是尖刺，沒點功夫可摘不到！」",
+    "icon": "prickly_ash",
+    "exhaust": false,
+    "effects": [
+      {"type": "poison", "value": 5},
+      {"type": "thorns", "value": 2}
+    ],
+    "upgraded": {
+      "name": "山林刺蔥毒針+",
+      "cost": 1,
+      "description": "給予 7 層中毒，獲得 3 點反傷。",
+      "effects": [
+        {"type": "poison", "value": 7},
+        {"type": "thorns", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "plant_aiyu_jelly",
+    "name": "阿里山愛玉凍",
+    "category": "plant",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "獲得 8 點格擋，淨化所有負面狀態。",
+    "flavor": "「冷水搓出滑溜溜果膠，擠上半顆屏東檸檬，煩惱全洗掉，甘溫啦！」",
+    "icon": "aiyu_jelly",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 8},
+      {"type": "cleanse", "value": 1}
+    ],
+    "upgraded": {
+      "name": "阿里山愛玉凍+",
+      "cost": 1,
+      "description": "獲得 11 點格擋，淨化所有負面狀態。",
+      "effects": [
+        {"type": "block", "value": 11},
+        {"type": "cleanse", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "plant_cypress_wall",
+    "name": "阿里山紅檜神木",
+    "category": "plant",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "獲得 15 點格擋，獲得 3 點反傷。",
+    "flavor": "「屹立兩千年的台灣守護神！這道神木牆擋下來，敵人只能喊歹勢！」",
+    "icon": "cypress_tree",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 15},
+      {"type": "thorns", "value": 3}
+    ],
+    "upgraded": {
+      "name": "阿里山紅檜神木+",
+      "cost": 2,
+      "description": "獲得 20 點格擋，獲得 4 點反傷。",
+      "effects": [
+        {"type": "block", "value": 20},
+        {"type": "thorns", "value": 4}
+      ]
+    }
+  },
+  {
+    "id": "plant_shell_ginger",
+    "name": "月桃葉毒霧蒸籠",
+    "category": "plant",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "給予所有敵人 6 層中毒，給予所有敵人 2 層易傷。",
+    "flavor": "「端午節阿嬤用月桃葉包肉粽，熱氣一衝薰得敵人頭昏眼花！」",
+    "icon": "shell_ginger",
+    "exhaust": false,
+    "effects": [
+      {"type": "poison", "value": 6, "all": true},
+      {"type": "vulnerable", "value": 2, "all": true}
+    ],
+    "upgraded": {
+      "name": "月桃葉毒霧蒸籠+",
+      "cost": 2,
+      "description": "給予所有敵人 9 層中毒，給予所有敵人 2 層易傷。",
+      "effects": [
+        {"type": "poison", "value": 9, "all": true},
+        {"type": "vulnerable", "value": 2, "all": true}
+      ]
+    }
+  },
+  {
+    "id": "plant_basil_burst",
+    "name": "九層塔毒爆炒",
+    "category": "plant",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "給予 2 層中毒，接著依目標目前中毒層數，每層造成 2 點傷害。",
+    "flavor": "「大火快炒九層塔！香氣一爆開，中毒的敵人直接升天真香！」",
+    "icon": "basil",
+    "exhaust": false,
+    "effects": [
+      {"type": "poison", "value": 2},
+      {"type": "damage_per_poison", "value": 2}
+    ],
+    "upgraded": {
+      "name": "九層塔毒爆炒+",
+      "cost": 1,
+      "description": "給予 3 層中毒，接著依目標目前中毒層數，每層造成 3 點傷害。",
+      "effects": [
+        {"type": "poison", "value": 3},
+        {"type": "damage_per_poison", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "plant_phalaenopsis",
+    "name": "台灣蝴蝶蘭結界",
+    "category": "plant",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "獲得 9 點格擋，給予所有敵人 2 層虛弱。",
+    "flavor": "「外銷全世界的台灣蘭花王國！美到對手手軟，蓋讚！」",
+    "icon": "orchid",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 9},
+      {"type": "weak", "value": 2, "all": true}
+    ],
+    "upgraded": {
+      "name": "台灣蝴蝶蘭結界+",
+      "cost": 1,
+      "description": "獲得 12 點格擋，給予所有敵人 3 層虛弱。",
+      "effects": [
+        {"type": "block", "value": 12},
+        {"type": "weak", "value": 3, "all": true}
+      ]
+    }
+  },
+  {
+    "id": "plant_acacia_ember",
+    "name": "相思樹炭火荊棘",
+    "category": "plant",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "獲得 10 點格擋，獲得 5 點反傷。",
+    "flavor": "「相思木燒成的炭最耐燒，誰敢靠近就先燙脫一層皮，歸剛欸！」",
+    "icon": "acacia_tree",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 10},
+      {"type": "thorns", "value": 5}
+    ],
+    "upgraded": {
+      "name": "相思樹炭火荊棘+",
+      "cost": 2,
+      "description": "獲得 13 點格擋，獲得 7 點反傷。",
+      "effects": [
+        {"type": "block", "value": 13},
+        {"type": "thorns", "value": 7}
+      ]
+    }
+  },
+  {
+    "id": "plant_yushan_azalea",
+    "name": "玉山杜鵑花海",
+    "category": "plant",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "獲得 14 點格擋，給予所有敵人 7 層中毒，給予所有敵人 2 層虛弱。",
+    "flavor": "「海拔三千公尺綻放的奇蹟！粉白花瓣飄落處，歹物仔攏緊酸！」",
+    "icon": "azalea",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 14},
+      {"type": "poison", "value": 7, "all": true},
+      {"type": "weak", "value": 2, "all": true}
+    ],
+    "upgraded": {
+      "name": "玉山杜鵑花海+",
+      "cost": 2,
+      "description": "獲得 18 點格擋，給予所有敵人 10 層中毒，給予所有敵人 3 層虛弱。",
+      "effects": [
+        {"type": "block", "value": 18},
+        {"type": "poison", "value": 10, "all": true},
+        {"type": "weak", "value": 3, "all": true}
+      ]
+    }
+  },
+  {
+    "id": "plant_incense_cedar",
+    "name": "台灣肖楠千年結界",
+    "category": "plant",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "self",
+    "description": "獲得 24 點格擋，獲得 6 點反傷，回復 6 點生命。消耗。",
+    "flavor": "「台灣五木之首的沉靜木香，守住阿嬤的記憶尖塔，穩如泰山！」",
+    "icon": "incense_cedar",
+    "exhaust": true,
+    "effects": [
+      {"type": "block", "value": 24},
+      {"type": "thorns", "value": 6},
+      {"type": "heal", "value": 6}
+    ],
+    "upgraded": {
+      "name": "台灣肖楠千年結界+",
+      "cost": 2,
+      "description": "獲得 28 點格擋，獲得 8 點反傷，回復 8 點生命。消耗。",
+      "effects": [
+        {"type": "block", "value": 28},
+        {"type": "thorns", "value": 8},
+        {"type": "heal", "value": 8}
+      ]
+    }
+  }
+]

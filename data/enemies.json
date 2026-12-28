@@ -1,0 +1,312 @@
+{
+  "eras": [
+    {
+      "floor": 1,
+      "year": "2024",
+      "title": "深夜房間的塑膠袋微光",
+      "subtitle": "睡前滑完手機，床邊的紅綠藍茄芷袋突然張開懷舊漩渦，將你一口吸進時光長河。"
+    },
+    {
+      "floor": 2,
+      "year": "2020",
+      "title": "口罩與藥局排隊街角",
+      "subtitle": "酒精氣味與健保卡叮咚聲交織，阿嬤曾隔著視訊叮嚀：「出門愛戴好，毋通感冒喔！」"
+    },
+    {
+      "floor": 3,
+      "year": "2016",
+      "title": "抓寶人潮與手搖飲夜市",
+      "subtitle": "公園裡湧動著追風的螢幕微光，霓虹招牌下飄散著黑糖珍珠與雞排的罪惡香氣。"
+    },
+    {
+      "floor": 4,
+      "year": "2011",
+      "title": "智慧手機初現的捷運月台",
+      "subtitle": "悠遊卡逼一聲刷過閘門，書包側袋還塞著阿嬤塞給你當點心的鋁箔包麥香紅茶。"
+    },
+    {
+      "floor": 5,
+      "year": "2006",
+      "title": "無名小站與網咖撥接夜",
+      "subtitle": "客廳桌機發出吱吱嘎嘎的網路連線聲，巷口遠遠傳來「燒肉粽」的深夜叫賣。"
+    },
+    {
+      "floor": 6,
+      "year": "2001",
+      "title": "柑仔店抽抽樂與電子雞",
+      "subtitle": "放學衝向街角雜貨店，十塊銅板就能換來一包捏碎的王子麵與滿手甘草糖粉。"
+    },
+    {
+      "floor": 7,
+      "year": "1996",
+      "title": "紅白機卡帶與錄影帶店",
+      "subtitle": "對著卡帶金手指吹口氣就能再戰三百回合，阿嬤在旁默默端來冰鎮好的花蓮大西瓜。"
+    },
+    {
+      "floor": 8,
+      "year": "1991",
+      "title": "野台布袋戲與夜市彈珠台",
+      "subtitle": "廟口鑼鼓喧天，戲偶騰雲駕霧，鐵彈珠撞擊木釘敲出童年最清脆的希望。"
+    },
+    {
+      "floor": 9,
+      "year": "1986",
+      "title": "巷口裁縫機與客廳即工廠",
+      "subtitle": "阿嬤踩著老裁縫機嗒嗒作響，左鄰右舍圍坐客廳組裝零件，話家常聲此起彼落。"
+    },
+    {
+      "floor": 10,
+      "year": "1981",
+      "title": "黑松汽水鐵牌與紅磚夕陽",
+      "subtitle": "斑駁鐵招牌映著金橘餘暉，廣播收音機裡緩緩流淌著溫柔深情的台語老歌。"
+    },
+    {
+      "floor": 11,
+      "year": "1976",
+      "title": "大同寶寶與彩色電視機",
+      "subtitle": "全巷子小孩擠在阿嬤家看少棒轉播，每一記全壘打都歡呼到震動屋頂瓦片。"
+    },
+    {
+      "floor": 12,
+      "year": "1971",
+      "title": "鐵馬載冰枝與田埂稻香",
+      "subtitle": "賣枝仔冰的腳踏車鈴鐺叮噹響起，成群白鷺鷥掠過翠綠無垠的嘉南水田。"
+    },
+    {
+      "floor": 13,
+      "year": "1966",
+      "title": "蒸汽火車與老街木屐聲",
+      "subtitle": "鳴笛聲穿過山洞與甘蔗園，石板街上迴盪著阿嬤年輕時輕快清脆的木屐聲。"
+    },
+    {
+      "floor": 14,
+      "year": "1960",
+      "title": "大灶炊煙與雨夜煤油燈",
+      "subtitle": "相思木柴在紅磚大灶裡劈啪作響，離袋底只剩最後一步，空氣裡滿是熟悉的滷肉香。"
+    },
+    {
+      "floor": 15,
+      "year": "1955",
+      "title": "袋底・阿嬤的紅磚灶腳",
+      "subtitle": "茄芷袋最深處的時光終點，萬界魔王盤踞在記憶門前——擊敗它，就能再見阿嬤最後一面。"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "cockroach_king",
+      "name": "宵夜偷吃大強",
+      "tier": "normal",
+      "floors": [1, 2, 3, 4],
+      "max_hp": 32,
+      "icon": "cockroach",
+      "color": "#6b4226",
+      "taunt": "「暗光鳥還在滑手機？這碗泡麵歸我了，拍謝啦！」",
+      "intents": [
+        {"type": "attack", "value": 7, "label": "飛天突襲"},
+        {"type": "attack_debuff", "value": 5, "debuff": "weak", "debuff_value": 1, "label": "觸鬚干擾"},
+        {"type": "defend_buff", "block": 7, "strength": 2, "label": "鑽進櫥櫃"}
+      ]
+    },
+    {
+      "id": "black_mosquito",
+      "name": "小黑蚊突擊隊",
+      "tier": "normal",
+      "floors": [1, 2, 3, 4, 5],
+      "max_hp": 29,
+      "icon": "mosquito",
+      "color": "#3a3a4a",
+      "taunt": "「嗡嗡嗡～穿短褲敢來公園？今仔日紅豆冰請你吃免錢！」",
+      "intents": [
+        {"type": "attack", "value": 4, "hits": 2, "label": "紅豆冰連叮"},
+        {"type": "attack_debuff", "value": 5, "debuff": "poison", "debuff_value": 2, "label": "癢到歸剛欸"},
+        {"type": "defend", "block": 8, "label": "閃避電蚊拍"}
+      ]
+    },
+    {
+      "id": "scam_caller",
+      "name": "解除分期詐騙怪",
+      "tier": "normal",
+      "floors": [1, 2, 3, 4, 5],
+      "max_hp": 38,
+      "icon": "phone_ghost",
+      "color": "#4a5568",
+      "taunt": "「喂～先生歹勢，你訂的十二箱茄芷袋被設定成分期付款囉！」",
+      "intents": [
+        {"type": "attack_debuff", "value": 6, "debuff": "vulnerable", "debuff_value": 1, "label": "話術洗腦"},
+        {"type": "attack_defend", "value": 7, "block": 6, "label": "ATM 誘導術"},
+        {"type": "attack", "value": 10, "label": "假檢察官重擊"}
+      ]
+    },
+    {
+      "id": "night_market_slime",
+      "name": "爆漿臭豆腐精",
+      "tier": "normal",
+      "floors": [2, 3, 4, 5],
+      "max_hp": 42,
+      "icon": "stinky_tofu",
+      "color": "#8c6239",
+      "taunt": "「夠臭才夠味啦！聞一下保證你腳軟，緊酸喔！」",
+      "intents": [
+        {"type": "attack_debuff", "value": 6, "debuff": "poison", "debuff_value": 3, "label": "陳年滷水噴濺"},
+        {"type": "defend_buff", "block": 9, "strength": 1, "label": "外酥內嫩護殼"},
+        {"type": "attack", "value": 10, "label": "滾燙酥炸撞擊"}
+      ]
+    },
+    {
+      "id": "blue_white_slipper_ghost",
+      "name": "飛天藍白拖靈",
+      "tier": "normal",
+      "floors": [3, 4, 5],
+      "max_hp": 45,
+      "icon": "slipper",
+      "color": "#2b6cb0",
+      "taunt": "「功課沒寫完還敢偷看電視？吃我一記精準制導藍白拖！」",
+      "intents": [
+        {"type": "attack", "value": 9, "label": "精準拖鞋飛彈"},
+        {"type": "attack_defend", "value": 6, "block": 8, "label": "橡膠彈反"},
+        {"type": "buff", "strength": 3, "label": "脫鞋蓄力"}
+      ]
+    },
+    {
+      "id": "dialup_gremlin",
+      "name": "56K 斷線魔童",
+      "tier": "normal",
+      "floors": [6, 7, 8, 9, 10],
+      "max_hp": 52,
+      "icon": "modem",
+      "color": "#2c7a7b",
+      "taunt": "「嗶——嘎吱——阿母接起市話，你的回憶連線中斷啦！」",
+      "intents": [
+        {"type": "attack_debuff", "value": 9, "debuff": "weak", "debuff_value": 2, "label": "撥接噪音波"},
+        {"type": "attack", "value": 6, "hits": 2, "label": "封包遺失連擊"},
+        {"type": "defend_buff", "block": 11, "strength": 2, "label": "重新撥號"}
+      ]
+    },
+    {
+      "id": "crt_static_phantom",
+      "name": "雪花電視訊號靈",
+      "tier": "normal",
+      "floors": [6, 7, 8, 9, 10, 11],
+      "max_hp": 58,
+      "icon": "old_tv",
+      "color": "#553c9a",
+      "taunt": "「拍三下電視機頂也沒用，今晚的八點檔由我接管！」",
+      "intents": [
+        {"type": "attack", "value": 12, "label": "高壓映像管電擊"},
+        {"type": "attack_debuff", "value": 9, "debuff": "vulnerable", "debuff_value": 2, "label": "雪花干擾波"},
+        {"type": "defend", "block": 14, "label": "轉台切訊號"}
+      ]
+    },
+    {
+      "id": "rusty_bicycle_spirit",
+      "name": "生鏽孔明車鐵靈",
+      "tier": "normal",
+      "floors": [8, 9, 10, 11, 12],
+      "max_hp": 62,
+      "icon": "bicycle",
+      "color": "#9c4221",
+      "taunt": "「叮噹叮噹！借過喔！落鏈也能把你撞飛田溝裡！」",
+      "intents": [
+        {"type": "attack_defend", "value": 11, "block": 9, "label": "鐵馬衝鋒"},
+        {"type": "heavy_attack", "value": 15, "label": "下坡煞車失靈"},
+        {"type": "buff", "strength": 2, "heal": 6, "label": "上機油整修"}
+      ]
+    },
+    {
+      "id": "typhoon_wind_demon",
+      "name": "落山風雨傘精",
+      "tier": "normal",
+      "floors": [10, 11, 12, 13, 14],
+      "max_hp": 68,
+      "icon": "umbrella",
+      "color": "#2a4365",
+      "taunt": "「颱風天還敢出門？看我把你的記憶吹到整個開花！」",
+      "intents": [
+        {"type": "attack", "value": 7, "hits": 2, "label": "十級陣風連劈"},
+        {"type": "attack_debuff", "value": 10, "debuff": "weak", "debuff_value": 2, "label": "雨傘開花旋風"},
+        {"type": "defend_buff", "block": 12, "strength": 2, "label": "暴風眼凝聚"}
+      ]
+    },
+    {
+      "id": "forgotten_time_moth",
+      "name": "蛀憶老衣櫃蠹蟲",
+      "tier": "normal",
+      "floors": [11, 12, 13, 14],
+      "max_hp": 72,
+      "icon": "moth",
+      "color": "#744210",
+      "taunt": "「樟腦丸味道早散光囉，這件花布衣的回憶我先咬一口！」",
+      "intents": [
+        {"type": "attack_debuff", "value": 11, "debuff": "poison", "debuff_value": 3, "label": "陳年樟腦粉塵"},
+        {"type": "attack_defend", "value": 12, "block": 10, "label": "啃蝕歲月"},
+        {"type": "heavy_attack", "value": 16, "label": "記憶吞噬咬"}
+      ]
+    },
+    {
+      "id": "elite_karaoke_king",
+      "name": "巷口卡拉OK魔音霸王",
+      "tier": "elite",
+      "floors": [5, 6, 7, 8],
+      "max_hp": 86,
+      "icon": "microphone",
+      "color": "#9b2c2c",
+      "taunt": "「這首《愛拚才會贏》已經連唱八遍，沒聽完好膽麥走！」",
+      "intents": [
+        {"type": "attack_debuff", "value": 12, "debuff": "vulnerable", "debuff_value": 2, "label": "破音麥克風迴授"},
+        {"type": "attack", "value": 7, "hits": 2, "label": "高音飆歌連擊"},
+        {"type": "defend_buff", "block": 14, "strength": 3, "label": "再插播三首"},
+        {"type": "heavy_attack", "value": 18, "label": "午夜零點大合唱"}
+      ]
+    },
+    {
+      "id": "elite_temple_lion",
+      "name": "脫隊舞獅鐵頭王",
+      "tier": "elite",
+      "floors": [7, 8, 9, 10, 11],
+      "max_hp": 96,
+      "icon": "lion_dance",
+      "color": "#c53030",
+      "taunt": "「咚咚鏘！鑼鼓響起，想過這條老街先接我三招梅花樁！」",
+      "intents": [
+        {"type": "attack_defend", "value": 13, "block": 12, "label": "獅頭鐵撞"},
+        {"type": "buff", "strength": 3, "heal": 8, "label": "咬青振奮"},
+        {"type": "heavy_attack", "value": 19, "label": "梅花樁飛撲"},
+        {"type": "attack_debuff", "value": 12, "debuff": "weak", "debuff_value": 2, "label": "震天鈸響"}
+      ]
+    },
+    {
+      "id": "elite_dementia_fog",
+      "name": "遺忘迷霧・時光收票員",
+      "tier": "elite",
+      "floors": [10, 11, 12, 13],
+      "max_hp": 104,
+      "icon": "fog_clock",
+      "color": "#44337a",
+      "taunt": "「這班開往過去的車沒有回程票，把阿嬤的名字交出來當車資吧。」",
+      "intents": [
+        {"type": "attack_debuff", "value": 13, "debuff": "poison", "debuff_value": 4, "label": "褪色墨水霧"},
+        {"type": "defend_buff", "block": 16, "strength": 3, "label": "模糊舊相簿"},
+        {"type": "attack", "value": 9, "hits": 2, "label": "剪票雙連斬"},
+        {"type": "heavy_attack", "value": 19, "label": "遺忘終點站"}
+      ]
+    },
+    {
+      "id": "wanjie_demon_lord",
+      "name": "萬界魔王",
+      "tier": "boss",
+      "floors": [15],
+      "max_hp": 190,
+      "icon": "wanjie_boss",
+      "color": "#5a189a",
+      "taunt": "「渺小的凡人，一切美好終將消散於虛空！連你阿嬤的灶腳與笑聲，也逃不過萬界歸零！」",
+      "intents": [
+        {"type": "attack_debuff", "value": 14, "debuff": "weak", "debuff_value": 2, "label": "吞噬記憶"},
+        {"type": "attack", "value": 8, "hits": 2, "label": "萬界裂縫連擊"},
+        {"type": "defend_buff", "block": 18, "strength": 3, "label": "虛空護盾"},
+        {"type": "attack_debuff", "value": 12, "debuff": "vulnerable", "debuff_value": 2, "label": "歲月侵蝕"},
+        {"type": "heavy_attack", "value": 24, "label": "終末審判"}
+      ]
+    }
+  ]
+}
+

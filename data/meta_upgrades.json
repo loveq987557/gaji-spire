@@ -1,0 +1,62 @@
+[
+  {
+    "id": "max_hp_up",
+    "name": "阿嬤的麻油雞補身",
+    "description": "每次進入茄芷袋時，初始最大生命 +8。",
+    "max_level": 5,
+    "base_cost": 15,
+    "cost_step": 10,
+    "stat": "max_hp",
+    "value_per_level": 8
+  },
+  {
+    "id": "starting_gold_up",
+    "name": "紅包袋壓歲銅板",
+    "description": "每次進入茄芷袋時，初始攜帶銅板 +25。",
+    "max_level": 5,
+    "base_cost": 15,
+    "cost_step": 10,
+    "stat": "starting_gold",
+    "value_per_level": 25
+  },
+  {
+    "id": "starting_block_up",
+    "name": "針線補強茄芷網",
+    "description": "每場戰鬥開始時，額外獲得 3 點初始格擋。",
+    "max_level": 4,
+    "base_cost": 20,
+    "cost_step": 15,
+    "stat": "starting_block",
+    "value_per_level": 3
+  },
+  {
+    "id": "starting_draw_up",
+    "name": "多塞幾包綠色乖乖",
+    "description": "每場戰鬥第一回合額外多抽 1 張牌，保佑牌運順順利利。",
+    "max_level": 2,
+    "base_cost": 35,
+    "cost_step": 35,
+    "stat": "starting_draw",
+    "value_per_level": 1
+  },
+  {
+    "id": "starting_energy_up",
+    "name": "古早味黑松沙士提神",
+    "description": "每回合初始能量上限 +1，拚到底不喊累。",
+    "max_level": 1,
+    "base_cost": 60,
+    "cost_step": 60,
+    "stat": "starting_energy",
+    "value_per_level": 1
+  },
+  {
+    "id": "fragment_bonus_up",
+    "name": "擦亮泛黃老相簿",
+    "description": "每場旅程結束時獲得的記憶碎片額外 +20%。",
+    "max_level": 5,
+    "base_cost": 20,
+    "cost_step": 15,
+    "stat": "fragment_bonus",
+    "value_per_level": 20
+  }
+]
