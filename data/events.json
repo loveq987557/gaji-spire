@@ -1,0 +1,367 @@
+[
+  {
+    "id": "ferry_tamsui",
+    "npc_name": "淡水渡口擺渡阿伯",
+    "location": "淡水舊渡口",
+    "icon": "ferry",
+    "description": "薄霧裡傳來木槳撥水聲，穿著白色汗衫的擺渡阿伯一邊擦汗一邊笑問：「少年仔，你要爬到袋底找阿嬤喔？先呷點燒的再上船啦！」",
+    "choices": [
+      {
+        "label": "付 25 銅板喝碗阿給配魚丸湯",
+        "hint": "失去 25 銅板，回復 22 生命",
+        "condition": {"min_gold": 25},
+        "outcomes": [
+          {"type": "gold", "value": -25},
+          {"type": "heal", "value": 22}
+        ],
+        "result_text": "熱湯下肚全身暖呼呼，阿伯拍拍你肩膀說：「有體力才走得到袋底，加油啦！」"
+      },
+      {
+        "label": "捲袖幫阿伯拉船纜靠岸",
+        "hint": "失去 6 生命，獲得 35 銅板",
+        "outcomes": [
+          {"type": "damage", "value": 6},
+          {"type": "gold", "value": 35}
+        ],
+        "result_text": "粗麻繩磨得掌心微微發紅，阿伯硬塞給你一把零錢：「少年仔真骨力，這給你路上買涼的！」"
+      },
+      {
+        "label": "坐船頭聽阿伯講老淡水故事",
+        "hint": "獲得 12 記憶碎片",
+        "outcomes": [
+          {"type": "fragments", "value": 12}
+        ],
+        "result_text": "夕陽灑滿觀音山倒影，阿伯的話勾起你與阿嬤曾牽手看河的珍貴片段。"
+      }
+    ]
+  },
+  {
+    "id": "ferry_cijin",
+    "npc_name": "旗津渡輪賣冰阿婆",
+    "location": "旗津海風渡口",
+    "icon": "shaved_ice",
+    "description": "海風吹得彩旗啪啪作響，渡輪站旁推著刨冰車的阿婆熱情招呼：「外頭日頭赤炎炎，來碗黑糖芒果冰退退火啦，算你俗一點！」",
+    "choices": [
+      {
+        "label": "付 30 銅板吃大碗黑糖芒果刨冰",
+        "hint": "失去 30 銅板，最大生命 +6，回復 14 生命",
+        "condition": {"min_gold": 30},
+        "outcomes": [
+          {"type": "gold", "value": -30},
+          {"type": "max_hp", "value": 6},
+          {"type": "heal", "value": 14}
+        ],
+        "result_text": "煉乳配當季愛文芒果甜進心坎裡，阿婆笑得眼睛彎成月牙：「呷甜甜，才會過好年！」"
+      },
+      {
+        "label": "向阿婆討教古早味料理秘訣",
+        "hint": "獲得 1 張隨機料理系卡牌，回復 6 生命",
+        "outcomes": [
+          {"type": "add_random_card", "category": "food", "value": 1},
+          {"type": "heal", "value": 6}
+        ],
+        "result_text": "阿婆大方送你一碗清冰，還把祖傳的熬糖訣竅寫進你的茄芷袋裡。"
+      },
+      {
+        "label": "道聲「甘溫啦」趕搭下一班渡輪",
+        "hint": "無事發生，直接離開",
+        "outcomes": [
+          {"type": "nothing", "value": 0}
+        ],
+        "result_text": "渡輪鳴笛啟航，你向岸邊揮揮手，迎著鹹鹹海風繼續往更深的年代前進。"
+      }
+    ]
+  },
+  {
+    "id": "ferry_anping",
+    "npc_name": "安平古渡說書人",
+    "location": "安平古運河渡口",
+    "icon": "lantern",
+    "description": "老榕樹下掛著昏黃燈籠，搖著紙扇的說書人輕敲醒木：「這位客官眼神滿是思念，要聽一段台灣山林神獸傳說，還是聽聽舊日府城的煙火氣？」",
+    "choices": [
+      {
+        "label": "靜聽台灣神獸守護鄉土的傳說",
+        "hint": "獲得 1 張隨機動物系卡牌與 8 記憶碎片",
+        "outcomes": [
+          {"type": "add_random_card", "category": "animal", "value": 1},
+          {"type": "fragments", "value": 8}
+        ],
+        "result_text": "說書聲抑揚頓挫，彷彿真有黑熊與藍鵲在身邊低鳴呼應，給你滿滿勇氣！"
+      },
+      {
+        "label": "打賞 35 銅板請他為你打磨一段回憶",
+        "hint": "失去 35 銅板，隨機升級 1 張卡牌並獲得 10 記憶碎片",
+        "condition": {"min_gold": 35},
+        "outcomes": [
+          {"type": "gold", "value": -35},
+          {"type": "upgrade_random_card", "value": 1},
+          {"type": "fragments", "value": 10}
+        ],
+        "result_text": "說書人撫鬚大笑：「有緣千里來相會！」一番提點讓你手中的舊回憶煥然一新。"
+      },
+      {
+        "label": "婉拒聽書，趁隙整理沉重的茄芷袋",
+        "hint": "隨機移除牌組中 1 張卡牌",
+        "outcomes": [
+          {"type": "remove_random_card", "value": 1}
+        ],
+        "result_text": "你把不需要的雜念留在運河微風中，腳步頓時輕盈了許多。"
+      }
+    ]
+  },
+  {
+    "id": "ferry_dadaocheng",
+    "npc_name": "大稻埕碼頭茶行老闆",
+    "location": "大稻埕茶香碼頭",
+    "icon": "tea_cup",
+    "description": "紅磚洋樓前飄散著濃郁炭焙茶香，戴著圓眼鏡的茶行老闆招手喊道：「來坐喔！好茶配好客，進來奉茶一杯免客氣啦！」",
+    "choices": [
+      {
+        "label": "付 40 銅板細品百年文山包種茶",
+        "hint": "失去 40 銅板，隨機升級 1 張卡牌並回復 14 生命",
+        "condition": {"min_gold": 40},
+        "outcomes": [
+          {"type": "gold", "value": -40},
+          {"type": "upgrade_random_card", "value": 1},
+          {"type": "heal", "value": 14}
+        ],
+        "result_text": "清雅蘭花茶韻在口中回甘，腦海一陣清明，連帶讓你的手牌招式更加純熟。"
+      },
+      {
+        "label": "試喝老闆自豪的苦甘青草秘茶",
+        "hint": "失去 8 生命，最大生命 +5，獲得 1 張植物系卡牌",
+        "outcomes": [
+          {"type": "damage", "value": 8},
+          {"type": "max_hp", "value": 5},
+          {"type": "add_random_card", "category": "plant", "value": 1}
+        ],
+        "result_text": "第一口苦得五官全皺成一團，過了三秒卻通體舒暢，老闆大讚：「少年仔真敢拚，水啦！」"
+      },
+      {
+        "label": "順手幫老闆把兩箱茶葉搬上貨船",
+        "hint": "獲得 35 銅板",
+        "outcomes": [
+          {"type": "gold", "value": 35}
+        ],
+        "result_text": "「歹勢麻煩你喔！」老闆爽快地塞給你一包紅紙包著的工錢銅板。"
+      }
+    ]
+  },
+  {
+    "id": "ferry_lukang",
+    "npc_name": "鹿港渡口捏麵人師傅",
+    "location": "鹿港古渡口",
+    "icon": "craft",
+    "description": "九曲巷口的小攤擺滿五彩繽紛的糯米麵糰，白髮老師傅眼帶微笑：「我看你身上帶著阿嬤的氣味，要不要請我照著你的記憶捏一件信物？」",
+    "choices": [
+      {
+        "label": "付 45 銅板請師傅捏製阿嬤舊物信物",
+        "hint": "失去 45 銅板，獲得 1 件隨機阿嬤舊物（遺物）",
+        "condition": {"min_gold": 45},
+        "outcomes": [
+          {"type": "gold", "value": -45},
+          {"type": "add_random_relic", "value": 1}
+        ],
+        "result_text": "老師傅十指翻飛，轉瞬間微光一閃，麵糰竟化作一件真實溫熱的阿嬤舊物落入你掌中！"
+      },
+      {
+        "label": "觀摩巧手技藝，精進現有卡牌",
+        "hint": "隨機升級 1 張卡牌",
+        "outcomes": [
+          {"type": "upgrade_random_card", "value": 1}
+        ],
+        "result_text": "「慢工出細活，急不得喔。」師傅的一席話讓你領悟更紮實的應對招式。"
+      },
+      {
+        "label": "收下師傅贈送的古早味麵茶粉",
+        "hint": "回復 14 生命",
+        "outcomes": [
+          {"type": "heal", "value": 14}
+        ],
+        "result_text": "熱水一沖，濃濃芝麻油蔥麵茶香撲鼻而來，瞬間找回了滿滿元氣。"
+      }
+    ]
+  },
+  {
+    "id": "ferry_keelung",
+    "npc_name": "基隆港雨衣釣客",
+    "location": "基隆雨夜渡口",
+    "icon": "fishing",
+    "description": "綿綿細雨打在港灣海面，穿著鮮黃輕便雨衣的釣客盯著浮標笑道：「基隆雨落歸剛欸！少年仔，要不要一起賭一把，看今晚能釣起什麼寶物？」",
+    "choices": [
+      {
+        "label": "淋著海雨奮力拉起沉重魚線",
+        "hint": "失去 10 生命，獲得 1 件隨機阿嬤舊物（遺物）",
+        "outcomes": [
+          {"type": "damage", "value": 10},
+          {"type": "add_random_relic", "value": 1}
+        ],
+        "result_text": "雖然被浪花濺得全身濕透，但從海浪裡拉上來的防水鐵盒中，竟藏著阿嬤珍藏的舊物！"
+      },
+      {
+        "label": "遞給釣客一支熱薑茶交換生活好物",
+        "hint": "獲得 1 張隨機生活用品系卡牌與 10 記憶碎片",
+        "outcomes": [
+          {"type": "add_random_card", "category": "item", "value": 1},
+          {"type": "fragments", "value": 10}
+        ],
+        "result_text": "「喔喔真貼心，足感心啦！」釣客翻出工具箱送你一樣超實用的台味法寶。"
+      },
+      {
+        "label": "在廟口騎樓下躲雨小憩一會兒",
+        "hint": "回復 16 生命",
+        "outcomes": [
+          {"type": "heal", "value": 16}
+        ],
+        "result_text": "聽著屋簷滴答雨聲，聞著遠處鼎邊趖的蒸氣香，疲憊悄然消散。"
+      }
+    ]
+  },
+  {
+    "id": "ferry_donggang",
+    "npc_name": "東港渡口黑鮪魚船長",
+    "location": "東港漁船渡口",
+    "icon": "ship",
+    "description": "剛返港的遠洋漁船響起爽朗笑聲，皮膚黝黑的船長拍拍胸脯：「討海人最重情義！看你為了見阿嬤這麼拚命，來啦，船上大餐隨你挑！」",
+    "choices": [
+      {
+        "label": "付 35 銅板大啖現切黑鮪魚腹肉",
+        "hint": "失去 35 銅板，最大生命 +8，回復 15 生命",
+        "condition": {"min_gold": 35},
+        "outcomes": [
+          {"type": "gold", "value": -35},
+          {"type": "max_hp", "value": 8},
+          {"type": "heal", "value": 15}
+        ],
+        "result_text": "入口即化的鮮甜海味直衝天靈蓋，船長大喊：「吃飽才有力氣打魔王，蓋讚啦！」"
+      },
+      {
+        "label": "幫船員整理沉重漁網賺取外快",
+        "hint": "失去 7 生命，獲得 45 銅板",
+        "outcomes": [
+          {"type": "damage", "value": 7},
+          {"type": "gold", "value": 45}
+        ],
+        "result_text": "雖然累得滿頭大汗，但討海人的工錢給得豪爽，荷包瞬間沉甸甸的！"
+      },
+      {
+        "label": "舉杯冬瓜茶跟船長「厚搭啦」",
+        "hint": "回復 10 生命，獲得 8 記憶碎片",
+        "outcomes": [
+          {"type": "heal", "value": 10},
+          {"type": "fragments", "value": 8}
+        ],
+        "result_text": "「厚搭啦！」冰涼冬瓜茶一飲而盡，豪邁的笑聲趕走了心頭的孤單。"
+      }
+    ]
+  },
+  {
+    "id": "ferry_penghu",
+    "npc_name": "澎湖渡口撿貝殼阿嬤",
+    "location": "澎湖雙心渡口",
+    "icon": "shell",
+    "description": "潔白沙灘上，一位包著花布頭巾的阿嬤彎腰撿拾亮晶晶的貝殼。她的背影竟與你記憶中的阿嬤如此相像，讓你鼻頭不禁一酸。",
+    "choices": [
+      {
+        "label": "蹲下來靜靜陪她撿星砂與貝殼",
+        "hint": "獲得 18 記憶碎片",
+        "outcomes": [
+          {"type": "fragments", "value": 18}
+        ],
+        "result_text": "海浪輕拍腳踝，她笑著把最亮的一把星砂放進你手心：「莫哭喔，思念的人一直在心底啦。」"
+      },
+      {
+        "label": "主動幫她提沉甸甸的菜籃走回村口",
+        "hint": "回復 14 生命，獲得 1 張隨機料理系卡牌",
+        "outcomes": [
+          {"type": "heal", "value": 14},
+          {"type": "add_random_card", "category": "food", "value": 1}
+        ],
+        "result_text": "阿嬤開心極了，硬塞給你一包剛烤好的黑糖糕和拿手小菜配方。"
+      },
+      {
+        "label": "把袋中多餘的雜物託她整理回收",
+        "hint": "隨機移除 1 張卡牌，獲得 20 銅板",
+        "outcomes": [
+          {"type": "remove_random_card", "value": 1},
+          {"type": "gold", "value": 20}
+        ],
+        "result_text": "「這還有用捏，賣給資源回收剛剛好！」你的茄芷袋變得更精實俐落。"
+      }
+    ]
+  },
+  {
+    "id": "ferry_wulai",
+    "npc_name": "烏來溪渡口原民獵人",
+    "location": "烏來溫泉溪渡口",
+    "icon": "feather",
+    "description": "翠綠溪谷霧氣裊繞，肩披編織披肩的泰雅獵人指向冒著白煙的野溪：「馬告的香氣在山風裡呼喚你，旅人，這座山林願意借你一份力量。」",
+    "choices": [
+      {
+        "label": "向獵人請教山林藥草與毒藤知識",
+        "hint": "獲得 1 張植物系卡牌並隨機升級 1 張卡牌",
+        "outcomes": [
+          {"type": "add_random_card", "category": "plant", "value": 1},
+          {"type": "upgrade_random_card", "value": 1}
+        ],
+        "result_text": "獵人摘下新鮮馬告果實遞給你，清新辛香瞬間點亮你的感官與戰技。"
+      },
+      {
+        "label": "在天然野溪溫泉裡舒緩筋骨",
+        "hint": "回復 20 生命",
+        "outcomes": [
+          {"type": "heal", "value": 20}
+        ],
+        "result_text": "溫潤碳酸氫鈉泉包圍全身，一路爬塔累積的瘀傷與寒意一掃而空。"
+      },
+      {
+        "label": "接受山林成年試煉換取祝福",
+        "hint": "失去 9 生命，最大生命 +7，獲得 12 記憶碎片",
+        "outcomes": [
+          {"type": "damage", "value": 9},
+          {"type": "max_hp", "value": 7},
+          {"type": "fragments", "value": 12}
+        ],
+        "result_text": "赤腳走過冰涼卵石急流後，獵人將祝福羽毛別在你袋口：「祖靈會引導你回家。」"
+      }
+    ]
+  },
+  {
+    "id": "ferry_ghost_gate",
+    "npc_name": "鬼門渡口提燈人",
+    "location": "忘川記憶渡口",
+    "icon": "spirit_lantern",
+    "description": "幽藍薄霧覆蓋木橋，提著暖橘紙燈籠的守渡人輕聲低語：「此處乃生者與記憶之交界。凡執意尋找逝去親人者，須以決心為燈油，方得見袋底真容。」",
+    "choices": [
+      {
+        "label": "以體力為引，點亮尋親明燈",
+        "hint": "失去 12 生命，獲得 1 件阿嬤舊物與 15 記憶碎片",
+        "outcomes": [
+          {"type": "damage", "value": 12},
+          {"type": "add_random_relic", "value": 1},
+          {"type": "fragments", "value": 15}
+        ],
+        "result_text": "橘紅燈火照破迷霧，阿嬤呼喚你乳名的聲音在前方愈發清晰，一件溫熱舊物出現在手心。"
+      },
+      {
+        "label": "付 50 銅板買路錢，請提燈人淨化執念",
+        "hint": "失去 50 銅板，隨機移除 1 張卡牌並隨機升級 1 張卡牌",
+        "condition": {"min_gold": 50},
+        "outcomes": [
+          {"type": "gold", "value": -50},
+          {"type": "remove_random_card", "value": 1},
+          {"type": "upgrade_random_card", "value": 1}
+        ],
+        "result_text": "銅板化作點點金光融入河面，提燈人微微頷首，助你去蕪存菁、意志更堅定。"
+      },
+      {
+        "label": "緊握茄芷袋，默念阿嬤的名字獨自過橋",
+        "hint": "獲得 14 記憶碎片",
+        "outcomes": [
+          {"type": "fragments", "value": 14}
+        ],
+        "result_text": "你一步不回頭地穿過長霧，燈火搖曳間，似乎聞到了灶腳剛起鍋的紅蔥頭香氣。"
+      }
+    ]
+  }
+]

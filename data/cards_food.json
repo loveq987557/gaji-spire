@@ -1,0 +1,381 @@
+[
+  {
+    "id": "food_braised_pork",
+    "name": "阿嬤的滷肉飯",
+    "category": "food",
+    "rarity": "starter",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 7 點傷害，回復 2 點生命。",
+    "flavor": "「呷飽未？這碗先扒下去才有氣力！」",
+    "icon": "rice_bowl",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 7},
+      {"type": "heal", "value": 2}
+    ],
+    "upgraded": {
+      "name": "阿嬤的滷肉飯+",
+      "cost": 1,
+      "description": "造成 10 點傷害，回復 4 點生命。",
+      "effects": [
+        {"type": "damage", "value": 10},
+        {"type": "heal", "value": 4}
+      ]
+    }
+  },
+  {
+    "id": "food_oyster_omelette",
+    "name": "蚵仔煎翻面",
+    "category": "food",
+    "rarity": "starter",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 6 點傷害，給予 1 層易傷。",
+    "flavor": "「太白粉勾芡催落去，淋上甜辣醬才正港！」",
+    "icon": "oyster_omelette",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 6},
+      {"type": "vulnerable", "value": 1}
+    ],
+    "upgraded": {
+      "name": "蚵仔煎翻面+",
+      "cost": 1,
+      "description": "造成 9 點傷害，給予 2 層易傷。",
+      "effects": [
+        {"type": "damage", "value": 9},
+        {"type": "vulnerable", "value": 2}
+      ]
+    }
+  },
+  {
+    "id": "food_boba_tea",
+    "name": "厚搭啦珍奶",
+    "category": "food",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 4 點傷害 2 次，回復 2 點生命。",
+    "flavor": "「微糖去冰？毋湯啦，台南阿嬤都喝全糖厚搭啦！」",
+    "icon": "boba_tea",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 4, "hits": 2},
+      {"type": "heal", "value": 2}
+    ],
+    "upgraded": {
+      "name": "厚搭啦珍奶+",
+      "cost": 1,
+      "description": "造成 5 點傷害 2 次，回復 4 點生命。",
+      "effects": [
+        {"type": "damage", "value": 5, "hits": 2},
+        {"type": "heal", "value": 4}
+      ]
+    }
+  },
+  {
+    "id": "food_stinky_tofu",
+    "name": "臭豆腐真香拳",
+    "category": "food",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 8 點傷害，給予 3 層中毒。",
+    "flavor": "「遠遠聞起來拍謝，咬下去泡菜尬蒜泥——真香！」",
+    "icon": "stinky_tofu",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 8},
+      {"type": "poison", "value": 3}
+    ],
+    "upgraded": {
+      "name": "臭豆腐真香拳+",
+      "cost": 1,
+      "description": "造成 11 點傷害，給予 5 層中毒。",
+      "effects": [
+        {"type": "damage", "value": 11},
+        {"type": "poison", "value": 5}
+      ]
+    }
+  },
+  {
+    "id": "food_fried_chicken",
+    "name": "豪大雞排不切",
+    "category": "food",
+    "rarity": "common",
+    "cost": 2,
+    "target": "enemy",
+    "description": "造成 14 點傷害，給予 2 層易傷。",
+    "flavor": "「老闆，雞排不切加辣！好膽麥走，咬下去脆到鄰居都在看！」",
+    "icon": "fried_chicken",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 14},
+      {"type": "vulnerable", "value": 2}
+    ],
+    "upgraded": {
+      "name": "豪大雞排不切+",
+      "cost": 2,
+      "description": "造成 19 點傷害，給予 3 層易傷。",
+      "effects": [
+        {"type": "damage", "value": 19},
+        {"type": "vulnerable", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "food_scallion_pancake",
+    "name": "蔥油餅加蛋",
+    "category": "food",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 6 點傷害，獲得 5 點格擋。",
+    "flavor": "「老闆娘蓋讚！三星蔥放免錢的，煎到恰恰才涮嘴！」",
+    "icon": "scallion_pancake",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 6},
+      {"type": "block", "value": 5}
+    ],
+    "upgraded": {
+      "name": "蔥油餅加蛋+",
+      "cost": 1,
+      "description": "造成 9 點傷害，獲得 7 點格擋。",
+      "effects": [
+        {"type": "damage", "value": 9},
+        {"type": "block", "value": 7}
+      ]
+    }
+  },
+  {
+    "id": "food_pig_blood_cake",
+    "name": "花生粉豬血糕",
+    "category": "food",
+    "rarity": "common",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 7 點傷害，給予 2 層虛弱。",
+    "flavor": "「香菜加滿滿？外國人喊毋湯，台灣人直呼水啦！」",
+    "icon": "pig_blood_cake",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 7},
+      {"type": "weak", "value": 2}
+    ],
+    "upgraded": {
+      "name": "花生粉豬血糕+",
+      "cost": 1,
+      "description": "造成 10 點傷害，給予 3 層虛弱。",
+      "effects": [
+        {"type": "damage", "value": 10},
+        {"type": "weak", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "food_salty_chicken",
+    "name": "鹽酥雞九層塔雨",
+    "category": "food",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "對所有敵人造成 4 點傷害 2 次。",
+    "flavor": "「歸剛欸都想吃宵夜！九層塔炸到酥，香氣直接飄過三條街。」",
+    "icon": "salty_chicken",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 4, "hits": 2, "all": true}
+    ],
+    "upgraded": {
+      "name": "鹽酥雞九層塔雨+",
+      "cost": 1,
+      "description": "對所有敵人造成 6 點傷害 2 次。",
+      "effects": [
+        {"type": "damage", "value": 6, "hits": 2, "all": true}
+      ]
+    }
+  },
+  {
+    "id": "food_beef_noodle",
+    "name": "半筋半肉牛肉麵",
+    "category": "food",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "enemy",
+    "description": "造成 13 點傷害，回復 6 點生命，獲得 1 點力量。",
+    "flavor": "「紅燒湯頭慢火熬三天，酸菜加爆——阿母我底加！」",
+    "icon": "beef_noodle",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 13},
+      {"type": "heal", "value": 6},
+      {"type": "strength", "value": 1}
+    ],
+    "upgraded": {
+      "name": "半筋半肉牛肉麵+",
+      "cost": 2,
+      "description": "造成 17 點傷害，回復 8 點生命，獲得 2 點力量。",
+      "effects": [
+        {"type": "damage", "value": 17},
+        {"type": "heal", "value": 8},
+        {"type": "strength", "value": 2}
+      ]
+    }
+  },
+  {
+    "id": "food_ginger_duck",
+    "name": "炭燒薑母鴨",
+    "category": "food",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "self",
+    "description": "獲得 3 點力量，回復 6 點生命。",
+    "flavor": "「寒流一來就要開鍋！米酒加下去免客氣，整個人燒滾滾催落去！」",
+    "icon": "ginger_duck",
+    "exhaust": false,
+    "effects": [
+      {"type": "strength", "value": 3},
+      {"type": "heal", "value": 6}
+    ],
+    "upgraded": {
+      "name": "炭燒薑母鴨+",
+      "cost": 2,
+      "description": "獲得 4 點力量，回復 9 點生命。",
+      "effects": [
+        {"type": "strength", "value": 4},
+        {"type": "heal", "value": 9}
+      ]
+    }
+  },
+  {
+    "id": "food_xiaolongbao",
+    "name": "十八摺小籠包",
+    "category": "food",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 3 點傷害 4 次。",
+    "flavor": "「輕輕提、慢慢移、先開窗、後喝湯——燙到舌頭歹勢啦！」",
+    "icon": "xiaolongbao",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 3, "hits": 4}
+    ],
+    "upgraded": {
+      "name": "十八摺小籠包+",
+      "cost": 1,
+      "description": "造成 4 點傷害 4 次。",
+      "effects": [
+        {"type": "damage", "value": 4, "hits": 4}
+      ]
+    }
+  },
+  {
+    "id": "food_mango_ice",
+    "name": "玉井芒果冰山",
+    "category": "food",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "回復 8 點生命，淨化所有負面狀態。",
+    "flavor": "「夏天熱到歸剛欸，嗑完這座煉乳芒果冰，整個人透心涼水啦！」",
+    "icon": "mango_ice",
+    "exhaust": false,
+    "effects": [
+      {"type": "heal", "value": 8},
+      {"type": "cleanse", "value": 1}
+    ],
+    "upgraded": {
+      "name": "玉井芒果冰山+",
+      "cost": 1,
+      "description": "回復 12 點生命，淨化所有負面狀態。",
+      "effects": [
+        {"type": "heal", "value": 12},
+        {"type": "cleanse", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "food_taiwanese_meatball",
+    "name": "彰化脆皮肉圓",
+    "category": "food",
+    "rarity": "uncommon",
+    "cost": 2,
+    "target": "all_enemies",
+    "description": "對所有敵人造成 10 點傷害，給予所有敵人 2 層易傷，回復 4 點生命。",
+    "flavor": "「炸肉圓還是蒸肉圓？免吵，阿嬤雙手都端上來，呷飽尚實在！」",
+    "icon": "meatball",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 10, "all": true},
+      {"type": "vulnerable", "value": 2, "all": true},
+      {"type": "heal", "value": 4}
+    ],
+    "upgraded": {
+      "name": "彰化脆皮肉圓+",
+      "cost": 2,
+      "description": "對所有敵人造成 14 點傷害，給予所有敵人 2 層易傷，回復 6 點生命。",
+      "effects": [
+        {"type": "damage", "value": 14, "all": true},
+        {"type": "vulnerable", "value": 2, "all": true},
+        {"type": "heal", "value": 6}
+      ]
+    }
+  },
+  {
+    "id": "food_banquet_feast",
+    "name": "總舖師流水席",
+    "category": "food",
+    "rarity": "rare",
+    "cost": 3,
+    "target": "all_enemies",
+    "description": "對所有敵人造成 16 點傷害，回復 12 點生命，獲得 2 點力量。消耗。",
+    "flavor": "「黑松沙士倒滿！辦桌冷盤還沒吃完，紅白塑膠袋已經準備打包，甘溫啦！」",
+    "icon": "banquet_feast",
+    "exhaust": true,
+    "effects": [
+      {"type": "damage", "value": 16, "all": true},
+      {"type": "heal", "value": 12},
+      {"type": "strength", "value": 2}
+    ],
+    "upgraded": {
+      "name": "總舖師流水席+",
+      "cost": 2,
+      "description": "對所有敵人造成 20 點傷害，回復 15 點生命，獲得 3 點力量。消耗。",
+      "effects": [
+        {"type": "damage", "value": 20, "all": true},
+        {"type": "heal", "value": 15},
+        {"type": "strength", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "food_buddha_jumps_wall",
+    "name": "阿嬤的佛跳牆",
+    "category": "food",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "enemy",
+    "description": "造成 18 點傷害，回復 8 點生命，抽 2 張牌。",
+    "flavor": "「甕蓋一掀開，連隔壁灶神都忍不住喊：有影無？這味太犯規！」",
+    "icon": "buddha_jumps_wall",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 18},
+      {"type": "heal", "value": 8},
+      {"type": "draw", "value": 2}
+    ],
+    "upgraded": {
+      "name": "阿嬤的佛跳牆+",
+      "cost": 2,
+      "description": "造成 24 點傷害，回復 10 點生命，抽 2 張牌。",
+      "effects": [
+        {"type": "damage", "value": 24},
+        {"type": "heal", "value": 10},
+        {"type": "draw", "value": 2}
+      ]
+    }
+  }
+]

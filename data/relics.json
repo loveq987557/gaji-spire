@@ -1,0 +1,190 @@
+[
+  {
+    "id": "gaji_bag",
+    "name": "紅綠藍茄芷袋",
+    "rarity": "starter",
+    "icon": "gaji_bag",
+    "effect_text": "每場戰鬥開始時獲得 4 點格擋，並多抽 1 張牌。",
+    "story": "阿嬤上菜市場從不離身的「台客 LV」，紅綠藍三色尼龍網看起來輕飄飄，卻總能裝進整個童年的重量。小時候袋底永遠藏著溫熱的紅豆餅與糖果；如今每到深夜，它仍固執地敞開袋口，帶你穿過歲月去見她最後一面。",
+    "trigger": "combat_start",
+    "effect": {
+      "type": "block",
+      "value": 4,
+      "extra_type": "draw",
+      "extra_value": 1
+    }
+  },
+  {
+    "id": "tatung_rice_cooker",
+    "name": "綠色大同電鍋",
+    "rarity": "common",
+    "icon": "rice_cooker",
+    "effect_text": "每打出一張料理系卡牌，回復 2 點生命。",
+    "story": "用了三十年依舊「喀嗒」一聲跳起的綠色電鍋，是阿嬤廚房裡最可靠的守護神。不管你在台北加班到多晚回家，掀開鍋蓋永遠有溫熱的滷肉與排骨湯，彷彿阿嬤從沒睡去，只是笑著問你「呷飽未」。",
+    "trigger": "on_play_food",
+    "effect": {
+      "type": "heal",
+      "value": 2
+    }
+  },
+  {
+    "id": "green_oil_bottle",
+    "name": "阿嬤的綠油精",
+    "rarity": "common",
+    "icon": "green_oil",
+    "effect_text": "每回合開始時獲得 3 點格擋。",
+    "story": "被蚊子咬擦一下、肚子痛擦一下、搭國光號暈車也擦一下，在阿嬤眼中這罐涼到睜不開眼的綠油精是台灣第一神藥。如今只要聞到那股熟悉的薄荷味，就覺得不管遇到什麼風浪都能穩穩撐過去。",
+    "trigger": "turn_start",
+    "effect": {
+      "type": "block",
+      "value": 3
+    }
+  },
+  {
+    "id": "mosquito_coil",
+    "name": "老鐵盤蚊香",
+    "rarity": "common",
+    "icon": "mosquito_coil",
+    "effect_text": "每場戰鬥開始時，對所有敵人施加 3 層中毒。",
+    "story": "盛夏夜晚坐在紅磚埕納涼時，竹椅底下總點著一圈翠綠的蚊香，嫋嫋白煙伴著蒲扇微風。阿嬤一邊替你趕蚊子，一邊用台語講著虎姑婆與白賊七的故事，直到你安心睡在她膝頭。",
+    "trigger": "combat_start",
+    "effect": {
+      "type": "poison_all",
+      "value": 3
+    }
+  },
+  {
+    "id": "sewing_tin",
+    "name": "丹麥餅乾針線盒",
+    "rarity": "common",
+    "icon": "sewing_tin",
+    "effect_text": "每打出一張生活用品系卡牌，獲得 3 點格擋。",
+    "story": "每個台灣小孩都有過滿懷期待打開藍色鐵盒、卻只看到針線與備用鈕扣的失落時刻。長大後才明白，盒裡那一捲捲彩色棉線，一針一線縫補了你所有磨破的制服，也縫住了阿嬤最溫柔的牽掛。",
+    "trigger": "on_play_item",
+    "effect": {
+      "type": "block",
+      "value": 3
+    }
+  },
+  {
+    "id": "herbal_tea_kettle",
+    "name": "古早味青草茶壺",
+    "rarity": "common",
+    "icon": "tea_kettle",
+    "effect_text": "每打出一張植物系卡牌，對所有敵人施加 2 層中毒。",
+    "story": "大暑天裡，阿嬤總把曬乾的仙草、咸豐草與薄荷丟進大鋁壺熬上整個下午。小時候嫌苦皺起眉頭，阿嬤總是笑著說「吃苦當吃補，降火氣啦」，轉身又塞一顆話梅進你嘴裡。",
+    "trigger": "on_play_plant",
+    "effect": {
+      "type": "poison_all",
+      "value": 2
+    }
+  },
+  {
+    "id": "red_string_amulet",
+    "name": "媽祖過爐平安符",
+    "rarity": "uncommon",
+    "icon": "amulet",
+    "effect_text": "每次受到傷害時，獲得 2 層荊棘（反傷）。",
+    "story": "每年大年初一，阿嬤總要擠進香煙繚繞的媽祖廟，虔誠地把小紅布袋繞過天公爐三圈。她親手別在你書包內側，輕拍你的頭說「媽祖婆會替阿嬤顧著你，出門在外免驚」。",
+    "trigger": "on_take_damage",
+    "effect": {
+      "type": "thorns",
+      "value": 2
+    }
+  },
+  {
+    "id": "straw_hat",
+    "name": "菜園舊斗笠",
+    "rarity": "uncommon",
+    "icon": "straw_hat",
+    "effect_text": "每打出一張動物系卡牌，本場戰鬥力量 +1。",
+    "story": "阿嬤下田拔地瓜葉時總戴著這頂竹編斗笠，帽沿磨得毛茸茸的。田裡的白鷺鷥和台灣藍鵲從來不怕她，因為阿嬤收工前總會灑一把米粒，笑說「萬物攏有情，分牠們吃一頓卡好」。",
+    "trigger": "on_play_animal",
+    "effect": {
+      "type": "strength",
+      "value": 1
+    }
+  },
+  {
+    "id": "piggy_bank",
+    "name": "紅色塑膠豬公撲滿",
+    "rarity": "uncommon",
+    "icon": "piggy_bank",
+    "effect_text": "每擊敗一名敵人，獲得 12 枚銅板。",
+    "story": "每次你幫忙掃完三合院落葉，阿嬤就會偷偷塞一枚亮晶晶的十元硬幣進這隻透明紅豬公裡。她還會眨眨眼比個噓聲手勢：「這係阿嬤偷給你的私房錢，毋通乎阿母知影喔！」",
+    "trigger": "on_kill",
+    "effect": {
+      "type": "gold",
+      "value": 12
+    }
+  },
+  {
+    "id": "herbal_soup_bowl",
+    "name": "補身四神湯瓷碗",
+    "rarity": "uncommon",
+    "icon": "soup_bowl",
+    "effect_text": "獲得時，最大生命永久 +12。",
+    "story": "聯考前熬夜讀書的深夜，阿嬤從不敲門打擾，只是躡手躡腳把一碗熱騰騰的四神湯放在書桌角。蓮子與薏仁的清香散在檯燈光暈裡，那是她用行動說出口的「加油，阿嬤挺你」。",
+    "trigger": "passive_max_hp",
+    "effect": {
+      "type": "max_hp",
+      "value": 12
+    }
+  },
+  {
+    "id": "almanac_book",
+    "name": "泛黃農民曆",
+    "rarity": "uncommon",
+    "icon": "almanac",
+    "effect_text": "每回合結束時獲得 4 點格擋。",
+    "story": "書角早被翻得捲起來，封底還印著密密麻麻的食物相剋圖。每當你為了未來焦慮不安，阿嬤便戴上老花眼鏡翻開今天那一頁，篤定地說：「你看，今日宜平安順心，毋免煩惱啦！」",
+    "trigger": "turn_end",
+    "effect": {
+      "type": "block",
+      "value": 4
+    }
+  },
+  {
+    "id": "plum_candy_jar",
+    "name": "玻璃梅子糖罐",
+    "rarity": "uncommon",
+    "icon": "candy_jar",
+    "effect_text": "每次回復生命時，對所有敵人造成 4 點傷害。",
+    "story": "擺在木頭菜櫥最上層的玻璃罐，陽光一照就像裝滿琥珀寶石。小時候摔破膝蓋嚎啕大哭，阿嬤只要往你嘴裡塞一顆酸甘甜的麥芽梅子糖，所有的委屈與怪物好像瞬間都被趕跑了。",
+    "trigger": "on_heal",
+    "effect": {
+      "type": "damage_all",
+      "value": 4
+    }
+  },
+  {
+    "id": "jade_hairpin",
+    "name": "阿嬤的翡翠髮簪",
+    "rarity": "rare",
+    "icon": "hairpin",
+    "effect_text": "每場戰鬥開始時，額外獲得 1 點能量與 1 點力量。",
+    "story": "一九五五年阿公娶進門時送的嫁妝，阿嬤平時捨不得用，只在過年團圓飯時才挽起銀白髮髻別上它。握在手心微微溫熱，彷彿承接了台灣阿嬤一輩子打拚不認輸的韌性。",
+    "trigger": "combat_start",
+    "effect": {
+      "type": "energy",
+      "value": 1,
+      "extra_type": "strength",
+      "extra_value": 1
+    }
+  },
+  {
+    "id": "faded_family_photo",
+    "name": "泛黃全家福相片",
+    "rarity": "rare",
+    "icon": "old_photo",
+    "effect_text": "每場戰鬥開始時，多抽 2 張牌並獲得 6 點格擋。",
+    "story": "在老家紅磚牆前拍下的泛黃相片，掉了一顆門牙的你笑得燦爛，緊緊靠在穿著花布衫的阿嬤懷裡。就算歲月讓相紙邊緣斑駁，相片裡她搭在你肩上的那雙手，永遠溫熱得像昨天一樣。",
+    "trigger": "combat_start",
+    "effect": {
+      "type": "draw",
+      "value": 2,
+      "extra_type": "block",
+      "extra_value": 6
+    }
+  }
+]

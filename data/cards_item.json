@@ -1,0 +1,387 @@
+[
+  {
+    "id": "item_blue_white_slipper",
+    "name": "神兵藍白拖",
+    "category": "item",
+    "rarity": "starter",
+    "cost": 1,
+    "target": "enemy",
+    "description": "造成 5 點傷害，獲得 4 點格擋，抽 1 張牌。",
+    "flavor": "「拍蟑螂、趕歹徒、當盾牌一雙搞定！阿嬤舉起藍白拖，全場喊歹勢！」",
+    "icon": "blue_white_slipper",
+    "exhaust": false,
+    "effects": [
+      {"type": "damage", "value": 5},
+      {"type": "block", "value": 4},
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "神兵藍白拖+",
+      "cost": 1,
+      "description": "造成 8 點傷害，獲得 6 點格擋，抽 1 張牌。",
+      "effects": [
+        {"type": "damage", "value": 8},
+        {"type": "block", "value": 6},
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "item_red_stool",
+    "name": "路邊塑膠紅圓凳",
+    "category": "item",
+    "rarity": "starter",
+    "cost": 1,
+    "target": "self",
+    "description": "獲得 5 點格擋，抽 1 張牌。",
+    "flavor": "「這張紅凳子疊起來比尖塔還高，坐著吃麵穩當當，水啦！」",
+    "icon": "red_stool",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 5},
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "路邊塑膠紅圓凳+",
+      "cost": 1,
+      "description": "獲得 8 點格擋，抽 1 張牌。",
+      "effects": [
+        {"type": "block", "value": 8},
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "item_green_oil",
+    "name": "提神綠油精",
+    "category": "item",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "獲得 1 點能量，抽 1 張牌。消耗。",
+    "flavor": "「太陽穴抹兩滴，整個人醒過來催落去！阿嬤包包裡的必備神水！」",
+    "icon": "green_oil",
+    "exhaust": true,
+    "effects": [
+      {"type": "energy", "value": 1},
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "提神綠油精+",
+      "cost": 0,
+      "description": "獲得 2 點能量，抽 1 張牌。消耗。",
+      "effects": [
+        {"type": "energy", "value": 2},
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "item_mosquito_coil",
+    "name": "盤香蚊香陣",
+    "category": "item",
+    "rarity": "common",
+    "cost": 1,
+    "target": "all_enemies",
+    "description": "給予所有敵人 3 層中毒，抽 1 張牌。",
+    "flavor": "「點下去白煙裊裊，夏天蚊子聞到馬上緊酸！」",
+    "icon": "mosquito_coil",
+    "exhaust": false,
+    "effects": [
+      {"type": "poison", "value": 3, "all": true},
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "盤香蚊香陣+",
+      "cost": 1,
+      "description": "給予所有敵人 5 層中毒，抽 2 張牌。",
+      "effects": [
+        {"type": "poison", "value": 5, "all": true},
+        {"type": "draw", "value": 2}
+      ]
+    }
+  },
+  {
+    "id": "item_easycard",
+    "name": "嗶一聲悠遊卡",
+    "category": "item",
+    "rarity": "common",
+    "cost": 0,
+    "target": "self",
+    "description": "抽 2 張牌，獲得 3 點格擋。",
+    "flavor": "「公車捷運超商全都通，『嗶！』一聲就過關，金拍賺的通勤神器！」",
+    "icon": "easycard",
+    "exhaust": false,
+    "effects": [
+      {"type": "draw", "value": 2},
+      {"type": "block", "value": 3}
+    ],
+    "upgraded": {
+      "name": "嗶一聲悠遊卡+",
+      "cost": 0,
+      "description": "抽 3 張牌，獲得 5 點格擋。",
+      "effects": [
+        {"type": "draw", "value": 3},
+        {"type": "block", "value": 5}
+      ]
+    }
+  },
+  {
+    "id": "item_plastic_bag",
+    "name": "阿嬤的塑膠袋收納",
+    "category": "item",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "棄掉 1 張手牌，抽 3 張牌。",
+    "flavor": "「塑膠袋裡裝著一百個折成三角形的塑膠袋——有影無，裡面什麼都翻得到！」",
+    "icon": "plastic_bag",
+    "exhaust": false,
+    "effects": [
+      {"type": "discard_draw", "discard": 1, "draw": 3}
+    ],
+    "upgraded": {
+      "name": "阿嬤的塑膠袋收納+",
+      "cost": 0,
+      "description": "棄掉 1 張手牌，抽 3 張牌。",
+      "effects": [
+        {"type": "discard_draw", "discard": 1, "draw": 3}
+      ]
+    }
+  },
+  {
+    "id": "item_vintage_fan",
+    "name": "阿嬤的老電風扇",
+    "category": "item",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "獲得 6 點格擋，獲得 1 點能量。",
+    "flavor": "「按下去『喀噠』一聲吹了三十年還沒壞，風速強到吹飛煩惱，蓋讚！」",
+    "icon": "electric_fan",
+    "exhaust": false,
+    "effects": [
+      {"type": "block", "value": 6},
+      {"type": "energy", "value": 1}
+    ],
+    "upgraded": {
+      "name": "阿嬤的老電風扇+",
+      "cost": 1,
+      "description": "獲得 9 點格擋，獲得 1 點能量，抽 1 張牌。",
+      "effects": [
+        {"type": "block", "value": 9},
+        {"type": "energy", "value": 1},
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "item_florida_water",
+    "name": "明星花露水",
+    "category": "item",
+    "rarity": "common",
+    "cost": 1,
+    "target": "self",
+    "description": "淨化所有負面狀態，獲得 5 點格擋，抽 1 張牌。",
+    "flavor": "「越陳越香的阿嬤牌香水，噴一下壞運氣全部退散，甘溫！」",
+    "icon": "florida_water",
+    "exhaust": false,
+    "effects": [
+      {"type": "cleanse", "value": 1},
+      {"type": "block", "value": 5},
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "明星花露水+",
+      "cost": 1,
+      "description": "淨化所有負面狀態，獲得 8 點格擋，抽 2 張牌。",
+      "effects": [
+        {"type": "cleanse", "value": 1},
+        {"type": "block", "value": 8},
+        {"type": "draw", "value": 2}
+      ]
+    }
+  },
+  {
+    "id": "item_rice_cooker",
+    "name": "傳家大同電鍋",
+    "category": "item",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "下 1 張打出的牌效果發動兩次，抽 1 張牌。",
+    "flavor": "「『喀！』跳起來就好了！燉湯蒸魚煮飯樣樣行，嫁妝帶出國照樣封神！」",
+    "icon": "rice_cooker",
+    "exhaust": false,
+    "effects": [
+      {"type": "copy_next_card", "value": 1},
+      {"type": "draw", "value": 1}
+    ],
+    "upgraded": {
+      "name": "傳家大同電鍋+",
+      "cost": 0,
+      "description": "下 1 張打出的牌效果發動兩次，抽 1 張牌。",
+      "effects": [
+        {"type": "copy_next_card", "value": 1},
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "item_kuai_kuai",
+    "name": "綠色乖乖鎮機台",
+    "category": "item",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "本回合所有手牌費用降低 1 點，獲得 5 點格擋。",
+    "flavor": "「綠色奶油椰子口味擺上去，系統零當機！誰敢偷吃這包就是毋湯！」",
+    "icon": "kuai_kuai",
+    "exhaust": false,
+    "effects": [
+      {"type": "reduce_hand_cost", "value": 1},
+      {"type": "block", "value": 5}
+    ],
+    "upgraded": {
+      "name": "綠色乖乖鎮機台+",
+      "cost": 1,
+      "description": "本回合所有手牌費用降低 1 點，獲得 8 點格擋，抽 1 張牌。",
+      "effects": [
+        {"type": "reduce_hand_cost", "value": 1},
+        {"type": "block", "value": 8},
+        {"type": "draw", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "item_abacus",
+    "name": "菜市場鐵算盤",
+    "category": "item",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "棄掉 2 張手牌，抽 4 張牌，獲得 1 點能量。",
+    "flavor": "「算盤珠子撥得霹靂啪啦響：『少年欸，算你便宜五塊啦！』」",
+    "icon": "abacus",
+    "exhaust": false,
+    "effects": [
+      {"type": "discard_draw", "discard": 2, "draw": 4},
+      {"type": "energy", "value": 1}
+    ],
+    "upgraded": {
+      "name": "菜市場鐵算盤+",
+      "cost": 1,
+      "description": "棄掉 2 張手牌，抽 5 張牌，獲得 2 點能量。",
+      "effects": [
+        {"type": "discard_draw", "discard": 2, "draw": 5},
+        {"type": "energy", "value": 2}
+      ]
+    }
+  },
+  {
+    "id": "item_beer_glass",
+    "name": "143台灣啤酒杯",
+    "category": "item",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "獲得 2 點能量，獲得 2 點力量。消耗。",
+    "flavor": "「熱炒店精準 143 毫升的靈魂比例！乾杯厚搭啦，氣勢直接拉滿！」",
+    "icon": "beer_glass",
+    "exhaust": true,
+    "effects": [
+      {"type": "energy", "value": 2},
+      {"type": "strength", "value": 2}
+    ],
+    "upgraded": {
+      "name": "143台灣啤酒杯+",
+      "cost": 1,
+      "description": "獲得 3 點能量，獲得 3 點力量。消耗。",
+      "effects": [
+        {"type": "energy", "value": 3},
+        {"type": "strength", "value": 3}
+      ]
+    }
+  },
+  {
+    "id": "item_fanny_pack",
+    "name": "菜市場霹靂腰包",
+    "category": "item",
+    "rarity": "uncommon",
+    "cost": 1,
+    "target": "self",
+    "description": "抽 3 張牌，本回合所有手牌費用降低 1 點。消耗。",
+    "flavor": "「零錢、發票、備用鑰匙通通藏裡面，老闆找錢手速沒人贏得過！」",
+    "icon": "fanny_pack",
+    "exhaust": true,
+    "effects": [
+      {"type": "draw", "value": 3},
+      {"type": "reduce_hand_cost", "value": 1}
+    ],
+    "upgraded": {
+      "name": "菜市場霹靂腰包+",
+      "cost": 0,
+      "description": "抽 3 張牌，本回合所有手牌費用降低 1 點。消耗。",
+      "effects": [
+        {"type": "draw", "value": 3},
+        {"type": "reduce_hand_cost", "value": 1}
+      ]
+    }
+  },
+  {
+    "id": "item_grandma_tiffin",
+    "name": "不鏽鋼三層便當盒",
+    "category": "item",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "抽 3 張牌，獲得 2 點能量，獲得 8 點格擋，回復 4 點生命。消耗。",
+    "flavor": "「一層白飯、一層控肉、一層高麗菜，打開就是滿滿的愛，阿母我底加！」",
+    "icon": "tiffin_box",
+    "exhaust": true,
+    "effects": [
+      {"type": "draw", "value": 3},
+      {"type": "energy", "value": 2},
+      {"type": "block", "value": 8},
+      {"type": "heal", "value": 4}
+    ],
+    "upgraded": {
+      "name": "不鏽鋼三層便當盒+",
+      "cost": 1,
+      "description": "抽 3 張牌，獲得 2 點能量，獲得 10 點格擋，回復 6 點生命。消耗。",
+      "effects": [
+        {"type": "draw", "value": 3},
+        {"type": "energy", "value": 2},
+        {"type": "block", "value": 10},
+        {"type": "heal", "value": 6}
+      ]
+    }
+  },
+  {
+    "id": "item_gaji_miracle",
+    "name": "茄芷袋萬物歸宗",
+    "category": "item",
+    "rarity": "rare",
+    "cost": 2,
+    "target": "self",
+    "description": "下 1 張打出的牌效果發動兩次，本回合所有手牌費用降低 1 點，抽 2 張牌。消耗。",
+    "flavor": "「紅綠藍尼龍網袋裝得下整個台灣！阿嬤笑著說：免煩惱，袋仔裡攏有！」",
+    "icon": "gaji_bag",
+    "exhaust": true,
+    "effects": [
+      {"type": "copy_next_card", "value": 1},
+      {"type": "reduce_hand_cost", "value": 1},
+      {"type": "draw", "value": 2}
+    ],
+    "upgraded": {
+      "name": "茄芷袋萬物歸宗+",
+      "cost": 1,
+      "description": "下 1 張打出的牌效果發動兩次，本回合所有手牌費用降低 1 點，抽 3 張牌。消耗。",
+      "effects": [
+        {"type": "copy_next_card", "value": 1},
+        {"type": "reduce_hand_cost", "value": 1},
+        {"type": "draw", "value": 3}
+      ]
+    }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "name": "茄芷袋尖塔 Gaji Spire",
+  "short_name": "茄芷袋尖塔",
+  "description": "台灣懷舊 Roguelike 卡牌爬塔遊戲——鑽進阿嬤的紅綠藍茄芷袋，穿越十五個年代重逢阿嬤。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1418",
+  "theme_color": "#c83e3b",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
