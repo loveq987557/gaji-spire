@@ -1,7 +1,5 @@
-/* 茄芷袋尖塔 — Mobile Web PWA 主應用程式控制器
- * 完整涵蓋 15 層 Act 1 爬塔流程：
- * 標題頁 / 阿嬤房間（記憶升級 + 14件舊物故事館）/ 15層分支地圖 /
- * 單手觸控戰鬥（點選預覽 + 再點打出 + 上滑 >60px 直接打出）/ 渡口事件 / 阿嬤灶腳 / 柑仔店 / 雙結局
+/* 茄芷袋尖塔 — Mobile Web PWA 主應用程式控制器（手繪台灣水彩版）
+ * 完整涵蓋 15 層 Act 1 爬塔流程與手繪水彩場景、透明角色/卡牌/舊物圖示、UI 數值圖示。
  */
 (function () {
   'use strict';
@@ -18,7 +16,6 @@
   var gm = null;
   var combat = null;
 
-  // 目前畫面狀態
   var state = {
     screen: 'loading',
     metaTab: 'upgrades',
@@ -34,19 +31,19 @@
   };
 
   var CATEGORY_META = {
-    food: { label: '料理', color: '#d9534f' },
-    animal: { label: '神獸', color: '#e68a2e' },
-    plant: { label: '植物', color: '#339955' },
-    item: { label: '生活', color: '#3380cc' }
+    food: { label: '料理', color: '#c83e3b' },
+    animal: { label: '神獸', color: '#cc7420' },
+    plant: { label: '植物', color: '#2d7d46' },
+    item: { label: '生活', color: '#1f5c99' }
   };
 
   var NODE_META = {
-    battle: { emoji: '⚔️', label: '遭遇戰' },
-    elite: { emoji: '👹', label: '菁英戰' },
-    event: { emoji: '🏮', label: '渡口奇遇' },
-    rest: { emoji: '🔥', label: '阿嬤灶腳' },
-    shop: { emoji: '🏪', label: '柑仔店' },
-    boss: { emoji: '👑', label: '萬界魔王' }
+    battle: { icon: 'battle', label: '遭遇戰' },
+    elite: { icon: 'elite', label: '菁英戰' },
+    event: { icon: 'event', label: '渡口奇遇' },
+    rest: { icon: 'rest', label: '阿嬤灶腳' },
+    shop: { icon: 'shop', label: '柑仔店' },
+    boss: { icon: 'boss', label: '萬界魔王' }
   };
 
   function esc(str) {
@@ -132,14 +129,26 @@
       '<div class="hud-bar">' +
       '  <div class="hud-stats">' +
       (extraLeft || '') +
-      '    <span class="hud-pill hp">❤ ' + gm.hp + '/' + gm.maxHp + '</span>' +
+      '    <span class="hud-pill hp">' + Icons.getUiImg('heart') + ' ' + gm.hp + '/' + gm.maxHp + '</span>' +
       '    <span class="hud-pill gold">🪙 ' + gm.gold + '</span>' +
-      '    <span class="hud-pill frag">✨ ' + gm.runFragments + '</span>' +
+      '    <span class="hud-pill frag">' + Icons.getUiImg('fragment') + ' ' + gm.runFragments + '</span>' +
       '  </div>' +
       '  <div class="hud-actions">' +
       '    <button type="button" class="btn btn-blue btn-sm" data-open-deck>牌組(' + gm.deck.length + ')</button>' +
       '    <button type="button" class="btn btn-green btn-sm" data-open-relics>舊物(' + gm.relics.length + ')</button>' +
       '    ' + muteBtnHtml() +
+      '  </div>' +
+      '</div>'
+    );
+  }
+
+  function renderSceneBanner(sceneKey, title, sub) {
+    return (
+      '<div class="scene-banner">' +
+      '  <img class="scene-banner-img" src="' + esc(Icons.getSceneUrl(sceneKey)) + '" alt="' + esc(title) + '" decoding="async" />' +
+      '  <div class="scene-banner-overlay">' +
+      '    <div class="scene-banner-title">' + esc(title) + '</div>' +
+      (sub ? '    <div class="scene-banner-sub">' + esc(sub) + '</div>' : '') +
       '  </div>' +
       '</div>'
     );
@@ -152,15 +161,15 @@
     return (
       '<div class="deck-card-row cat-' + esc(card.category) + (clickableUid ? ' clickable' : '') + '"' +
       (clickableUid ? ' data-pick-uid="' + esc(clickableUid) + '"' : '') + '>' +
-      '  <div class="shop-offer-icon">' + Icons.getSvg(card.icon) + '</div>' +
+      '  <div class="shop-offer-icon">' + Icons.getImg(card.icon, card.name) + '</div>' +
       '  <div style="flex:1;min-width:0;">' +
       '    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
-      '      <strong style="font-size:14px;color:' + (card.upgraded ? '#8ef0a8' : '#fff5e0') + ';">' +
+      '      <strong style="font-size:14px;color:' + (card.upgraded ? '#1c6b36' : '#2e1e14') + ';">' +
       '        [' + effCost + '費] ' + esc(card.name) + '</strong>' +
       '      <span style="font-size:11px;color:' + cat.color + ';font-weight:800;">' + cat.label + '</span>' +
       '    </div>' +
-      '    <div style="font-size:12.5px;color:#e6ddd0;margin-top:3px;line-height:1.4;">' + esc(card.description) + '</div>' +
-      (card.flavor ? '<div style="font-size:11px;color:#a89b8e;margin-top:2px;">' + esc(card.flavor) + '</div>' : '') +
+      '    <div style="font-size:12.5px;color:#4a3324;margin-top:3px;line-height:1.4;font-weight:600;">' + esc(card.description) + '</div>' +
+      (card.flavor ? '<div style="font-size:11px;color:#7e6552;margin-top:2px;">' + esc(card.flavor) + '</div>' : '') +
       (extraNote ? '<div class="upgrade-preview-note">' + esc(extraNote) + '</div>' : '') +
       '  </div>' +
       '</div>'
@@ -169,7 +178,7 @@
 
   function openDeckModal(title, cards) {
     var html = cards.length === 0
-      ? '<p style="text-align:center;color:#b8ada0;">目前沒有卡牌。</p>'
+      ? '<p style="text-align:center;color:#7e6552;">目前沒有卡牌。</p>'
       : cards.map(function (c) { return renderCardRowHtml(c, '', ''); }).join('');
     openModal(title, html, '');
   }
@@ -177,13 +186,13 @@
   function openRelicsModal() {
     var owned = gm.relics || [];
     var html = owned.length === 0
-      ? '<p style="text-align:center;color:#b8ada0;">尚未收集任何阿嬤舊物。</p>'
+      ? '<p style="text-align:center;color:#7e6552;">尚未收集任何阿嬤舊物。</p>'
       : owned.map(function (rid) {
           var rel = dataStore.getRelic(rid);
           if (!rel) return '';
           return (
             '<div class="glass-panel relic-story-card">' +
-            '  <div class="relic-icon-wrap">' + Icons.getSvg(rel.icon) + '</div>' +
+            '  <div class="relic-icon-wrap">' + Icons.getImg(rel.icon, rel.name) + '</div>' +
             '  <div class="relic-story-body">' +
             '    <div class="relic-name">' + esc(rel.name) + '</div>' +
             '    <div class="relic-eff">' + esc(rel.effect_text) + '</div>' +
@@ -196,7 +205,7 @@
   }
 
   function openCardPickerModal(title, subtitle, cards, onPick) {
-    var body = '<div style="font-size:13px;color:#ffd88a;margin-bottom:4px;">' + esc(subtitle) + '</div>' +
+    var body = '<div style="font-size:13px;font-weight:800;color:#8f3c16;margin-bottom:4px;">' + esc(subtitle) + '</div>' +
       cards.map(function (c) {
         return renderCardRowHtml(c, c.preview_text || '', c.uid);
       }).join('');
@@ -227,18 +236,20 @@
       '        <span style="background:#2d7d46;"></span>' +
       '        <span style="background:#1f5c99;"></span>' +
       '      </span>' +
-      '      手機版 PWA・15層完整收錄' +
+      '      台灣手繪水彩版・15層完整收錄' +
       '    </span>' +
       '    ' + muteBtnHtml() +
       '  </div>' +
       '  <div class="title-hero">' +
-      '    <div class="hero-badge">' + Icons.getSvg('gaji_bag') + '</div>' +
+      '    <div class="hero-scene-card">' +
+      '      <img class="hero-scene-img" src="' + esc(Icons.getSceneUrl('title')) + '" alt="茄芷袋尖塔手繪主視覺" />' +
+      '    </div>' +
       '    <h1 class="title-main">茄芷袋尖塔</h1>' +
       '    <div class="title-en">GAJI SPIRE</div>' +
       '    <p class="title-narrative">深夜床邊的紅綠藍茄芷袋突然敞開微光。鑽進袋口、穿越 2024 到 1955 的十五個台灣年代，打敗袋底萬界魔王，再見阿嬤最後一面。</p>' +
       '    <div class="title-meta-strip">' +
       '      <div class="meta-stat-box">' +
-      '        <div class="meta-stat-val">✨ ' + gm.totalFragments + '</div>' +
+      '        <div class="meta-stat-val">' + Icons.getUiImg('fragment') + ' ' + gm.totalFragments + '</div>' +
       '        <div class="meta-stat-lbl">記憶碎片</div>' +
       '      </div>' +
       '      <div class="meta-stat-box">' +
@@ -253,10 +264,10 @@
       '  </div>' +
       '  <div class="title-actions">' +
       (saved
-        ? '<button type="button" class="btn btn-green btn-lg btn-block" id="btn-continue-run">▶ 繼續爬塔（第 ' + Math.max(1, saved.floor) + ' 層・❤ ' + saved.hp + '/' + saved.maxHp + '）</button>'
+        ? '<button type="button" class="btn btn-green btn-lg btn-block" id="btn-continue-run">▶ 繼續爬塔（第 ' + Math.max(1, saved.floor) + ' 層・HP ' + saved.hp + '/' + saved.maxHp + '）</button>'
         : '') +
-      '    <button type="button" class="btn btn-red btn-lg btn-block" id="btn-start-run">🎒 進入茄芷袋（開始爬塔）</button>' +
-      '    <button type="button" class="btn btn-blue btn-lg btn-block" id="btn-meta-hub">🏠 阿嬤房間・記憶碎片升級</button>' +
+      '    <button type="button" class="btn btn-red btn-lg btn-block" id="btn-start-run">進入茄芷袋（開始爬塔）</button>' +
+      '    <button type="button" class="btn btn-blue btn-lg btn-block" id="btn-meta-hub">阿嬤房間・記憶碎片升級</button>' +
       '  </div>' +
       '</div>';
 
@@ -318,21 +329,21 @@
           '  <div class="level-pips">' + pips + '</div>' +
           '  <button type="button" class="btn ' + (isMax ? 'btn-dark' : (canAfford ? 'btn-amber' : 'btn-dark')) + ' btn-block"' +
           '    data-buy-upgrade="' + esc(up.id) + '"' + (canAfford ? '' : ' disabled') + '>' +
-          (isMax ? '✨ 已滿級' : (canAfford ? '升級・✨ ' + cost + ' 記憶碎片' : '記憶碎片不足（需 ✨ ' + cost + '）')) +
+          (isMax ? '已滿級' : (canAfford ? '升級・消耗 ' + cost + ' 記憶碎片' : '記憶碎片不足（需 ' + cost + '）')) +
           '  </button>' +
           '</div>'
         );
       }).join('');
     } else {
       contentHtml =
-        '<div class="glass-panel warm" style="font-size:13px;color:#f5e6cf;">' +
+        '<div class="glass-panel warm" style="font-size:13px;color:#4a3324;">' +
         '  已收錄 <strong>' + unlocked.length + ' / ' + relics.length + '</strong> 件阿嬤的珍藏舊物。在爬塔途中撿到或購買舊物即可解鎖完整故事。' +
         '</div>' +
         relics.map(function (rel) {
           var isUnlocked = unlocked.indexOf(rel.id) >= 0;
           return (
             '<div class="glass-panel relic-story-card' + (isUnlocked ? '' : ' locked') + '">' +
-            '  <div class="relic-icon-wrap">' + Icons.getSvg(rel.icon) + '</div>' +
+            '  <div class="relic-icon-wrap">' + Icons.getImg(rel.icon, rel.name) + '</div>' +
             '  <div class="relic-story-body">' +
             '    <div class="relic-name">' + esc(rel.name) + (isUnlocked ? '' : ' 🔒') + '</div>' +
             '    <div class="relic-eff">' + esc(rel.effect_text) + '</div>' +
@@ -350,13 +361,13 @@
       '  <div class="hud-bar">' +
       '    <div class="hud-stats">' +
       '      <span class="hud-pill floor">🏠 阿嬤的房間</span>' +
-      '      <span class="hud-pill frag">✨ 記憶碎片：' + gm.totalFragments + '</span>' +
+      '      <span class="hud-pill frag">' + Icons.getUiImg('fragment') + ' 記憶碎片：' + gm.totalFragments + '</span>' +
       '    </div>' +
       '    <div class="hud-actions">' + muteBtnHtml() + '</div>' +
       '  </div>' +
       '  <div class="tab-bar">' +
-      '    <button type="button" class="tab-btn' + (state.metaTab === 'upgrades' ? ' active' : '') + '" data-tab="upgrades">✨ 記憶碎片升級</button>' +
-      '    <button type="button" class="tab-btn' + (state.metaTab === 'stories' ? ' active' : '') + '" data-tab="stories">📖 阿嬤舊物故事館</button>' +
+      '    <button type="button" class="tab-btn' + (state.metaTab === 'upgrades' ? ' active' : '') + '" data-tab="upgrades">記憶碎片升級</button>' +
+      '    <button type="button" class="tab-btn' + (state.metaTab === 'stories' ? ' active' : '') + '" data-tab="stories">阿嬤舊物故事館</button>' +
       '  </div>' +
       '  <div class="scroll-area">' + contentHtml + '</div>' +
       '  <button type="button" class="btn btn-red btn-lg btn-block" id="btn-meta-back">返回標題畫面</button>' +
@@ -403,12 +414,11 @@
     var reachableSet = {};
     reachable.forEach(function (id) { reachableSet[id] = true; });
 
-    var rowHeight = 86;
+    var rowHeight = 88;
     var topPad = 48;
-    var bottomPad = 62;
+    var bottomPad = 64;
     var totalHeight = topPad + (Core.TOTAL_FLOORS - 1) * rowHeight + bottomPad;
 
-    // 計算每個節點的百分比座標（x: 24%..88% 保留左側年代標籤空間）
     var posMap = {};
     var floors = gm.mapData.floors;
     for (var fi = 0; fi < floors.length; fi++) {
@@ -421,7 +431,6 @@
       }
     }
 
-    // 繪製 SVG 連線路徑（使用 viewBox 0..1000 x totalHeight 讓線條銳利且自適應寬度）
     var svgLines = '';
     for (var i = 0; i < floors.length; i++) {
       var rowNodes = floors[i].nodes;
@@ -440,9 +449,9 @@
           var y2 = p2.y.toFixed(1);
           var midY = ((p1.y + p2.y) / 2).toFixed(1);
           var strokeColor = isNextPath
-            ? '#ffe066'
-            : (isTaken ? '#78e08f' : 'rgba(255,216,122,0.24)');
-          var strokeW = isNextPath ? 5 : (isTaken ? 4 : 2.4);
+            ? '#c83e3b'
+            : (isTaken ? '#2d7d46' : 'rgba(110,74,42,0.42)');
+          var strokeW = isNextPath ? 5.5 : (isTaken ? 4.5 : 2.8);
           var dash = isNextPath ? 'stroke-dasharray="10 6"' : '';
           svgLines +=
             '<path d="M ' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + midY + ', ' + x2 + ' ' + midY + ', ' + x2 + ' ' + y2 + '"' +
@@ -478,7 +487,7 @@
         nodesHtml +=
           '<button type="button" class="' + cls + '" style="left:' + p.xPct.toFixed(2) + '%;top:' + p.y + 'px;"' +
           ' data-node-id="' + esc(node.id) + '" ' + (isReach ? '' : 'disabled') + '>' +
-          '  <span class="map-node-emoji">' + (isVisited && !isCurrent ? '✓' : meta.emoji) + '</span>' +
+          '  <span class="map-node-icon">' + (isVisited && !isCurrent ? '<strong style="font-size:20px;color:#2d7d46;">✓</strong>' : Icons.getImg(meta.icon, meta.label)) + '</span>' +
           '  <span class="map-node-lbl">' + esc(meta.label) + '</span>' +
           '</button>';
       }
@@ -490,7 +499,7 @@
       '  <div class="glass-panel warm era-banner">' +
       '    <div class="era-banner-top">' +
       '      <span class="era-title">袋口 ➔ 袋底：第 ' + nextFloor + ' 層（' + esc(era.year) + '）</span>' +
-      '      <span class="era-tag">' + (gm.currentFloor === 0 ? '請選擇入口路線' : '請選擇下一層') + '</span>' +
+      '      <span class="era-tag">' + (gm.currentFloor === 0 ? '選擇入口路線' : '選擇下一層') + '</span>' +
       '    </div>' +
       '    <div class="era-sub"><strong>' + esc(era.title) + '</strong> — ' + esc(era.subtitle) + '</div>' +
       '  </div>' +
@@ -502,8 +511,8 @@
       '    </div>' +
       '  </div>' +
       '  <div class="map-legend">' +
-      '    <span>⚔️遭遇</span><span>👹菁英</span><span>🏮渡口</span><span>🔥灶腳</span><span>🏪柑仔店</span><span>👑魔王</span>' +
-      '    <button type="button" class="btn btn-dark btn-sm" id="btn-map-title" style="min-height:26px;padding:2px 8px;font-size:11px;">回標題</button>' +
+      '    <span>遭遇戰</span><span>菁英戰</span><span>渡口奇遇</span><span>阿嬤灶腳</span><span>柑仔店</span><span>萬界魔王</span>' +
+      '    <button type="button" class="btn btn-dark btn-sm" id="btn-map-title" style="min-height:28px;padding:2px 9px;font-size:11px;">回標題</button>' +
       '  </div>' +
       '</div>';
 
@@ -522,7 +531,6 @@
       });
     });
 
-    // 自動捲動至目前可走樓層
     var viewport = document.getElementById('map-viewport');
     if (viewport) {
       var targetY = topPad + (nextFloor - 1) * rowHeight - viewport.clientHeight * 0.42;
@@ -572,7 +580,7 @@
     var rect = anchor ? anchor.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight * 0.35, width: 0, height: 0 };
     var el = document.createElement('div');
     el.className = 'floating-num';
-    el.style.color = color || '#ffe066';
+    el.style.color = color || '#b85a00';
     el.style.left = (rect.left + rect.width * 0.5 + (Math.random() * 24 - 12)) + 'px';
     el.style.top = (rect.top + Math.min(36, rect.height * 0.4)) + 'px';
     el.textContent = text;
@@ -619,10 +627,22 @@
     renderBattleScreen();
   }
 
+  function mapIntentColorForLightBg(rawColor) {
+    var map = {
+      '#ff7675': '#b52b27',
+      '#ff5252': '#9c1c1c',
+      '#74b9ff': '#1b558c',
+      '#ffa552': '#a8520c',
+      '#ff6b81': '#a8223d',
+      '#55efc4': '#1d6b3c',
+      '#ffe066': '#8c5d05'
+    };
+    return map[rawColor] || '#4a3324';
+  }
+
   function renderBattleScreen() {
     if (!combat) return;
     var era = dataStore.getEra(combat.floorNum);
-    // 修正目標索引指向活著的敵人
     if (state.targetEnemyIdx < 0 || state.targetEnemyIdx >= combat.enemies.length || !combat.enemies[state.targetEnemyIdx].isAlive()) {
       state.targetEnemyIdx = Math.max(0, combat.getFirstAliveEnemyIndex());
     }
@@ -633,26 +653,27 @@
     var relicStripHtml = (gm.relics || []).map(function (rid) {
       var rel = dataStore.getRelic(rid);
       if (!rel) return '';
-      return '<button type="button" class="battle-relic-chip" data-open-relics>' + Icons.getSvg(rel.icon) + '<span>' + esc(rel.name) + '</span></button>';
+      return '<button type="button" class="battle-relic-chip" data-open-relics>' + Icons.getImg(rel.icon, rel.name) + '<span>' + esc(rel.name) + '</span></button>';
     }).join('');
 
     var enemiesHtml = combat.enemies.map(function (en, idx) {
       var alive = en.isAlive();
       var targeted = alive && idx === state.targetEnemyIdx;
       var intent = en.getIntentSummary(combat.playerVulnerable);
+      var intentColor = mapIntentColorForLightBg(intent.color);
       var hpPct = Math.max(0, Math.min(100, Math.round((en.hp / en.maxHp) * 100)));
       var badges = '';
-      if (en.block > 0) badges += '<span class="status-badge badge-block">🛡️ ' + en.block + '</span>';
-      if (en.strength !== 0) badges += '<span class="status-badge badge-str">💪 ' + (en.strength > 0 ? '+' : '') + en.strength + '</span>';
-      if (en.poison > 0) badges += '<span class="status-badge badge-poison">☠️ 毒 ' + en.poison + '</span>';
+      if (en.block > 0) badges += '<span class="status-badge badge-block">' + Icons.getUiImg('shield') + ' ' + en.block + '</span>';
+      if (en.strength !== 0) badges += '<span class="status-badge badge-str">力 ' + (en.strength > 0 ? '+' : '') + en.strength + '</span>';
+      if (en.poison > 0) badges += '<span class="status-badge badge-poison">毒 ' + en.poison + '</span>';
       if (en.weak > 0) badges += '<span class="status-badge badge-weak">虛弱 ' + en.weak + '</span>';
       if (en.vulnerable > 0) badges += '<span class="status-badge badge-vuln">易傷 ' + en.vulnerable + '</span>';
 
       return (
         '<div class="enemy-card' + (targeted ? ' targeted' : '') + (alive ? '' : ' dead') + (en.tier === 'boss' ? ' boss-card' : '') + '"' +
         ' data-enemy-idx="' + idx + '" data-enemy-uid="' + esc(en.uid) + '">' +
-        '  <div class="enemy-intent" style="color:' + intent.color + ';">' + esc(intent.detail) + '</div>' +
-        '  <div class="enemy-visual">' + Icons.getSvg(en.icon) + '</div>' +
+        '  <div class="enemy-intent" style="color:' + intentColor + ';">' + esc(intent.detail) + '</div>' +
+        '  <div class="enemy-visual">' + Icons.getImg(en.icon, en.name) + '</div>' +
         '  <div class="enemy-name-row">' + (targeted ? '🎯 ' : '') + esc(en.name) + '</div>' +
         (combat.turnNumber === 1 && en.taunt ? '<div class="enemy-taunt">' + esc(en.taunt) + '</div>' : '') +
         '  <div class="hp-bar-wrap">' +
@@ -664,7 +685,6 @@
       );
     }).join('');
 
-    // 3 格台灣神獸欄位
     var summonsHtml = '';
     for (var s = 0; s < 3; s++) {
       var sum = combat.summons[s];
@@ -672,7 +692,7 @@
         summonsHtml +=
           '<div class="summon-slot active" data-summon-key="summon_' + s + '">' +
           '  <span class="summon-dur">' + sum.duration + '回</span>' +
-          '  <div class="summon-icon">' + Icons.getSvg(sum.icon) + '</div>' +
+          '  <div class="summon-icon">' + Icons.getImg(sum.icon, sum.name) + '</div>' +
           '  <div class="summon-info">' +
           '    <div class="summon-name">' + esc(sum.name) + (sum.level > 1 ? ' Lv.' + sum.level : '') + '</div>' +
           '    <div class="summon-meta">' + esc(sum.getEffectSummary()) + '</div>' +
@@ -683,18 +703,16 @@
       }
     }
 
-    // 玩家狀態列
     var playerHpPct = Math.max(0, Math.min(100, Math.round((combat.playerHp / combat.playerMaxHp) * 100)));
     var pBadges = '';
-    if (combat.playerBlock > 0) pBadges += '<span class="status-badge badge-block">🛡️ ' + combat.playerBlock + '</span>';
-    if (combat.playerStrength !== 0) pBadges += '<span class="status-badge badge-str">💪 ' + (combat.playerStrength > 0 ? '+' : '') + combat.playerStrength + '</span>';
-    if (combat.playerThorns > 0) pBadges += '<span class="status-badge badge-thorns">🌵 反傷 ' + combat.playerThorns + '</span>';
-    if (combat.doubleNextCard > 0) pBadges += '<span class="status-badge badge-double">⚡ 雙倍×' + combat.doubleNextCard + '</span>';
+    if (combat.playerBlock > 0) pBadges += '<span class="status-badge badge-block">' + Icons.getUiImg('shield') + ' ' + combat.playerBlock + '</span>';
+    if (combat.playerStrength !== 0) pBadges += '<span class="status-badge badge-str">力量 ' + (combat.playerStrength > 0 ? '+' : '') + combat.playerStrength + '</span>';
+    if (combat.playerThorns > 0) pBadges += '<span class="status-badge badge-thorns">反傷 ' + combat.playerThorns + '</span>';
+    if (combat.doubleNextCard > 0) pBadges += '<span class="status-badge badge-double">雙倍×' + combat.doubleNextCard + '</span>';
     if (combat.playerWeak > 0) pBadges += '<span class="status-badge badge-weak">虛弱 ' + combat.playerWeak + '</span>';
     if (combat.playerVulnerable > 0) pBadges += '<span class="status-badge badge-vuln">易傷 ' + combat.playerVulnerable + '</span>';
-    if (combat.playerPoison > 0) pBadges += '<span class="status-badge badge-poison">☠️ 毒 ' + combat.playerPoison + '</span>';
+    if (combat.playerPoison > 0) pBadges += '<span class="status-badge badge-poison">毒 ' + combat.playerPoison + '</span>';
 
-    // 選中卡牌預覽條（單手大按鈕出牌）
     var previewHtml = '';
     if (state.selectedHandIdx >= 0 && state.selectedHandIdx < combat.hand.length) {
       var selCard = combat.hand[state.selectedHandIdx];
@@ -708,13 +726,12 @@
         (selCard.flavor ? '<div class="selected-preview-flavor">' + esc(selCard.flavor) + '</div>' : '') +
         '  </div>' +
         '  <div class="selected-preview-actions">' +
-        '    <button type="button" class="btn btn-green btn-sm" id="btn-play-selected"' + (canPlaySel ? '' : ' disabled') + '>⚡ 打出此牌</button>' +
+        '    <button type="button" class="btn btn-green btn-sm" id="btn-play-selected"' + (canPlaySel ? '' : ' disabled') + '>打出此牌</button>' +
         '    <button type="button" class="btn btn-dark btn-sm" id="btn-cancel-selected">取消</button>' +
         '  </div>' +
         '</div>';
     }
 
-    // 手牌列
     var handHtml = combat.hand.map(function (card, idx) {
       var effCost = combat.getCardEffectiveCost(card);
       var reduced = effCost < Number(card.cost || 0);
@@ -726,7 +743,7 @@
         ' data-hand-idx="' + idx + '">' +
         '  <span class="card-cost-orb' + (reduced ? ' reduced' : '') + '">' + effCost + '</span>' +
         '  <span class="card-cat-tag">' + cat.label + '</span>' +
-        '  <div class="card-art">' + Icons.getSvg(card.icon) + '</div>' +
+        '  <div class="card-art">' + Icons.getImg(card.icon, card.name) + '</div>' +
         '  <div class="card-title' + (card.upgraded ? ' upgraded' : '') + '">' + esc(card.name) + '</div>' +
         '  <div class="card-desc">' + esc(card.description) + '</div>' +
         '</div>'
@@ -734,10 +751,11 @@
     }).join('');
 
     if (combat.hand.length === 0) {
-      handHtml = '<div style="width:100%;text-align:center;color:#9e9389;font-size:13px;align-self:center;">手牌已打完，請點擊「結束回合」</div>';
+      handHtml = '<div style="width:100%;text-align:center;color:#7e6552;font-size:13px;font-weight:700;align-self:center;">手牌已打完，請點擊「結束回合」</div>';
     }
 
-    var tierLabel = combat.tier === 'boss' ? '👑 萬界魔王' : (combat.tier === 'elite' ? '👹 菁英戰' : '⚔️ 戰鬥');
+    var tierLabel = combat.tier === 'boss' ? '萬界魔王' : (combat.tier === 'elite' ? '菁英戰' : '遭遇戰');
+    var arenaBg = combat.tier === 'boss' ? Icons.getSceneUrl('yushan') : Icons.getSceneUrl('lantern_alley');
 
     appEl.innerHTML =
       '<div class="screen battle-screen">' +
@@ -752,16 +770,16 @@
       '    </div>' +
       '  </div>' +
       (relicStripHtml ? '<div class="battle-relic-strip">' + relicStripHtml + '</div>' : '') +
-      '  <div class="enemy-arena">' + enemiesHtml + '</div>' +
+      '  <div class="enemy-arena" style="background-image:linear-gradient(rgba(244,235,220,0.68), rgba(244,235,220,0.78)), url(\'' + esc(arenaBg) + '\');">' + enemiesHtml + '</div>' +
       '  <div class="summon-bar">' + summonsHtml + '</div>' +
       '  <div class="player-bar" id="battle-player-bar">' +
-      '    <div class="energy-orb"><span class="e-num">' + combat.energy + '/' + combat.maxEnergy + '</span><span class="e-lbl">能量</span></div>' +
+      '    <div class="energy-orb"><span class="e-num">' + Icons.getUiImg('energy') + combat.energy + '/' + combat.maxEnergy + '</span><span class="e-lbl">氣力</span></div>' +
       '    <div class="player-mid">' +
       '      <div class="hp-bar-wrap" style="margin-top:0;">' +
       '        <div class="hp-bar-fill ' + (playerHpPct <= 30 ? 'low-hp' : 'player-hp') + '" style="width:' + playerHpPct + '%;"></div>' +
-      '        <div class="hp-bar-text">❤ ' + combat.playerHp + ' / ' + combat.playerMaxHp + '</div>' +
+      '        <div class="hp-bar-text">HP ' + combat.playerHp + ' / ' + combat.playerMaxHp + '</div>' +
       '      </div>' +
-      '      <div class="status-badges" style="justify-content:flex-start;">' + (pBadges || '<span style="font-size:11px;color:#9e9389;">輕點卡牌預覽，再點一下或上滑出牌</span>') + '</div>' +
+      '      <div class="status-badges" style="justify-content:flex-start;">' + (pBadges || '<span style="font-size:11px;color:#7e6552;font-weight:700;">輕點卡牌預覽，再點一下或上滑出牌</span>') + '</div>' +
       '    </div>' +
       '    <div class="player-piles">' +
       '      <button type="button" class="pile-btn" id="btn-draw-pile">抽牌 ' + combat.drawPile.length + '</button>' +
@@ -791,7 +809,6 @@
       openDeckModal('棄牌堆（' + combat.discardPile.length + ' 張）', combat.discardPile);
     });
 
-    // 點擊敵人切換攻擊目標
     appEl.querySelectorAll('[data-enemy-idx]').forEach(function (cardEl) {
       cardEl.addEventListener('click', function () {
         var idx = Number(cardEl.getAttribute('data-enemy-idx'));
@@ -803,7 +820,6 @@
       });
     });
 
-    // 選中卡牌預覽條按鈕
     var playSelBtn = document.getElementById('btn-play-selected');
     if (playSelBtn) {
       playSelBtn.addEventListener('click', function () {
@@ -819,10 +835,8 @@
       });
     }
 
-    // 綁定每張手牌的「點選預覽 + 再點打出 + 觸控上滑 >60px 直接打出」
     bindHandCardInteractions();
 
-    // 結束回合
     document.getElementById('btn-end-turn').addEventListener('click', function () {
       handleEndTurn();
     });
@@ -832,7 +846,7 @@
     if (!combat || !combat.playerTurnActive || state.enemyAnimating) return;
     if (handIdx < 0 || handIdx >= combat.hand.length) return;
     if (!combat.canPlayCard(handIdx, state.targetEnemyIdx)) {
-      showToast('能量不足，無法打出這張牌！');
+      showToast('氣力不足，無法打出這張牌！');
       return;
     }
     state.selectedHandIdx = -1;
@@ -863,7 +877,6 @@
         var dy = e.touches[0].clientY - startY;
         if (Math.abs(dx) > 10 || Math.abs(dy) > 10) moved = true;
 
-        // 垂直上滑明顯大於水平滑動時，進入上滑出牌手勢，不干擾水平捲動手牌
         if (!draggingVertical && dy < -18 && Math.abs(dy) > Math.abs(dx) * 1.3) {
           draggingVertical = true;
           cardEl.classList.add('swiping');
@@ -914,7 +927,6 @@
       return;
     }
 
-    // 依序延遲呈現每位敵人行動，讓玩家清楚看到傷害與狀態變化
     var enemyStep = 0;
     function runNextEnemy() {
       if (!combat || combat.isBattleOver) {
@@ -961,9 +973,9 @@
     var bonusNote = rewards.bonus_pct > 0 ? '（含記憶加成 +' + rewards.bonus_pct + '%）' : '';
     var relicHtml = rewards.relic
       ? '<div class="glass-panel warm relic-story-card">' +
-        '  <div class="relic-icon-wrap">' + Icons.getSvg(rewards.relic.icon) + '</div>' +
+        '  <div class="relic-icon-wrap">' + Icons.getImg(rewards.relic.icon, rewards.relic.name) + '</div>' +
         '  <div class="relic-story-body">' +
-        '    <div class="relic-name">🎒 獲得阿嬤舊物：' + esc(rewards.relic.name) + '</div>' +
+        '    <div class="relic-name">獲得阿嬤舊物：' + esc(rewards.relic.name) + '</div>' +
         '    <div class="relic-eff">' + esc(rewards.relic.effect_text) + '</div>' +
         '  </div>' +
         '</div>'
@@ -975,17 +987,16 @@
 
     var body =
       '<div class="glass-panel green" style="text-align:center;">' +
-      '  <div style="font-size:16px;font-weight:800;color:#ffe699;">🪙 +' + rewards.gold + ' 銅板　｜　✨ +' + rewards.fragments + ' 記憶碎片</div>' +
-      (bonusNote ? '<div style="font-size:12px;color:#a8e6bc;margin-top:3px;">' + esc(bonusNote) + '</div>' : '') +
+      '  <div style="font-size:15.5px;font-weight:900;color:#1d5e34;">🪙 +' + rewards.gold + ' 銅板　｜　' + Icons.getUiImg('fragment') + ' +' + rewards.fragments + ' 記憶碎片</div>' +
+      (bonusNote ? '<div style="font-size:12px;color:#2d7d46;margin-top:3px;font-weight:700;">' + esc(bonusNote) + '</div>' : '') +
       '</div>' +
       relicHtml +
-      '<div style="font-size:14px;font-weight:800;color:#ffd88a;">🃏 選擇 1 張戰利品卡牌加入牌組：</div>' +
+      '<div style="font-size:14px;font-weight:900;color:#8f3c16;">選擇 1 張戰利品卡牌加入牌組：</div>' +
       cardsHtml;
 
     var footer = '<button type="button" class="btn btn-dark btn-block" id="btn-skip-reward">跳過選牌，繼續深入袋底</button>';
 
     openModal('🎉 戰鬥勝利！戰利品結算', body, footer, function (backdrop) {
-      // 勝利結算禁止點背景誤關，避免沒選牌卡住
       var closeBtn = backdrop.querySelector('[data-modal-close]');
       if (closeBtn) closeBtn.style.display = 'none';
 
@@ -1059,9 +1070,9 @@
       var res = state.eventOutcome;
       lowerHtml =
         '<div class="glass-panel green">' +
-        '  <div style="font-size:14.5px;line-height:1.65;color:#f5efe4;">' + esc(res.resultText) + '</div>' +
+        '  <div style="font-size:14.5px;line-height:1.65;color:#2e1e14;font-weight:600;">' + esc(res.resultText) + '</div>' +
         (res.summaries.length > 0
-          ? '<div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:rgba(16,24,20,0.75);color:#ffe79e;font-size:13.5px;line-height:1.6;">' +
+          ? '<div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:rgba(45,125,70,0.12);border:1px solid rgba(45,125,70,0.35);color:#1a5930;font-size:13.5px;font-weight:800;line-height:1.6;">' +
             res.summaries.map(esc).join('<br/>') + '</div>'
           : '') +
         '</div>' +
@@ -1074,13 +1085,11 @@
       '<div class="screen">' +
       buildMiniHudHtml('') +
       '  <div class="scroll-area">' +
-      '    <div style="text-align:center;">' +
-      '      <span class="gaji-ribbon">📍 ' + esc(ev.location) + '・第 ' + floorNum + ' 層（' + esc(era.year) + '）</span>' +
-      '    </div>' +
-      '    <div class="glass-panel" style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">' +
-      '      <div style="width:76px;height:76px;">' + Icons.getSvg(ev.icon || 'ferry') + '</div>' +
-      '      <div style="font-size:20px;font-weight:900;color:#ffe3a3;">' + esc(ev.npc_name) + '</div>' +
-      '      <div style="font-size:14.5px;line-height:1.65;color:#f2ebe0;text-align:left;">' + esc(ev.description) + '</div>' +
+      renderSceneBanner('lantern_alley', ev.location + '・第 ' + floorNum + ' 層（' + era.year + '）', ev.npc_name) +
+      '    <div class="glass-panel" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">' +
+      '      <div style="width:78px;height:78px;">' + Icons.getImg(ev.icon || 'ferry', ev.npc_name) + '</div>' +
+      '      <div style="font-size:19px;font-weight:900;color:#5c2e14;">' + esc(ev.npc_name) + '</div>' +
+      '      <div style="font-size:14.5px;line-height:1.65;color:#2e1e14;text-align:left;">' + esc(ev.description) + '</div>' +
       '    </div>' +
       lowerHtml +
       '  </div>' +
@@ -1150,8 +1159,8 @@
     } else {
       bodyHtml =
         '<div class="glass-panel green" style="text-align:center;">' +
-        '  <div style="font-size:15px;color:#f7eedc;line-height:1.6;">' + esc(state.restResult.warmMsg) + '</div>' +
-        '  <div style="font-size:14.5px;font-weight:800;color:#ffe596;margin-top:8px;">' + esc(state.restResult.summary) + '</div>' +
+        '  <div style="font-size:15px;color:#2e1e14;line-height:1.6;font-weight:600;">' + esc(state.restResult.warmMsg) + '</div>' +
+        '  <div style="font-size:14.5px;font-weight:900;color:#1d5e34;margin-top:8px;">' + esc(state.restResult.summary) + '</div>' +
         '</div>' +
         '<button type="button" class="btn btn-red btn-lg btn-block" id="btn-rest-continue">繼續旅程</button>';
     }
@@ -1160,10 +1169,9 @@
       '<div class="screen">' +
       buildMiniHudHtml('') +
       '  <div class="scroll-area">' +
-      '    <div class="glass-panel warm" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">' +
-      '      <div style="width:76px;height:76px;">' + Icons.getSvg('soup_bowl') + '</div>' +
-      '      <div style="font-size:22px;font-weight:900;color:#ffe0a6;">🔥 阿嬤的灶腳</div>' +
-      '      <div style="font-size:14px;line-height:1.6;color:#f2e4d3;">紅磚大灶冒著溫熱白煙，鍋裡燉著阿嬤最拿手的排骨湯。<br/>「走累了吧？先在灶邊歇一下再繼續找阿嬤喔。」</div>' +
+      renderSceneBanner('kitchen', '🔥 阿嬤的灶腳', '紅磚大灶冒著溫熱白煙，鍋裡燉著阿嬤最拿手的排骨湯。') +
+      '    <div class="glass-panel warm" style="text-align:center;font-size:14px;color:#4a3324;line-height:1.55;">' +
+      '      「走累了吧？先在灶邊歇一下再繼續找阿嬤喔。」' +
       '    </div>' +
       bodyHtml +
       '  </div>' +
@@ -1179,7 +1187,7 @@
         Sfx.play('heal');
         state.restResult = {
           warmMsg: '熱騰騰的湯暖進胃裡，整個人重新充滿氣力！',
-          summary: '❤ 回復 ' + actual + ' 點生命（目前 ' + gm.hp + ' / ' + gm.maxHp + '）'
+          summary: '回復 ' + actual + ' 點生命（目前 ' + gm.hp + ' / ' + gm.maxHp + '）'
         };
         renderRestScreen(floorNum);
       });
@@ -1213,7 +1221,7 @@
         Sfx.play('coin');
         state.restResult = {
           warmMsg: '你在茄芷袋的角落摸到閃閃發亮的記憶光點，輕輕收進口袋。',
-          summary: '✨ 獲得 12 記憶碎片（本輪累積：' + gm.runFragments + '）'
+          summary: '獲得 12 記憶碎片（本輪累積：' + gm.runFragments + '）'
         };
         renderRestScreen(floorNum);
       });
@@ -1286,10 +1294,10 @@
       return (
         '<div class="glass-panel shop-offer" style="border-color:' + cat.color + ';">' +
         '  <div class="shop-offer-top">' +
-        '    <div class="shop-offer-icon">' + Icons.getSvg(c.icon) + '</div>' +
+        '    <div class="shop-offer-icon">' + Icons.getImg(c.icon, c.name) + '</div>' +
         '    <div style="flex:1;min-width:0;">' +
-        '      <div style="font-size:15px;font-weight:800;color:#fff5e0;">[' + c.cost + '費] ' + esc(c.name) + '（' + cat.label + '）</div>' +
-        '      <div style="font-size:12.5px;color:#dfd4c7;margin-top:2px;">' + esc(c.description) + '</div>' +
+        '      <div style="font-size:15px;font-weight:900;color:#2e1e14;">[' + c.cost + '費] ' + esc(c.name) + '（' + cat.label + '）</div>' +
+        '      <div style="font-size:12.5px;color:#594131;margin-top:2px;font-weight:600;">' + esc(c.description) + '</div>' +
         '    </div>' +
         '  </div>' +
         '  <button type="button" class="btn ' + (canBuy ? 'btn-green' : 'btn-dark') + ' btn-block" data-buy-card="' + idx + '"' + (canBuy ? '' : ' disabled') + '>' +
@@ -1300,17 +1308,17 @@
     }).join('');
 
     var relicsHtml = shop.relics.length === 0
-      ? '<div class="glass-panel" style="text-align:center;color:#bfb5a8;font-size:13px;">架上的阿嬤舊物都已經收進袋子裡囉！</div>'
+      ? '<div class="glass-panel" style="text-align:center;color:#7e6552;font-size:13px;">架上的阿嬤舊物都已經收進袋子裡囉！</div>'
       : shop.relics.map(function (offer, idx) {
           var r = offer.relic;
           var canBuy = !offer.sold && gm.gold >= offer.price;
           return (
             '<div class="glass-panel warm shop-offer">' +
             '  <div class="shop-offer-top">' +
-            '    <div class="shop-offer-icon">' + Icons.getSvg(r.icon) + '</div>' +
+            '    <div class="shop-offer-icon">' + Icons.getImg(r.icon, r.name) + '</div>' +
             '    <div style="flex:1;min-width:0;">' +
-            '      <div style="font-size:15px;font-weight:800;color:#ffe19c;">' + esc(r.name) + '</div>' +
-            '      <div style="font-size:12.5px;color:#a9e6bc;margin-top:2px;">' + esc(r.effect_text) + '</div>' +
+            '      <div style="font-size:15px;font-weight:900;color:#5c2e14;">' + esc(r.name) + '</div>' +
+            '      <div style="font-size:12.5px;color:#1f6b3a;margin-top:2px;font-weight:700;">' + esc(r.effect_text) + '</div>' +
             '    </div>' +
             '  </div>' +
             '  <button type="button" class="btn ' + (canBuy ? 'btn-amber' : 'btn-dark') + ' btn-block" data-buy-relic="' + idx + '"' + (canBuy ? '' : ' disabled') + '>' +
@@ -1328,22 +1336,16 @@
     appEl.innerHTML =
       '<div class="screen">' +
       buildMiniHudHtml('') +
-      '  <div class="glass-panel warm" style="display:flex;gap:10px;align-items:center;flex-shrink:0;">' +
-      '    <div style="width:48px;height:48px;flex-shrink:0;">' + Icons.getSvg('candy_jar') + '</div>' +
-      '    <div style="flex:1;min-width:0;">' +
-      '      <div style="font-size:17px;font-weight:900;color:#ffe3a3;">🏪 阿嬤的柑仔店</div>' +
-      '      <div style="font-size:12.5px;color:#ebd9c3;line-height:1.4;">' + esc(shop.banner) + '</div>' +
-      '    </div>' +
-      '  </div>' +
       '  <div class="scroll-area">' +
-      '    <div style="font-size:14px;font-weight:800;color:#ffd88a;">🃏 古早味精選卡牌</div>' +
+      renderSceneBanner('shop', '🏪 阿嬤的柑仔店', shop.banner) +
+      '    <div style="font-size:14px;font-weight:900;color:#5c2e14;">古早味精選卡牌</div>' +
       cardsHtml +
-      '    <div style="font-size:14px;font-weight:800;color:#ffd88a;">🎒 阿嬤珍藏舊物</div>' +
+      '    <div style="font-size:14px;font-weight:900;color:#5c2e14;">阿嬤珍藏舊物</div>' +
       relicsHtml +
-      '    <div style="font-size:14px;font-weight:800;color:#ffd88a;">🧹 柑仔店整理服務</div>' +
+      '    <div style="font-size:14px;font-weight:900;color:#5c2e14;">柑仔店整理服務</div>' +
       '    <div class="glass-panel cool shop-offer">' +
-      '      <div style="font-size:15px;font-weight:800;color:#d6eeff;">整理茄芷袋（移除 1 張牌，' + shop.removePrice + ' 銅板）</div>' +
-      '      <div style="font-size:12.5px;color:#cad6e3;">清掉 1 張不需要的牌，讓抽牌更俐落（每次造訪限用 1 次）。</div>' +
+      '      <div style="font-size:15px;font-weight:900;color:#164473;">整理茄芷袋（移除 1 張牌，' + shop.removePrice + ' 銅板）</div>' +
+      '      <div style="font-size:12.5px;color:#3d566e;font-weight:600;">清掉 1 張不需要的牌，讓抽牌更俐落（每次造訪限用 1 次）。</div>' +
       '      <button type="button" class="btn ' + (canRemove ? 'btn-blue' : 'btn-dark') + ' btn-block" id="btn-shop-remove"' + (canRemove ? '' : ' disabled') + '>' + esc(removeBtnText) + '</button>' +
       '    </div>' +
       '  </div>' +
@@ -1425,30 +1427,26 @@
       : '一陣天旋地轉後，你猛然在深夜的床上坐起身。\n\n床邊那只紅綠藍茄芷袋安靜地垂在椅背上，而你緊握的掌心裡，正散發著溫暖微光——這趟走到第 ' + floorReached + ' 層（' + era.year + '・' + era.title + '）所收集到的記憶碎片，全都完整留在現實世界裡！\n\n耳邊彷彿傳來阿嬤輕輕的笑聲：\n「別氣餒啦，先把記憶補好，明晚再進來找阿嬤喔！」';
 
     var actionsHtml = victory
-      ? '<button type="button" class="btn btn-green btn-lg btn-block" id="btn-end-hub">🏠 回房間升級記憶（現有 ✨ ' + summary.total_fragments + '）</button>' +
+      ? '<button type="button" class="btn btn-green btn-lg btn-block" id="btn-end-hub">回房間升級記憶（現有 ' + summary.total_fragments + ' 碎片）</button>' +
         '<button type="button" class="btn btn-blue btn-lg btn-block" id="btn-end-title">返回標題畫面</button>'
-      : '<button type="button" class="btn btn-blue btn-lg btn-block" id="btn-end-hub">✨ 前往記憶碎片升級（現有 ✨ ' + summary.total_fragments + '）</button>' +
-        '<button type="button" class="btn btn-red btn-lg btn-block" id="btn-end-retry">🎒 立刻再挑戰</button>' +
+      : '<button type="button" class="btn btn-blue btn-lg btn-block" id="btn-end-hub">前往記憶碎片升級（現有 ' + summary.total_fragments + ' 碎片）</button>' +
+        '<button type="button" class="btn btn-red btn-lg btn-block" id="btn-end-retry">立刻再挑戰</button>' +
         '<button type="button" class="btn btn-dark btn-block" id="btn-end-title">返回標題畫面</button>';
 
     appEl.innerHTML =
       '<div class="screen">' +
       '  <div class="scroll-area">' +
-      '    <div class="ending-hero">' +
-      '      <div class="hero-badge" style="width:92px;height:92px;">' + Icons.getSvg(victory ? 'rice_bowl' : 'gaji_bag') + '</div>' +
-      (victory ? '<span class="gaji-ribbon">第 15 層・1955 紅磚灶腳・袋底重逢</span>' : '') +
-      '      <h1 class="ending-title">' + (victory ? '終於見到阿嬤了' : '被茄芷袋吐出來了！') + '</h1>' +
-      '    </div>' +
+      renderSceneBanner(victory ? 'yushan' : 'title', victory ? '終於見到阿嬤了' : '被茄芷袋吐出來了！', victory ? '第 15 層・1955 紅磚灶腳・袋底重逢' : '記憶碎片已完整帶回現實') +
       '    <div class="glass-panel ' + (victory ? 'warm' : 'cool') + '">' +
       '      <div class="ending-story">' + esc(storyText) + '</div>' +
       '    </div>' +
       '    <div class="glass-panel">' +
-      '      <div style="font-size:15px;font-weight:800;color:#ffe09e;margin-bottom:6px;">📊 本輪探索結算</div>' +
-      '      <div style="font-size:13.5px;line-height:1.7;color:#f2e8d8;">' +
+      '      <div style="font-size:15px;font-weight:900;color:#5c2e14;margin-bottom:6px;">📊 本輪探索結算</div>' +
+      '      <div style="font-size:13.5px;line-height:1.7;color:#2e1e14;font-weight:600;">' +
       '        • 抵達深度：第 ' + floorReached + ' / 15 層' + (victory ? '（成功抵達袋底！）' : '') + '<br/>' +
       '        • 擊敗敵人：' + (stats.enemies_defeated || 0) + ' 名 ｜ 牌組：' + summary.deck_size + ' 張 ｜ 舊物：' + summary.relic_count + ' 件<br/>' +
       '        • 本次帶回記憶碎片：<strong>+' + summary.total_earned + '</strong>（旅途 ' + summary.run_fragments + ' + 結算獎勵 ' + summary.bonus_fragments + '）<br/>' +
-      '        • 現實房間累積記憶碎片：<strong>✨ ' + summary.total_fragments + '</strong>' +
+      '        • 現實房間累積記憶碎片：<strong>' + summary.total_fragments + '</strong>' +
       '      </div>' +
       '    </div>' +
       '  </div>' +
@@ -1474,17 +1472,20 @@
     });
   }
 
-  // ==================== 啟動載入 ./data/*.json 或 ../data/*.json ====================
+  // ==================== 啟動載入素材清單與遊戲資料 ====================
   function boot() {
-    dataStore.fetchAll('./data').catch(function () {
-      return dataStore.fetchAll('../data');
-    }).then(function () {
+    Promise.all([
+      Icons.loadManifest(),
+      dataStore.fetchAll('./data').catch(function () {
+        return dataStore.fetchAll('../data');
+      })
+    ]).then(function () {
       gm = new Core.GameManager(dataStore);
       renderTitleScreen();
     }).catch(function (err) {
       appEl.innerHTML =
         '<div class="loading-screen">' +
-        '  <div class="loading-bag" style="width:84px;height:84px;">' + Icons.getSvg('gaji_bag') + '</div>' +
+        '  <div class="loading-bag" style="width:84px;height:84px;">' + Icons.getImg('gaji_bag', '茄芷袋') + '</div>' +
         '  <h1 class="loading-title">無法讀取遊戲資料</h1>' +
         '  <p class="loading-sub">' + esc(err && err.message ? err.message : '請透過本機伺服器開啟本網頁。') + '<br/><br/>請執行專案根目錄的 <strong>start-mobile.bat</strong> 啟動手機伺服器，再透過手機瀏覽器連線遊玩！</p>' +
         '  <button type="button" class="btn btn-red" id="btn-retry-boot">重新載入</button>' +
